@@ -48,7 +48,7 @@ def games_js(games):
     for g in games:
         ex = ','.join(extra(t, h) for t, h in g['extras'])
         pk = json.dumps(g['pk'], ensure_ascii=False)
-        fields = {k: g[k] for k in ('id', 'em', 'title', 'short', 'from', 'term', 'lead', 'how')}
+        fields = {k: g[k] for k in ('id', 'em', 'title', 'short', 'from', 'term', 'lead', 'how', 'pw') if k in g}
         f = json.dumps(fields, ensure_ascii=False)[:-1]
         out.append(f"{f},\"extras\":[{ex}],\"pk\":{pk}}}")
     return 'const GAMES=[\n ' + ',\n '.join(out) + '\n];\n\n'
@@ -93,9 +93,9 @@ def build(cfg):
     a = s.index('  const FOODS='); b = s.index(';', a) + 1
     s = s[:a] + '  const FOODS=' + json.dumps(cfg['foods'], ensure_ascii=False) + ';' + s[b:]
     rep("x.fillText(it.bad?'❄️':'🎁',it.x,it.y);", "x.fillText(it.bad?'❄️':(" + json.dumps(cfg['catch']) + "[Math.floor(it.x)%" + str(len(cfg['catch'])) + "]),it.x,it.y);")
-    rep('/* ---------- routing ---------- */', BATTLE_JS + (ROOT / 'tools' / 'brand_modules.js').read_text() + '\n/* ---------- routing ---------- */')
+    rep('/* ---------- routing ---------- */', BATTLE_JS + (ROOT / 'tools' / 'brand_modules.js').read_text() + cfg.get('extra_js', '') + '\n/* ---------- routing ---------- */')
     rep('const MOUNT={drug:mountFriend,ded:mountSanta,advent:mountAdvent,elka:mountTree,scratch:mountScratch,catch:mountCatch};',
-        'const MOUNT={drug:mountFriend,ded:mountSanta,advent:mountAdvent,elka:mountTree,scratch:mountScratch,catch:mountCatch,battle:mountBattle,combo:mountCombo,city:mountCity,card:mountCard,puzzle:mountPuzzle,board:mountBoard};')
+        'const MOUNT={drug:mountFriend,ded:mountSanta,advent:mountAdvent,elka:mountTree,scratch:mountScratch,catch:mountCatch,battle:mountBattle,combo:mountCombo,city:mountCity,card:mountCard,puzzle:mountPuzzle,board:mountBoard' + cfg.get('mount_extra', '') + '};')
     rep("const t=(location.hash||'#drug').slice(1);const k=MOUNT[t]?t:'drug';",
         f"const t=(location.hash||'#{cfg['games'][0]['id']}').slice(1);const k=MOUNT[t]&&GAMES.some(g=>g.id===t)?t:'{cfg['games'][0]['id']}';")
     for o, n in cfg.get('texts', []):
@@ -294,5 +294,7 @@ if __name__ == '__main__':
     (out / 'assets').mkdir(parents=True, exist_ok=True)
     for f in (ROOT / 'shu-newyear' / 'assets').iterdir():
         shutil.copy(f, out / 'assets' / f.name)
+    for name in cfg.get('extra_assets', []):
+        shutil.copy(ROOT / 'assets' / name, out / 'assets' / name)
     (out / 'index.html').write_text(build(cfg))
     print('ok', out / 'index.html')
