@@ -88,3 +88,28 @@ function mountWish(root){
       if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:wish});return;}}catch(e){}
     st.className='status';st.textContent='Сохраните открытку и отправьте её близким или выложите в сторис.';};
 }
+
+/* --- Advent city with partners: every day or order code lights a partner house, a lit house opens its gift --- */
+function mountAdvCity(root){
+  const H=BG.acity.houses,N=H.length;let lit=1,day=1,fresh=-1;const used=new Set();
+  root.innerHTML=`<div class="ac-sky"><div class="stage-top"><span>Горит домов: <b id="ac-n"></b></span><b id="ac-d"></b></div>
+    <div class="ac-grid" id="ac-grid"></div></div><p class="mic-hint" style="flex:none">${BG.acity.note}</p>`;
+  const st=status(),bar=scanBar((c,again)=>{if(again||used.has(c)){st.className='status bad';st.textContent=`Код ${c} уже использован.`;return;}
+    used.add(c);light(`Код ${c} принят!`);},'Сканировать код с заказа');
+  const row=document.createElement('div');row.className='row';
+  row.innerHTML=`<button class="btn alt" type="button" id="ac-next">Следующий день (для пробы)</button><button class="btn alt" type="button" id="ac-rs">Начать заново</button>`;
+  root.append(bar,row,st,playerLine());
+  function light(pre){if(lit>=N){st.className='status';st.textContent='Весь город уже сияет. Нажмите «Начать заново».';return;}
+    fresh=lit;lit++;draw();const h=H[fresh];st.className='status ok';
+    st.textContent=`${pre} Загорелся дом: ${h[1]}. Нажмите на него, чтобы открыть подарок.`;}
+  function draw(){$('ac-n').textContent=`${lit} из ${N}`;$('ac-d').textContent=`${day} декабря`;
+    $('ac-grid').innerHTML=H.map((h,i)=>{const on=i<lit;
+      return `<button type="button" class="ac-h ${on?'lit':''} ${h[3]==='g'?'ac-g':''} ${i===fresh?'new':''}" data-i="${i}" aria-label="${on?h[1]:'Дом '+(i+1)+', пока без огней'}">
+        <span class="ac-roof" aria-hidden="true"></span><span class="ac-e">${on?h[0]:'🏠'}</span><b>${on?h[1]:'Дом '+(i+1)}</b>${on?`<small>${h[3]==='g'?'Подарок Gasteria':'Подарок партнёра'}</small>`:''}</button>`;}).join('');}
+  $('ac-grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,h=H[i];
+    if(i>=lit){st.className='status';st.textContent='Этот дом загорится позже: в свой день или по коду с заказа в Gasteria.';return;}
+    modal({em:h[0],title:`${h[1]}: ${h[2]}`,text:h[3]==='g'?'Подарок от Gasteria: покажите экран на кассе.':'Подарок предоставляет партнёр: покажите экран у партнёра.',code:rcode(h[3]==='g'?'GAS':'PART')});};
+  $('ac-next').onclick=()=>{day=day>=31?1:day+1;light(`Наступило ${day} декабря.`);};
+  $('ac-rs').onclick=()=>{lit=1;day=1;fresh=-1;used.clear();draw();st.textContent='';};
+  draw();
+}

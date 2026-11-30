@@ -46,7 +46,8 @@ def extra(title, html):
 def games_js(games):
     out = []
     for g in games:
-        ex = ','.join(extra(t, h) for t, h in g['extras'])
+        # a 3rd item 'block' renders a plain info block (no "Дополнительная идея" tag)
+        ex = ','.join(json.dumps(f'<div class="block"><h3>{e[0]}</h3>{e[1]}</div>', ensure_ascii=False) if e[2:] == ('block',) else extra(e[0], e[1]) for e in g['extras'])
         pk = json.dumps(g['pk'], ensure_ascii=False)
         fields = {k: g[k] for k in ('id', 'em', 'title', 'short', 'from', 'term', 'lead', 'how', 'pw') if k in g}
         f = json.dumps(fields, ensure_ascii=False)[:-1]
