@@ -385,6 +385,8 @@ a.btn{text-decoration:none}.cb-toy small{font-size:11px;color:var(--muted)}
 .bd-c.fin{border-color:var(--gold);background:var(--soft)}
 .bd-c small{position:absolute;top:4px;left:7px;font-size:11px;color:var(--muted);font-weight:800}
 .bd-c span{font-size:22px;line-height:1.2}.bd-c b{font-size:11px;line-height:1.25}.bd-c em{font-style:normal;font-size:22px;min-height:24px}
+.alt-way{background:var(--soft);border-style:dashed}
+.alt-way p{margin-top:6px;font-size:14px}
 </style>
 
 <div class="wrap">
@@ -432,6 +434,7 @@ a.btn{text-decoration:none}.cb-toy small{font-size:11px;color:var(--muted)}
     <h2>Выгода для бренда</h2>
     <div class="bn">
       <div><span>📣</span><h3>Вирусность</h3><p>Например, партнёр получает новогоднюю картинку со своим результатом, чтобы опубликовать её в сторис.</p></div>
+      <div><span>🎨</span><span class="tag">Дополнительно</span><h3>Художник из Казахстана</h3><p>Рисунки для игры может нарисовать художник из Казахстана. Это отдельная договорённость: стоимость и сроки художник обсуждает индивидуально, поэтому в цену пакетов она не входит.</p></div>
     </div>
   </section>
 
@@ -500,7 +503,7 @@ $('panels').innerHTML=GAMES.map(g=>`<section class="panel" id="p-${g.id}">
   <div class="block"><h3>Что входит в работу</h3><ul class="list">${INCL_BASE.map(t=>`<li>${t}</li>`).join('')}</ul></div>
   <div class="price"><h3>Пакеты</h3><div class="pks">${g.pk.map(x=>`<div class="pk ${x.best?'best':''}">${x.best?'<span class="ribbon">Рекомендуем</span>':''}<h4>${x.n}</h4><p>${x.d}</p><b>от ${money(x.p)}</b><small>${x.t}</small></div>`).join('')}</div>
     <p class="pk-note">Цена указана «от»: она зависит от числа партнёров и окошек. Срок считается после оплаты и получения материалов бренда.</p>
-    <div class="terms"><h4>Условия</h4><ul class="list">${TERMS.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>
+    <div class="terms alt-way"><h4>Можно и по-другому</h4><p>Это готовые идеи под вас. Если у вас есть своя идея или хочется своего, придумаем игру под вашу задачу, механику и призы: от 600 000 ₸. Можно совместить идеи из разных вариантов. Условия обсуждаем индивидуально.</p></div><div class="terms"><h4>Условия</h4><ul class="list">${TERMS.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>
 </section>`).join('');
 
 /* ---------- shared scan bar ---------- */
