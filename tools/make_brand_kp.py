@@ -1,6 +1,6 @@
 """Build a branded New Year proposal page from shu-newyear/index.html.
 
-Usage: python3 tools/make_brand_kp.py <brand>   (zenchenko | kulikov)
+Usage: python3 tools/make_brand_kp.py <brand>   (zenchenko | kulikov | gasteria | mastercoffee)
 Writes <brand>/index.html and copies shared assets into <brand>/assets/.
 """
 import json, shutil, sys, pathlib
@@ -71,7 +71,7 @@ def build(cfg):
     a = s.index('  <header class="top">'); b = s.index('</header>', a) + len('</header>')
     hdr = cfg['header'].replace('    <h1>Новогодние игры</h1>', f'    <div class="kp-label">Коммерческое предложение для {cfg["kp_for"]}</div>\n    <h1>Новогодние игры</h1>')
     assert 'kp-label' in hdr
-    idea = f'\n\n  <section class="wanted">\n    <h2>Идея для вас</h2>\n    <p>{cfg["idea"]}</p>\n  </section>'
+    idea = f'\n\n  <section class="wanted">\n    <h2>{cfg.get("idea_title", "Идея для вас")}</h2>\n    <p>{cfg["idea"]}</p>\n  </section>'
     s = s[:a] + hdr + idea + s[b:]
     rep('Чтобы игра заработала в декабре, решение лучше принять до 25 ноября.', 'Чтобы игра заработала в декабре, решение лучше принять до 4 декабря.')
     rep("const TERMS=['Размещение игры на время акции (до 2 месяцев) входит в стоимость, продление от 15 000 ₸ в месяц.',",
@@ -93,13 +93,16 @@ def build(cfg):
     a = s.index('  const FOODS='); b = s.index(';', a) + 1
     s = s[:a] + '  const FOODS=' + json.dumps(cfg['foods'], ensure_ascii=False) + ';' + s[b:]
     rep("x.fillText(it.bad?'❄️':'🎁',it.x,it.y);", "x.fillText(it.bad?'❄️':(" + json.dumps(cfg['catch']) + "[Math.floor(it.x)%" + str(len(cfg['catch'])) + "]),it.x,it.y);")
-    rep('/* ---------- routing ---------- */', BATTLE_JS + (ROOT / 'tools' / 'brand_modules.js').read_text() + '\n/* ---------- routing ---------- */')
+    rep('/* ---------- routing ---------- */', BATTLE_JS + (ROOT / 'tools' / 'brand_modules.js').read_text() + cfg.get('extra_js', '') + '\n/* ---------- routing ---------- */')
     rep('const MOUNT={drug:mountFriend,ded:mountSanta,advent:mountAdvent,elka:mountTree,scratch:mountScratch,catch:mountCatch};',
-        'const MOUNT={drug:mountFriend,ded:mountSanta,advent:mountAdvent,elka:mountTree,scratch:mountScratch,catch:mountCatch,battle:mountBattle,combo:mountCombo,city:mountCity,card:mountCard,puzzle:mountPuzzle,board:mountBoard};')
+        'const MOUNT={drug:mountFriend,ded:mountSanta,advent:mountAdvent,elka:mountTree,scratch:mountScratch,catch:mountCatch,battle:mountBattle,combo:mountCombo,city:mountCity,card:mountCard,puzzle:mountPuzzle,board:mountBoard' + cfg.get('extra_mount', '') + '};')
     rep("const t=(location.hash||'#drug').slice(1);const k=MOUNT[t]?t:'drug';",
         f"const t=(location.hash||'#{cfg['games'][0]['id']}').slice(1);const k=MOUNT[t]&&GAMES.some(g=>g.id===t)?t:'{cfg['games'][0]['id']}';")
     for o, n in cfg.get('texts', []):
         rep(o, n)
+    for o, e, n in cfg.get('sections', []):  # replace a whole block from marker o to the first e after it
+        a = s.index(o); b = s.index(e, a) + len(e)
+        s = s[:a] + n + s[b:]
     rep('<footer>SHŪ Studio · Астана · 2026</footer>', f'<footer>SHŪ Studio для {cfg["name"]} · ноябрь 2026</footer>')
     a = s.index('https://wa.me/77066767162?text='); b = s.index('"', a)
     from urllib.parse import quote
@@ -286,6 +289,8 @@ h2{color:var(--brand);font-weight:700}h3{color:var(--brand);font-weight:700}
 sys.path.insert(0, str(ROOT / 'tools'))
 import brand_configs
 brand_configs.update(CONFIGS)
+import mastercoffee_config
+mastercoffee_config.update(CONFIGS)
 
 if __name__ == '__main__':
     brand = sys.argv[1]
