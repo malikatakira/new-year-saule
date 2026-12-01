@@ -1,18 +1,19 @@
-<title>Saule: новогодние игры</title>
+<title>Gasteria: новогодние игры</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&family=Rubik:wght@700;800;900&family=Nunito:wght@400;600;700;800&display=swap&subset=cyrillic">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Montserrat:wght@400;500;600;700;800&display=swap&subset=cyrillic">
 <style>
-/* Palette taken from the Funky Pop box: cream lid, Saule red sides, fir green bubbles, gold stars */
+/* Same look as the Saule proposal: cream, red, fir green, gold stars */
 :root{
-  --bg:#FBF7F0; --card:#FFFFFF; --ink:#3A1A16; --muted:#7A5B50; --line:#EAD8C0;
-  --berry:#C8202A; --pine:#1E6B3A; --gold:#F2B33D; --ice:#F7F2EA; --soft:#FCE6E1;
-  --red-deep:#9E1A20; --stage-a:#FFF7EA; --stage-b:#F3E0C4;
-  --display:"Rubik Bubbles", "Rubik", system-ui, sans-serif;
-  --pixel:"Rubik", system-ui, sans-serif;
-  --body:"Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Gasteria: dark chocolate logo plate, cream terrazzo, rust accent from their QR menu, brass */
+  --bg:#F6F1EA; --card:#FFFFFF; --ink:#33241D; --muted:#7D6A5E; --line:#E4D8CC;
+  --berry:#B7410E; --pine:#2F5D4A; --gold:#C9A063; --ice:#F3ECE4; --soft:#F6E5DA;
+  --red-deep:#33241D; --stage-a:#FBF7F2; --stage-b:#EFE4D8; --choc:#3A2A22; --brand:#3A2A22;
+  --display:"Poiret One", "Montserrat", system-ui, sans-serif;
+  --pixel:"Montserrat", system-ui, sans-serif;
+  --body:"Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 :root{color-scheme:light}
 *{box-sizing:border-box}
@@ -57,7 +58,7 @@ input[type=text]{font:600 16px var(--body);padding:11px 12px;border-radius:12px;
 .map2{position:relative;width:100%;max-width:420px;margin:0 auto;border-radius:20px;overflow:hidden;aspect-ratio:572/1024}
 .map2 #map-img{width:100%;height:100%;display:block}
 #map-over{position:absolute;inset:0}
-.mp{position:absolute;width:15%;aspect-ratio:1.2;transform:translate(-50%,-50%);background:url(../assets/map_open.webp) no-repeat;border-radius:50%}
+.mp{position:absolute;width:15%;aspect-ratio:1.2;transform:translate(-50%,-50%);background:url(assets/map_open.webp) no-repeat;border-radius:50%}
 .mp.cur::after{content:"";position:absolute;inset:-12%;border-radius:50%;border:4px solid var(--gold);animation:ring 1.2s ease-out infinite}
 @keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
 .mhero{position:absolute;width:13%;transform:translate(-50%,-100%);transition:left .6s,top .6s;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
@@ -77,7 +78,7 @@ input[type=text]{font:600 16px var(--body);padding:11px 12px;border-radius:12px;
 .codes{display:flex;gap:6px;flex-wrap:wrap}
 .code{font:700 12px ui-monospace,monospace;padding:4px 8px;border-radius:8px;background:var(--bg);border:1px dashed var(--line);cursor:pointer;color:var(--ink)}
 .code.used{text-decoration:line-through;opacity:.5}
-canvas.game{width:100%;max-width:100%;border-radius:20px;background:linear-gradient(#1E6B3A,#154A2A);touch-action:none;display:block}
+canvas.game{width:100%;max-width:100%;border-radius:20px;background:linear-gradient(var(--berry),var(--red-deep));touch-action:none;display:block}
 .hud{display:flex;justify-content:space-between;font-weight:800;font-variant-numeric:tabular-nums}
 .how{display:grid;gap:8px;margin:0;padding-left:20px}
 .how li{min-width:0}
@@ -218,223 +219,233 @@ canvas.game{width:100%;max-width:100%;border-radius:20px;background:linear-gradi
 @media (max-width:600px){.wa{display:flex;width:100%}}
 .advent{grid-template-columns:repeat(7,1fr)}
 footer{margin-top:22px;font-size:12px;color:var(--muted)}
+/* ---------- SHU new year proposal: extra styles ---------- */
+.panel{display:none}
+.panel.on{display:flex}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:16px}
+.ov .em{width:58px;height:58px;flex:none;border-radius:16px;background:var(--ice);border:2px solid var(--line);display:grid;place-items:center;font-size:30px}
+.codes-how{margin-top:16px;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.cflow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.cflow>div{background:var(--ice);border:2px solid var(--line);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.cflow b{font-size:13px;line-height:1.2}
+.cflow small{font-size:11px;color:var(--muted);line-height:1.25}
+.cflow .ic{font-size:26px;line-height:1}
+@media (max-width:520px){.cflow{grid-template-columns:repeat(2,1fr)}}
+.demo-box{display:flex;flex-direction:column;gap:12px}
+.stage-c{position:relative;border-radius:22px;border:2px solid var(--line);background:radial-gradient(ellipse 70% 12% at 50% 92%,rgba(158,26,32,.14),transparent 70%),linear-gradient(var(--stage-a),var(--stage-b));overflow:hidden;padding:44px 12px 18px;display:flex;flex-direction:column;align-items:center}
+.stage-top{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;gap:10px;align-items:center;font:800 13px var(--body)}
+.steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:100%;max-width:340px;margin:2px auto 0}
+.steps5 i{height:12px;border-radius:6px;background:rgba(0,0,0,.1);transition:background .4s}
+.steps5 i.on{background:linear-gradient(90deg,var(--pine),#7CC243)}
+.stage-label{font:900 16px var(--pixel);color:var(--berry);text-align:center;margin-bottom:6px}
+.santa-row{display:flex;align-items:flex-end;justify-content:center;gap:2%;width:100%;margin-top:8px}
+.santa-row .santa-man{width:44%;max-width:210px}
+.santa-row .sack-wrap{width:52%;max-width:260px}
+.scan-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.scan-row .used-try{font:700 13px var(--body);color:var(--muted);text-decoration:underline;background:none;border:0;cursor:pointer;padding:6px}
+.adv-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:100%}
+.adv-grid button{aspect-ratio:1;border-radius:10px;border:2px solid var(--line);background:var(--card);font:800 13px var(--body);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.adv-grid button.open{background:var(--soft);border-color:var(--berry);color:var(--berry)}
+.adv-grid button.today{background:var(--berry);border-color:var(--berry);color:#fff;animation:pulse 1.6s infinite}
+.adv-grid button.future{opacity:.55}
+.adv-grid button.big{background:var(--gold);border-color:var(--gold);color:#3A1A16}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.adv-head{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin-bottom:10px;flex-wrap:wrap}
+.adv-head b{font:900 17px var(--pixel);color:var(--pine)}
+.tree-svg{width:min(300px,80%);height:auto;display:block}
+.toy{transform-box:fill-box;transform-origin:50% 0}
+.toy.drop{animation:tdrop .8s cubic-bezier(.25,1.45,.55,1) both}
+@keyframes tdrop{0%{transform:translateY(-200px);opacity:0}30%{opacity:1}100%{transform:none}}
+.star-t path{fill:#C9B9A6;transition:fill .6s}
+.star-t.lit path{fill:var(--gold)}
+.ticket{position:relative;width:100%;max-width:340px;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 0 0 5px var(--berry)}
+.ticket .under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:14px}
+.ticket .under .em{font-size:48px;line-height:1}
+.ticket .under b{font:900 19px var(--pixel);color:var(--berry)}
+.ticket canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .4s}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(58,26,22,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.modal-card{width:100%;max-width:420px;background:#fff;border-radius:24px;padding:22px 18px 16px;display:flex;flex-direction:column;gap:10px;text-align:center;animation:mup .4s cubic-bezier(.2,1.3,.5,1)}
+@keyframes mup{from{transform:translateY(50%);opacity:0}}
+.modal-card .em{font-size:56px;line-height:1}
+.modal-card h3{font-size:20px;color:var(--berry);margin:0}
+.coupon{border:2px dashed var(--berry);border-radius:14px;padding:10px;background:var(--soft)}
+.coupon small{display:block;font:800 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.coupon b{font:900 22px ui-monospace,monospace;letter-spacing:.06em;color:var(--berry)}
+.pcode{font:800 12px var(--body);color:var(--muted);text-align:center}
+.pcode b{font-family:ui-monospace,monospace;color:var(--ink)}
+footer{margin-top:22px;font-size:12px;color:var(--muted)}
+/* ---------- brand overrides ---------- */
+
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23C9A063' opacity='.22'%3E%3Ccircle cx='14' cy='20' r='2'/%3E%3Ccircle cx='70' cy='54' r='1.5'/%3E%3Ccircle cx='100' cy='12' r='1.2'/%3E%3C/g%3E%3Cg fill='%23B7410E' opacity='.12'%3E%3Ccircle cx='40' cy='92' r='2.2'/%3E%3Ccircle cx='96' cy='96' r='1.4'/%3E%3C/g%3E%3C/svg%3E");font-size:15px}
+.top{background:var(--choc);box-shadow:0 6px 0 rgba(51,36,29,.15);text-align:center;padding:26px 20px 24px}
+.top .logo{display:block;width:min(260px,70%);margin:0 auto 10px}
+.top .eyebrow{color:#E9D9C6;letter-spacing:.22em}
+.top .stars{color:#C9A063}
+h1{font-family:var(--display);font-weight:400;color:#fff;text-shadow:none;letter-spacing:.04em;font-size:clamp(28px,7vw,42px)}
+h2{font-weight:700;letter-spacing:.01em;color:var(--choc)}
+h3{font-weight:700;color:var(--berry)}
+.btn{font-weight:700}
+.tab{font-weight:600}
+.tab[aria-current="true"]{background:var(--choc);border-color:var(--choc)}
+.ov h3{color:var(--choc)}
+.pk h4{color:var(--berry)}
+.pk.best{background:linear-gradient(160deg,var(--choc),#4a352b);border-color:var(--choc)}
+.ribbon{background:var(--gold);color:#33241D}
+.bar i{background:linear-gradient(90deg,var(--berry),var(--gold))}
+.steps5 i.on{background:linear-gradient(90deg,var(--berry),var(--gold))}
+.wa{background:#25D366}
+.kp-label{display:inline-block;font:600 11px var(--body);letter-spacing:.18em;text-transform:uppercase;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.12);color:#E9D9C6;margin:2px 0 8px}
+.for-g{margin-top:16px;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px}
+footer{margin-top:22px;font-size:12px;color:var(--muted)}
+.g-sw{display:flex;gap:4px;background:var(--ice);border:2px solid var(--line);border-radius:99px;padding:4px}
+.g-sw button{flex:1 1 0;min-width:0;border:0;border-radius:99px;background:none;padding:9px 8px;font:700 13px var(--body);color:var(--muted);cursor:pointer;line-height:1.2}
+.g-sw button[aria-pressed="true"]{background:var(--choc);color:#fff}
+.gp-map{position:relative;width:100%;max-width:360px;margin:0 auto;border-radius:20px;overflow:hidden;aspect-ratio:572/1024}
+.gp-map img{width:100%;height:100%;display:block}
+.gp-over{position:absolute;inset:0}
+.gp-tag{position:absolute;transform:translate(-50%,-50%);width:13%;aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid var(--gold);display:grid;place-items:center;font-size:clamp(14px,4.6vw,22px);box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.gp-steps{display:flex;flex-wrap:wrap;gap:6px}
+.gp-steps span{font:600 12px var(--body);padding:5px 10px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--muted)}
+.gp-steps span.on{border-color:var(--berry);color:var(--berry);background:var(--soft)}
+.gp-steps span.fin.on{border-color:var(--gold);background:var(--gold);color:#33241D}
+.gp-game{background:var(--soft);border:2px solid var(--berry);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;text-align:center}
+.gp-game .row{justify-content:center}
+.gp-cup{font-size:34px;width:64px;height:64px;border-radius:16px;border:2px solid var(--line);background:var(--card);cursor:pointer}
+.adv-grid button.ag-p:not(.open){border-color:var(--pine);border-style:dashed}
+.wc{display:block;width:min(260px,74%);aspect-ratio:3/4;margin:0 auto;border:0;background:none;padding:0;perspective:900px;cursor:pointer;font:inherit}
+.wc-in{position:relative;display:block;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.wc.open .wc-in{transform:rotateY(180deg)}
+.wc-f,.wc-b{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;text-align:center}
+.wc-f{background:linear-gradient(160deg,var(--choc),#6b4a3a);color:#E9D9C6;box-shadow:0 8px 22px rgba(51,36,29,.3)}
+.wc-f i{font-style:normal;font-size:64px;line-height:1}.wc-f b{font-size:15px;line-height:1.3}.wc-f small{letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+.wc-b{transform:rotateY(180deg);background:#FBF7F2;border:3px solid var(--gold);color:var(--choc);box-shadow:0 8px 22px rgba(51,36,29,.2)}
+.wc-b small{color:var(--berry);font-weight:700;font-size:13px}.wc-b b{font-size:19px;line-height:1.35}.wc-b i{font-style:normal;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.wc-in{transition:none}}
+.pk-why{margin-top:12px;font-size:14px;line-height:1.45;background:var(--soft);border-radius:14px;padding:10px 12px;color:var(--ink)}
+.price .pk-why b{display:inline;font:700 14px var(--body);color:var(--choc)}
+.ac-sky{border-radius:20px;padding:14px 10px 12px;background:radial-gradient(120% 80% at 50% 0%,#4a352b,#2a1d17 70%);color:#E9D9C6;display:flex;flex-direction:column;gap:10px}
+.ac-sky .stage-top{position:static;color:#E9D9C6}.ac-sky .stage-top b{color:#fff}
+.ac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px}
+.ac-h{position:relative;min-width:0;border:2px solid #4a3a31;border-radius:6px 6px 12px 12px;background:#3a2c25;color:#a8968a;padding:22px 4px 8px;margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;text-align:center;cursor:pointer}
+.ac-roof{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-bottom:16px solid #4a3a31}
+.ac-e{font-size:24px;line-height:1;filter:grayscale(1);opacity:.5}
+.ac-h b{font-size:11.5px;line-height:1.2;overflow-wrap:anywhere}.ac-h small{font-size:10px;font-weight:700;letter-spacing:.04em}
+.ac-h.lit{background:linear-gradient(180deg,#FFE9B8,#F6CF82);border-color:var(--gold);color:var(--choc);box-shadow:0 0 18px rgba(255,205,110,.55)}
+.ac-h.lit .ac-roof{border-bottom-color:var(--gold)}.ac-h.lit .ac-e{filter:none;opacity:1}
+.ac-h.lit small{color:var(--pine)}.ac-h.lit.ac-g small{color:var(--berry)}
+.ac-h.lit.ac-g{border-color:var(--berry)}.ac-h.lit.ac-g .ac-roof{border-bottom-color:var(--berry)}
+.ac-h.new{animation:acpop .7s ease-out}
+@keyframes acpop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.ac-h.new{animation:none}}
+.g-steps{gap:8px;margin-top:8px}
+.kp-label{color:#E9D9C6;letter-spacing:.18em;font-weight:600;font-size:11px}
+.why{margin-top:16px;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.cb-inv{grid-template-columns:repeat(4,1fr)}
+.kp-label{display:inline-block;font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;margin-bottom:8px}
+.bt-rows{display:flex;flex-direction:column;gap:10px;width:100%}
+.bt-row{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:6px;border-radius:14px}
+.bt-row.mine{background:var(--soft)}
+.bt-e{width:44px;height:44px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-size:24px}
+.bt-b{min-width:0;display:flex;flex-direction:column;gap:4px}
+.bt-t{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.bt-bar{height:10px;border-radius:6px;background:rgba(0,0,0,.08);overflow:hidden}
+.bt-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--berry),var(--gold));transition:width .8s}
+.bt-pick{display:flex;flex-wrap:wrap;gap:8px}
+.wanted{margin-top:16px;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px}
+.wanted p{margin-top:6px}
+.cb-inv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+.cb-toy{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.55;min-width:0}
+.cb-toy.on{opacity:1;border-color:var(--berry)}
+.cb-toy span{font-size:26px;line-height:1}.cb-toy b{font-size:9.5px;text-align:center;overflow-wrap:anywhere;line-height:1.15}
+a.btn{text-decoration:none}.cb-toy small{font-size:11px;color:var(--muted)}
+.cb-buy{display:flex;flex-wrap:wrap;gap:8px}
+.cb-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.cb-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;background:var(--ice);border:2px solid var(--line);border-radius:14px;padding:8px 10px}
+.cb-row.ok{border-color:var(--berry);background:var(--soft)}
+.cb-row span{font-size:18px;grid-column:1/-1;letter-spacing:2px}.cb-row b{font-size:14px}.cb-row .btn{padding:8px 12px;font-size:13px}
+.cb-swap{background:var(--ice);border:2px dashed var(--line);border-radius:14px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.cb-swap select{flex:1 1 110px;min-width:0}
+.cb-swap select,.cd-form select,.cd-form textarea,.cd-form input{font:600 15px var(--body);padding:9px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.ct-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%}
+.ct-house{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:var(--ink);font:inherit;text-align:center;filter:grayscale(.6);opacity:.75}
+.ct-house.lit{filter:none;opacity:1;border-color:var(--gold);box-shadow:0 0 18px rgba(242,179,61,.45)}
+.ct-house span{font-size:30px;line-height:1}.ct-house b{font-size:13px;line-height:1.25}.ct-house small{color:var(--pine);font-weight:800;font-size:12px}
+.cd-form{display:flex;flex-direction:column;gap:10px}
+.cd-form label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.cd-form textarea{resize:vertical;min-height:70px}
+.cd-ph{align-self:flex-start}
+.cd-theme{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.cd-theme.on{box-shadow:0 0 0 3px var(--berry)}
+.cd-canvas{width:100%;max-width:330px;height:auto;border-radius:18px;display:block;margin:0 auto;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.pz{position:relative;width:min(300px,82%);aspect-ratio:1;border-radius:18px;overflow:hidden;background-size:cover;background-position:center;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);margin:0 auto;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.pz i{background:linear-gradient(160deg,var(--berry),var(--red-deep));border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;color:rgba(255,255,255,.8);font:800 18px var(--body);font-style:normal;transition:opacity .5s,transform .5s}
+.pz i.open{opacity:0;transform:scale(.6)}
+.bd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+.bd-c{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 6px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;min-height:96px}
+.bd-c.fin{border-color:var(--gold);background:var(--soft)}
+.bd-c small{position:absolute;top:4px;left:7px;font-size:11px;color:var(--muted);font-weight:800}
+.bd-c span{font-size:22px;line-height:1.2}.bd-c b{font-size:11px;line-height:1.25}.bd-c em{font-style:normal;font-size:22px;min-height:24px}
+.alt-way{background:var(--soft);border-style:dashed}
+.alt-way p{margin-top:6px;font-size:14px}
 </style>
 
 <div class="wrap">
   <header class="top">
-  <span class="stars" aria-hidden="true">⭐ ❄️</span>
-  <div class="eyebrow"><span class="badge">Saule</span>Funky Pop</div>
-  <h1>Новогодние игры</h1>
-  <p class="lead">3 концепта для Saule.</p>
+    <span class="stars" aria-hidden="true">✦ ❄</span>
+    <img class="logo" src="assets/brand_logo.svg" alt="GASTERIA">
+    <div class="kp-label">Коммерческое предложение для Gasteria</div>
+    <h1>Новогодние игры</h1>
+    <p class="lead">Новогодний сезон в Gasteria: покупатель сканирует QR со стакана навынос, карточки в папке со счётом или вкладыша в коробке торта и сразу играет в телефоне. Подготовлено SHŪ Studio.</p>
   </header>
 
   <section class="wanted">
-    <h2>Что вы хотели</h2>
-    <p>Новогодний промо-проект с героями Saule, в который покупатель играет по QR из коробки. Вы прислали три идеи: виртуальный друг, как «Говорящий Том»; карта сокровищ, где около 5 QR ведут к кладу; спасение Деда Мороза за 5 QR. Мы сделали демо каждой идеи, в них можно поиграть прямо здесь.</p>
+    <h2>Идея для вас</h2>
+    <p>Три идеи под ваш сезон: битва филиалов Туран против Токпанова, ёлочные игрушки за блюда, чтобы гость добирал позиции к заказу, и адвент-город, где подарки дарите вы и ваши партнёры.</p>
   </section>
 
-  <div class="overview">
-    <a class="ov" href="#drug" data-go="drug"><img src="../assets/red_full.webp" alt=""><div><h3>Мой новогодний друг</h3><p>Герой из коробки ест, смеётся и повторяет голос</p><span>от 300 000 ₸ · 1 неделя</span></div></a>
-    <a class="ov" href="#karta" data-go="karta"><img class="ov-map" src="../assets/map_open.webp" alt=""><div><h3>Карта сокровищ</h3><p>5 QR из коробок ведут по карте к сундуку</p><span>от 350 000 ₸ · 1,5 недели</span></div></a>
-    <a class="ov" href="#ded" data-go="ded"><img src="../assets/santa_joy.webp" alt=""><div><h3>Спасите Деда Мороза</h3><p>5 QR из коробок собирают подарки в мешок</p><span>от 350 000 ₸ · 1,5 недели</span></div></a>
-  </div>
+  <div class="ov-grid" id="overview"></div>
   <p class="ov-hint">Нажмите на игру, чтобы попробовать её и посмотреть пакеты.</p>
 
-  <nav class="tabs" aria-label="Варианты">
-    <a class="tab" href="#drug" data-t="drug">1. Мой новогодний друг</a>
-    <a class="tab" href="#karta" data-t="karta">2. Карта сокровищ</a>
-    <a class="tab" href="#ded" data-t="ded">3. Спасите Деда Мороза</a>
-  </nav>
-
-  <!-- 1. Virtual friend -->
-  <section class="panel" id="v-drug" hidden>
-    <div>
-      <h2>Мой новогодний друг</h2>
-      <p class="lead">Выбери героя. Перетащи угощение ему в рот, и он схрумкает его. Нажми на героя, и он засмеётся. Скажи что-нибудь, и он повторит смешным голосом.</p>
-    </div>
-    <div class="heroes two" id="pick-drug"></div>
-    <div class="stage pet-stage" id="friend-stage">
-      <div class="sat" aria-label="Сытость"><span>Сытость</span><div class="bar"><i id="sat-bar"></i></div></div>
-      <div class="pet" id="pet"><div class="pet-move" id="pet-move"><div class="pet-body" id="pet-body">
-        <img class="lay" id="l-body" alt="">
-        <img class="lay" id="l-eyes" alt="">
-        <svg class="lay" id="l-happy" aria-hidden="true"></svg>
-        <img class="mouth" id="l-mouth" alt="">
-      </div></div></div>
-      <div class="hearts" id="hearts"></div>
-    </div>
-    <div class="tray" id="tray" aria-label="Угощения"></div>
-    <div class="row">
-      <button class="btn hot" id="rec" type="button">🎤 Скажи что-нибудь</button>
-      <span class="mic-hint">Голос никуда не отправляется и не сохраняется, всё происходит только на телефоне покупателя. Если микрофон не включается, открой ссылку в Safari или Chrome, а не внутри Telegram или Instagram.</span>
-    </div>
-    <div class="row" id="file-rec" hidden>
-      <label class="btn alt" for="voice-file">🎙 Записать голос</label>
-      <input id="voice-file" type="file" accept="audio/*" capture hidden>
-      <span style="font-size:13px;color:var(--muted)">В этом окне микрофон закрыт. На сайте игры запись идёт по кнопке выше, здесь запиши голос через этот вариант.</span>
-    </div>
-    <div class="status" id="friend-status" aria-live="polite"></div>
-    <div class="block">
-      <h3>Как это работает</h3>
-      <p>Внутри коробки QR-код. Покупатель сканирует его телефоном, и открывается новогодний друг. Ничего не нужно скачивать.</p>
-    </div>
-    <div class="extra">
-      <span class="tag">Дополнительная идея</span>
-      <h3>Разные герои в разных коробках</h3>
-      <div class="scheme">
-        <div class="sc-col"><div class="bx"><i class="qr"></i></div><span class="arr">↓</span><img src="../assets/red_full.webp" alt="Герой 1"><small>Герой 1</small></div>
-        <div class="sc-col"><div class="bx"><i class="qr"></i></div><span class="arr">↓</span><img src="../assets/green_full.webp" alt="Герой 2"><small>Герой 2</small></div>
-        <div class="sc-col"><div class="bx"><i class="qr"></i></div><span class="arr">↓</span><div class="qm">?</div><small>Герой 3</small></div>
-      </div>
-      <div class="flow"><span>Купил коробку</span><b>→</b><span>Попался герой</span><b>→</b><span>Хочется остальных</span><b>→</b><span class="hot">Ещё коробка</span></div>
-      <ul class="list">
-        <li><b>Как работает:</b> делаем 2–3 разных QR, каждая коробка получает один. Выбрать героя нельзя: какой попался, тот и твой.</li>
-        <li><b>Зачем Saule:</b> чтобы собрать всех героев, нужно купить 2–3 коробки. Это повторные покупки, как у коллекционных брелоков.</li>
-      </ul>
-    </div>
-    <div class="extra">
-      <span class="tag">Дополнительная идея</span>
-      <h3>Адвент-календарь до 31 декабря</h3>
-      <div class="cal">
-        <div><b class="adv-d" data-o="0"></b><span>🍪</span><small>угощение</small></div>
-        <div><b class="adv-d" data-o="1"></b><span>⭐</span><small>задание</small></div>
-        <div><b class="adv-d" data-o="2"></b><span>🎁</span><small>сюрприз</small></div>
-        <div class="dots">…</div>
-        <div class="big"><b>31.12</b><span>🎁</span><small>большой подарок</small></div>
-      </div>
-      <div class="flow"><span>Каждый день новое окошко</span><b>→</b><span>Покупатель заходит в игру</span><b>→</b><span class="hot">каждый день новая встреча с брендом</span></div>
-      <ul class="list">
-        <li><b>Как работает:</b> с даты старта акции и до 31 декабря каждый день открывается окошко с сюрпризом для друга. Что будет в окошках, согласуем на созвоне.</li>
-        <li><b>Зачем Saule:</b> покупатель возвращается к бренду каждый день, а не один раз.</li>
-      </ul>
-      <p class="try">Попробуйте, нажмите на первое окошко:</p>
-      <div class="advent" id="advent"></div>
-      <div class="status" id="advent-status" aria-live="polite"></div>
-    </div>
-    <div class="block">
-      <h3>Что входит в работу</h3>
-      <ul class="list">
-        <li>Готовая игра в стиле этого демо, доработанная и с героями Saule.</li>
-        <li>Подготовка героев Saule для игры по их файлам. Сколько героев, обсудим на созвоне.</li>
-        <li>Запуск по QR, проверка на iPhone и Android.</li>
-        <li>QR-коды в файлах для печати.</li>
-        <li>Один созвон по деталям и два круга правок.</li>
-      </ul>
-    </div>
-    <div class="price" data-k="drug"></div>
+  <section class="why">
+    <h2>Почему это подходит Gasteria</h2>
+    <ul class="list">
+      <li><b>Ёлочные игрушки за заказы.</b> Каждый напиток и блюдо превращаются в ёлочную игрушку, а из игрушек складываются подарки.</li>
+      <li><b>Несколько точек.</b> Туран и Токпанова: битва филиалов и задания города ведут гостя в разные Gasteria.</li>
+      <li><b>Где будут коды:</b> стаканы навынос, карточка с QR в папке со счётом, вкладыш внутри коробки торта.</li>
+      <li><b>Тон бренда.</b> Без кричащих скидок: тёплые сюрпризы и маленькие радости.</li>
+      <li><b>Пожелания и партнёры.</b> Новогодние десерты открывают тёплые пожелания, а в адвент-городе и адвент-календаре подарки дарят партнёры.</li>
+    </ul>
+  </section>
+  <section class="why">
+    <h2>Почему это выгодно</h2>
+    <ul class="list">
+      <li><b>Проще и дешевле обычного промо.</b> Не нужны промоутеры, стойки и большие тиражи печати: игра живёт в телефоне гостя, а подарки это ваши кофе и десерты.</li>
+      <li><b>Сразу во всех Gasteria.</b> Одна игра запускается одновременно во всех заведениях.</li>
+      <li><b>Растут продажи.</b> Игра даёт повод вернуться и заказать ещё: следующая точка, окошко или игрушка ждут нового заказа.</li>
+      <li><b>Разлетается в соцсетях.</b> Гости делятся открытками, ёлкой и пожеланиями в сторис, и о Gasteria узнают их друзья.</li>
+      <li><b>Запустим быстро.</b> Готовы начать сразу после согласования, сроки от 1 недели.</li>
+    </ul>
   </section>
 
-  <!-- 2 & 3. Quest engine -->
-  <section class="panel" id="v-quest" hidden>
-    <div>
-      <h2 id="q-title"></h2>
-      <p class="lead" id="q-lead"></p>
+  <section class="codes-how">
+    <h2>Как работают коды</h2>
+    <div class="cflow">
+      <div><span class="ic">☕</span><b>Свой код на каждой покупке</b><small>Стакан навынос, карточка в папке со счётом или вкладыш в коробке торта</small></div>
+      <div><span class="ic">📱</span><b>Скан камерой телефона</b><small>Игра открывается сразу</small></div>
+      <div><span class="ic">✅</span><b>Код срабатывает один раз</b><small>Переслать или найти в интернете бесполезно</small></div>
+      <div><span class="ic">💾</span><b>Прогресс сохраняется</b><small>Можно продолжить на другом устройстве по коду игрока</small></div>
     </div>
-    <div id="q-pick-wrap">
-      <h3>Выбери героя</h3>
-      <div class="heroes" id="pick-quest"></div>
-    </div>
-    <div class="map2" id="map2" role="img" aria-label="Карта с пятью точками">
-      <img id="map-img" src="../assets/map_locked.webp" alt="">
-      <div id="map-over"></div>
-    </div>
-    <div class="santa" id="santa" hidden>
-      <div class="santa-count" id="santa-count"></div>
-      <img class="santa-man" id="santa-man" src="../assets/santa_sad.webp" alt="Дед Мороз">
-      <div class="sack-wrap" id="sack-wrap"><img id="sack-img" src="../assets/sack0.webp" alt="Мешок Деда Мороза"></div>
-    </div>
-    <svg class="map" id="map" viewBox="0 0 600 300" role="img" aria-label="Карта с пятью точками" hidden></svg>
-    <div id="q-scan">
-      <h3 id="q-step"></h3>
-      <div class="row">
-        <button class="btn hot" id="scan" type="button">📷 Сканировать QR</button>
-        <input type="text" id="code" maxlength="8" placeholder="SL-XXXX" aria-label="Код из коробки">
-        <button class="btn alt" id="enter" type="button">Ввести код</button>
-      </div>
-      <p class="demo-note"><b>Только для пробы на сайте.</b> В настоящей игре покупатель просто наводит камеру телефона на QR из коробки. Здесь нажмите «Сканировать» или подставьте код из списка, зачёркнутый уже использован.</p>
-      <div class="codes" id="codes"></div>
-      <div class="status" id="q-status" aria-live="polite"></div>
-    </div>
-    <div id="q-final" class="final" hidden></div>
-    <div class="row"><button class="btn alt" id="reset" type="button">Начать заново</button></div>
-    <div class="block">
-      <h3>Как это работает</h3>
-      <p id="q-how"></p>
-    </div>
-    <div class="extra">
-      <span class="tag">Дополнительная идея</span>
-      <h3>Мини-игра на каждой точке</h3>
-      <div class="flow"><span>Скан QR</span><b>→</b><span>Короткая мини-игра</span><b>→</b><span class="hot">Точка открыта</span></div>
-      <div class="opts">
-        <div class="opt"><h4>Одна игра на все точки</h4><p>Например, «лови подарки и уворачивайся от снежинок». С каждой точкой немного сложнее.</p><p class="cost">Доплата от 100 000 ₸</p></div>
-        <div class="opt"><h4>Своя игра на каждой точке</h4><p>На каждой точке своя простая игра. Например: поймай подарки, попади снежком в цель, собери пазл.</p><p class="cost">Доплата от 150 000 ₸</p><p class="minus">Цена зависит от того, какие игры выберете: простые (поймай, попади) дешевле, сложнее (пазл, найди отличия) дороже. Точную сумму считаем после выбора игр.</p></div>
-      </div>
-      <ul class="list"><li><b>Зачем Saule:</b> покупатель проводит в игре больше времени, ему интереснее, и он охотнее делится результатом.</li></ul>
-      <div class="row"><button class="btn" id="try-game" type="button">▶ Попробовать пример игры</button></div>
-    <div id="q-game" hidden>
-      <div class="hud"><span id="g-score">🍬 0 / 5</span><span id="g-lives"></span><span id="g-time">15</span></div>
-      <canvas class="game" id="cv" width="600" height="380"></canvas>
-      <p style="font-size:13px;color:var(--muted);margin-top:6px">Води пальцем или мышкой, лови <span id="g-what">конфеты</span><span id="g-avoid"></span>.</p>
-    </div>
-      <div class="status" id="g-status" aria-live="polite"></div>
-    </div>
-    <div class="block">
-      <h3>Где будут QR</h3>
-      <div class="scheme qrw">
-        <div class="sc-col"><div class="bx"><i class="qr"></i><em class="no">✕</em></div><small>Снаружи коробки</small><span class="sub">Отсканируют в магазине, не покупая</span></div>
-        <div class="sc-col"><div class="bx open"><i class="qr lid"></i><em class="yes">✓</em></div><small>Внутри крышки</small><span class="sub">Видно только после покупки</span></div>
-        <div class="sc-col"><div class="card"><i class="qr"></i><b>SL-4K7Q</b><em class="yes">✓</em></div><small>Карточка-вкладыш</small><span class="sub">Если внутри печатать нельзя</span></div>
-      </div>
-      <p>QR должен быть виден только после покупки. Рядом с QR можно напечатать короткий код: его вводят вручную, если камера не сработала.</p>
-    </div>
-    <div class="block">
-      <h3>Как разложить коды по коробкам</h3>
-      <div class="opts">
-        <div class="opt"><span class="tag">Проще</span><h4>5 разных QR на всю партию</h4>
-          <div class="mini"><span class="b5">1</span><span class="b5">2</span><span class="b5">3</span><span class="b5">4</span><span class="b5">5</span><b>→</b><span class="pt">5 точек карты</span></div>
-          <p>Делаем 5 разных QR, и каждая коробка получает один из них. Чтобы пройти всю карту, нужно найти все 5. Печать обычная, без отдельной базы кодов.</p>
-          <p class="minus">Минус: коды можно переслать друзьям или выложить в интернет.</p></div>
-        <div class="opt"><span class="tag">Защищённо</span><h4>Свой код в каждой коробке</h4>
-          <div class="mini"><span class="cd">A7K2</span><span class="cd">Q9M4</span><span class="cd">Z3P8</span><b>→</b><span class="pt">Проверка: новый ✓ · уже был ✕</span></div>
-          <p>Каждый код уникальный и срабатывает один раз. Переслать нельзя: чужой код уже использован. Подойдёт, если в конце ценный приз.</p>
-          <p class="minus">Минус: нужна печать с разными кодами на каждой коробке.</p></div>
-      </div>
-    </div>
-    <div class="block">
-      <h3>Что после 5 сканов</h3>
-      <p>Варианты финала, можно сочетать:</p>
-      <ul class="list">
-        <li>Сундук открывается: секретный герой или картинка для сторис.</li>
-        <li>Участие в розыгрыше призов от Saule. Для этого покупатель оставляет телефон. Покупатель ставит галочку согласия на обработку номера. Правила розыгрыша, призы и их выдачу берёт на себя Saule.</li>
-        <li>Промокод или скидка на следующую покупку.</li>
-        <li>Подарок в магазине: на экране финала уникальный код, его проверяют на кассе (нужен сервер, подходит для ценных призов).</li>
-      </ul>
-    </div>
-    <div class="block">
-      <h3>Что входит в работу</h3>
-      <ul class="list" id="q-incl"></ul>
-    </div>
-    <div class="block">
-      <h3>Что обсудим на созвоне</h3>
-      <p>Это 10–15 минут разговора, можно ответить и письменно. Если чего-то пока нет, подскажем.</p>
-      <ul class="list">
-        <li>Тираж: сколько коробок в партии и будет ли несколько партий.</li>
-        <li>Сроки производства: когда печатаются коробки и успеваем ли добавить QR.</li>
-        <li>Где можно разместить QR: внутри крышки, на дне или на карточке-вкладыше.</li>
-        <li>Может ли типография напечатать свой код на каждой коробке (нужно для защищённого варианта).</li>
-        <li>Какой финал и приз: кто выдаёт приз, будет ли розыгрыш.</li>
-        <li>Сроки акции: с какого и по какое число игра должна работать.</li>
-        <li>Есть ли исходные файлы героев и логотипа.</li>
-      </ul>
-    </div>
-    <div class="price" id="q-price"></div>
+    <p>Сколько заказов в акции, столько и кодов: каждый уникальный. Итоговая цена зависит от сложности игры и тиража, то есть от количества кодов.</p>
   </section>
+
+  <nav class="tabs" id="tabs" aria-label="Игры"></nav>
+  <div id="panels"></div>
 
   <section class="bonus">
     <h2>Выгода для бренда</h2>
     <div class="bn">
-      <div><span>📣</span><h3>Вирусность</h3><p>Например, покупатель получает картинку <span id="share-txt">«Я спас Новый год!»</span>, чтобы опубликовать её в сторис.</p></div>
-      <div class="opt-extra"><span>🎨</span><span class="tag">Дополнительно</span><h3>Художник из Казахстана</h3><p>Рисунки для игры может нарисовать художник из Казахстана. Это отдельная договорённость: стоимость и сроки художник обсуждает индивидуально, поэтому в цену пакетов она не входит.</p></div>
+      <div><span>📣</span><h3>Вирусность</h3><p>Например, покупатель получает новогоднюю картинку со своим результатом, чтобы опубликовать её в сторис.</p></div>
+      <div><span>🎨</span><span class="tag">Дополнительно</span><h3>Художник из Казахстана</h3><p>Рисунки для игры может нарисовать художник из Казахстана. Это отдельная договорённость: стоимость и сроки художник обсуждает индивидуально, поэтому в цену пакетов она не входит.</p></div>
     </div>
   </section>
 
@@ -442,379 +453,529 @@ footer{margin-top:22px;font-size:12px;color:var(--muted)}
     <h2>Как начать</h2>
     <ol>
       <li><b>Выбираете игру и пакет.</b> Можно взять одну игру или несколько.</li>
-      <li><b>Созвон на 10–15 минут.</b> Обсуждаем героев, приз и где будут QR.</li>
-      <li><b>Договор, оплата и файлы.</b> Срок считаем с момента, когда есть оплата и файлы героев и логотипа.</li>
-      <li><b>Через 1–2 недели</b> готовая игра и QR-коды для печати, срок зависит от пакета.</li>
+      <li><b>Созвон на 10–15 минут.</b> Обсуждаем тираж, призы и где будут коды.</li>
+      <li><b>Договор, оплата и файлы.</b> Срок считаем с момента, когда есть оплата, логотип и материалы бренда.</li>
+      <li><b>Через 1–2 недели</b> готовая игра и коды для печати, срок зависит от пакета.</li>
     </ol>
-    <p class="deadline">Чтобы игра заработала в декабре, решение нужно до 25 ноября. QR-коды даём в первые 2–3 дня после получения файлов, чтобы успеть с печатью вкладышей или наклеек.</p>
-    <p class="ask">Делаем такой вариант? Выберите игру, и договоримся о созвоне 🤍</p>
-    <a class="wa" href="https://wa.me/77066767162?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D1%8B%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%D0%B8%20%D0%B8%D0%B3%D1%80%D1%8B%20%D0%B4%D0%BB%D1%8F%20Saule%2C%20%D1%85%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C" target="_blank" rel="noopener">💬 Написать в WhatsApp</a>
+    <p class="deadline">Чтобы игра заработала в декабре, решение лучше принять до 4 декабря. Коды для печати даём в первые 2–3 дня после получения файлов.</p>
+    <p class="ask">Выберите игру, и договоримся о созвоне 🤍</p>
+    <a class="wa" href="https://wa.me/77066767162?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9C%D1%8B%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%D0%B8%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B5%20%D0%B8%D0%B3%D1%80%D1%8B%20%D0%B4%D0%BB%D1%8F%20Gasteria%2C%20%D1%85%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C" target="_blank" rel="noopener">💬 Написать в WhatsApp</a>
   </section>
 
-  <footer>SHŪ для Saule · ноябрь 2026</footer>
+  <footer>SHŪ Studio для Gasteria · ноябрь 2026</footer>
 </div>
+<div class="modal" id="modal" hidden></div>
 
+<script>window.BRAND_GAME={"catcher": "🛍️", "toys": ["☕", "🍝", "🍕", "🥩", "🍰"], "combo": {"items": [{"k": "ball", "e": "🔴", "n": "Шар", "src": "☕ Латте"}, {"k": "star", "e": "⭐", "n": "Звезда", "src": "🥤 Раф"}, {"k": "bell", "e": "🔔", "n": "Колокольчик", "src": "☕ Капучино"}, {"k": "flake", "e": "❄️", "n": "Снежинка", "src": "🍝 Паста"}, {"k": "candy", "e": "🍬", "n": "Конфета", "src": "🍕 Пицца"}, {"k": "deer", "e": "🦌", "n": "Олень", "src": "🥩 Стейк"}, {"k": "cone", "e": "🌲", "n": "Шишка", "src": "🍰 Десерт"}], "combos": [{"need": {"ball": 1, "star": 1}, "prize": "Кофе в подарок"}, {"need": {"bell": 1, "flake": 1, "cone": 1}, "prize": "Десерт с витрины: медовик, чизкейк или Наполеон"}, {"need": {"ball": 1, "star": 1, "candy": 1, "deer": 1, "cone": 1}, "prize": "Новогодний торт"}]}, "city": [{"e": "🍳", "t": "Закажите новогодний завтрак"}, {"e": "👫", "t": "Приходите с другом", "bonus": "Второй кофе в подарок"}, {"e": "🍝", "t": "Попробуйте пасту дня"}, {"e": "🏙️", "t": "Загляните в другую Gasteria"}, {"e": "📸", "t": "Сфотографируйте ёлку в зале"}, {"e": "🍰", "t": "Возьмите десерт с витрины"}], "cityPrize": "Новогодний подарок от Gasteria.", "path": {"points": [{"e": "☕", "t": "Кофе"}, {"e": "🍝", "t": "Паста"}, {"e": "🍕", "t": "Пицца"}, {"e": "🥩", "t": "Стейк"}, {"e": "🍰", "t": "Десерт"}], "prize": "Подарок от Gasteria: кофе или десерт с витрины. Покажите экран на кассе."}, "advent2": {"notes": ["Окошки с новогодними пожеланиями и сюрпризами Gasteria.", "Окошки с пунктирной рамкой дарят партнёры, остальные дарит Gasteria."], "wish": [["🍯", "Кусочек медовика к кофе", "К любому напитку", ""], ["💛", "Пожелание", "Пусть декабрь будет тёплым.", "w"], ["🍰", "Чизкейк дня", "Десерт с витрины", ""], ["✨", "Пожелание", "Пусть рядом будут те, с кем уютно.", "w"], ["🍝", "Паста дня со скидкой", "Только сегодня", ""], ["❄️", "Пожелание", "Пусть каждое утро начинается с любимого кофе.", "w"], ["☕", "Сюрприз от бариста", "Спросите у бариста", ""], ["🌟", "Пожелание", "Пусть задуманное сбудется.", "w"]], "partners": [["💐", "Подарок от партнёра: цветочная лавка", "Скидка на букет.", "p"], ["🍯", "Кусочек медовика к кофе", "К любому напитку", ""], ["🎬", "Партнёр: кинотеатр", "Скидка на билет.", "p"], ["🍰", "Чизкейк дня", "Десерт с витрины", ""], ["💅", "Партнёр: салон красоты", "Скидка на услугу.", "p"], ["☕", "Сюрприз от бариста", "Спросите у бариста", ""]], "last": ["🎄", "Новогодний торт", "Главный подарок сезона от Gasteria", ""]}, "acity": {"note": "Партнёры и подарки в демо для примера: партнёров приглашает Gasteria, подарки партнёры предоставляют сами. Нажмите на горящий дом.", "houses": [["🏛️", "Gasteria Туран", "Кусочек медовика к кофе", "g"], ["💐", "Цветочная лавка", "Скидка на букет", "p"], ["🎬", "Кинотеатр", "Скидка на билет", "p"], ["💅", "Салон красоты", "Скидка на услугу", "p"], ["🍰", "Витрина Gasteria", "Чизкейк дня", "g"], ["📚", "Книжный", "Скидка на книгу", "p"], ["🏋️", "Фитнес-студия", "Пробное занятие", "p"], ["📸", "Фотостудия", "Скидка на новогоднюю фотосессию", "p"], ["🏙️", "Gasteria Токпанова", "Сюрприз от бариста", "g"], ["⛸️", "Каток", "Скидка на прокат коньков", "p"], ["🎨", "Детская студия", "Скидка на новогодний мастер-класс", "p"], ["🎄", "Ёлка Gasteria", "Новогодний торт", "g"]]}, "wishes": ["Пусть в новом году будет много поводов для сладкого.", "Пусть каждое утро начинается с любимого кофе.", "Пусть рядом всегда будут те, с кем тепло.", "Пусть всё задуманное сбывается легко.", "Пусть дом будет полон смеха и вкусных ужинов.", "Пусть новый год будет щедрым на добрые встречи.", "Пусть хватает времени и на себя, и на близких.", "Пусть удача приходит без опозданий.", "Пусть зима будет уютной, а весна ранней.", "Пусть каждый день будет хоть немного праздником."]};</script>
 <script>
 (function(){
-const HEROES=[
-  {id:'red',name:'Герой 1',W:440,H:580,nose:[232.8,264],eyeY:224,eyes:[[180,224.5],[281,223]],k:.6},
-  {id:'green',name:'Герой 2',W:440,H:570,nose:[206.7,252],eyeY:213,eyes:[[164,213],[252.5,213]],k:.66}
-];
-const MOUTHS={open:{w:144,h:78,ax:72.5},o:{w:58,h:76,ax:29.5},i:{w:185,h:45,ax:94.5},closed:{w:146,h:34,ax:73}};
-const A='assets/';
-const full=h=>A+h.id+'_full.webp';
-Object.keys(MOUTHS).forEach(k=>{const i=new Image();i.src=A+'mouth_'+k+'.webp';});
-HEROES.forEach(h=>['body','eyes','full'].forEach(p=>{const i=new Image();i.src=A+h.id+'_'+p+'.webp';}));
-const heroById=id=>HEROES.find(x=>x.id===id)||HEROES[0];
-function picker(el,sel,onPick){
-  el.innerHTML=HEROES.map(h=>`<button type="button" class="hero-pick" data-id="${h.id}" aria-pressed="${h.id===sel}"><img src="${full(h)}" alt="">${h.name}</button>`).join('');
-  el.onclick=e=>{const b=e.target.closest('.hero-pick');if(!b)return;
-    el.querySelectorAll('.hero-pick').forEach(x=>x.setAttribute('aria-pressed',x===b));onPick(b.dataset.id);};
-}
-const store={get(k,d){try{const v=localStorage.getItem('saule_'+k);return v?JSON.parse(v):d}catch(e){return d}},
-  set(k,v){try{localStorage.setItem('saule_'+k,JSON.stringify(v))}catch(e){}}};
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const A='assets/';
+const money=n=>n.toLocaleString('ru-RU').replace(/[,  ]/g,' ')+' ₸';
+const rcode=(p)=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<8;i++)s+=c[Math.floor(Math.random()*c.length)];return (p||'NY')+'-'+s.slice(0,4)+'-'+s.slice(4);};
+const PLAYER=(()=>{try{let v=localStorage.getItem('shuny_player');if(!v){const w=['ЁЛКА','СНЕГ','ЗВЕЗДА','ШАР','ИСКРА'];v=w[Math.floor(Math.random()*w.length)]+'-'+(1000+Math.floor(Math.random()*9000));localStorage.setItem('shuny_player',v);}return v;}catch(e){return 'ЁЛКА-4821';}})();
 
-/* ---------- 1. Friend ---------- */
-let fHero=heroById(store.get('fh2','red')).id,ctx=null,busy=false,talking=false,lean=0,squash=[1,1];
-let sat={v:70,t:Date.now()};                                 // demo always starts fed and happy
-const body=$('pet-body'),move=$('pet-move'),mouthEl=$('l-mouth'),eyesEl=$('l-eyes'),happyEl=$('l-happy');
-function audio(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();return ctx;}
-function setMouth(kind,frown){
-  const h=heroById(fHero),m=MOUTHS[kind];
-  mouthEl.src=A+'mouth_'+kind+'.webp';
-  mouthEl.style.width=(m.w*h.k/h.W*100)+'%';
-  mouthEl.style.left=((h.nose[0]-m.ax*h.k)/h.W*100)+'%';
-  mouthEl.style.top=((h.nose[1]+4+(frown?6:0))/h.H*100)+'%';
-  mouthEl.style.transform=frown?'scaleY(-1)':'';
+function modal({em='🎁',title,text='',code='',btn='Готово'}){
+  const m=$('modal');
+  m.innerHTML=`<div class="modal-card" role="dialog" aria-modal="true"><div class="em">${em}</div><h3>${title}</h3>${text?`<p>${text}</p>`:''}${code?`<div class="coupon"><small>Промокод</small><b>${code}</b></div>`:''}<button class="btn" type="button" id="m-ok">${btn}</button></div>`;
+  m.hidden=false;$('m-ok').onclick=()=>{m.hidden=true;};$('m-ok').focus();
 }
-function idleMouth(){setMouth('closed',sat.v<25);}
-function setEyes(mode){ // normal | blink | happy
-  eyesEl.style.transform=mode==='blink'?'scaleY(.08)':'';
-  eyesEl.style.opacity=mode==='happy'?0:1;happyEl.style.opacity=mode==='happy'?1:0;
-}
-function applyBody(){body.style.transform=`rotate(${lean}deg) scale(${squash[0]},${squash[1]})`;}
-function drawFriend(){
-  const h=heroById(fHero);
-  $('pet').style.aspectRatio=h.W+'/'+h.H;
-  $('l-body').src=A+h.id+'_body.webp';eyesEl.src=A+h.id+'_eyes.webp';
-  eyesEl.style.transformOrigin=`50% ${h.eyeY/h.H*100}%`;
-  happyEl.setAttribute('viewBox',`0 0 ${h.W} ${h.H}`);
-  happyEl.innerHTML=h.eyes.map(([x,y])=>`<path d="M${x-27} ${y+10} Q${x} ${y-24} ${x+27} ${y+10}" fill="none" stroke="#1a0c0e" stroke-width="9" stroke-linecap="round"/>`).join('');
-  idleMouth();setEyes('normal');
-}
-picker($('pick-drug'),fHero,id=>{fHero=id;store.set('fh2',id);drawFriend();
-  move.animate([{transform:'translateY(0)'},{transform:'translateY(-24px)'},{transform:'translateY(0)'}],{duration:420,easing:'ease-out'});});
-drawFriend();
-function say(t,cls){const s=$('friend-status');s.textContent=t;s.className='status '+(cls||'');}
-function satDraw(){$('sat-bar').style.width=Math.round(sat.v)+'%';store.set('sat',{v:sat.v,t:Date.now()});}
-satDraw();
-let wasHungry=sat.v<25;
-setInterval(()=>{sat.v=Math.max(0,sat.v-.12);satDraw();
-  const hungry=sat.v<25;if(hungry!==wasHungry){wasHungry=hungry;if(!busy&&!talking)idleMouth();if(hungry)say('Я проголодался… Покорми меня 🥺');}},1000);
-if(sat.v<25)say('Я проголодался… Покорми меня 🥺');
 
-// blinking
-(function blinkLoop(){setTimeout(async()=>{if(!busy&&eyesEl.style.opacity!=='0'){setEyes('blink');await sleep(110);if(eyesEl.style.opacity!=='0')setEyes('normal');}blinkLoop();},1800+Math.random()*3200);})();
-
-// sounds, generated on the phone: crunch = short filtered noise bursts, yum = rising blip
-function crunch(){const ac=audio(),t=ac.currentTime;
-  for(let j=0;j<3;j++){const n=ac.sampleRate*.05,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
-    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
-    const s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1600+Math.random()*2600;f.Q.value=.9;
-    const g=ac.createGain();g.gain.value=.9;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t+j*.028+Math.random()*.01);}}
-function blip(f0,f1,dur){const ac=audio(),t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
-  o.type='triangle';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur+.05);}
-
-function burst(chars,n){const hs=$('hearts');for(let i=0;i<n;i++){const d=document.createElement('span');d.className='heart';d.textContent=chars[i%chars.length];
-  d.style.left=(36+Math.random()*28)+'%';d.style.top='40%';d.style.animationDelay=(i*.12)+'s';hs.appendChild(d);setTimeout(()=>d.remove(),1600);}}
-function crumbs(color){const st=$('friend-stage'),r=st.getBoundingClientRect(),m=mouthEl.getBoundingClientRect();
-  for(let i=0;i<7;i++){const c=document.createElement('span');c.className='crumb';c.style.background=color;
-    c.style.left=(m.left-r.left+m.width/2)+'px';c.style.top=(m.top-r.top+m.height/2)+'px';st.appendChild(c);
-    const dx=(Math.random()-.5)*120,dy=30+Math.random()*70;
-    c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${dx*4}deg)`,opacity:0}],{duration:600+Math.random()*300,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>c.remove();}}
-
-async function happy(msg){setEyes('happy');setMouth('open');blip(420,880,.25);
-  if(!reduced)move.animate([{transform:'translateY(0) scale(1,1)'},{transform:'translateY(4px) scale(1.06,.92)',offset:.2},{transform:'translateY(-34px) scale(.96,1.05)',offset:.55},{transform:'translateY(0) scale(1,1)'}],{duration:620,easing:'ease-out'});
-  burst(['💖','✨','💖'],3);if(msg)say(msg,'ok');await sleep(900);setEyes('normal');idleMouth();}
-async function shakeNo(msg){setMouth('closed');lean=0;applyBody();
-  if(!reduced)move.animate([0,-9,9,-7,7,0].map(d=>({transform:`rotate(${d}deg)`})),{duration:600});
-  blip(300,200,.18);say(msg,'bad');await sleep(650);idleMouth();}
-
-// food
-const FOODS=[{e:'🍪',n:'печенье',v:20,c:'#C98A4B'},{e:'🍊',n:'мандарин',v:25,c:'#F28C1E'},{e:'🍬',n:'конфету',v:15,c:'#E2457A'},{e:'🍫',n:'шоколад',v:20,c:'#6B3B22'}];
-function drawTray(){$('tray').innerHTML=FOODS.map((f,i)=>`<button type="button" class="food" data-i="${i}" aria-label="Угостить: ${f.n}">${f.e}</button>`).join('');}
-drawTray();
-function mouthCenter(){const m=mouthEl.getBoundingClientRect();return[m.left+m.width/2,m.top+m.height/2];}
-async function eat(f,clone){
-  busy=true;lean=0;applyBody();
-  if(sat.v>=100){clone&&clone.remove();await shakeNo('Я наелся! Приходи позже 🙂');busy=false;return;}
-  if(clone){const[mx,my]=mouthCenter();clone.style.transition='left .14s ease-in, top .14s ease-in, transform .14s ease-in, opacity .14s';
-    clone.style.left=mx+'px';clone.style.top=my+'px';clone.style.transform='translate(-50%,-50%) scale(.25)';clone.style.opacity='.4';await sleep(140);clone.remove();}
-  const seq=['o','closed','i','closed'];
-  for(let r=0;r<3;r++)for(const k of seq){
-    setMouth(k);squash=k==='o'?[.97,1.04]:k==='i'?[1.04,.97]:[1.02,.98];applyBody();
-    if(k==='closed'){crunch();if(r<2)crumbs(f.c);}
-    await sleep(115);}
-  squash=[1,1];applyBody();
-  sat.v=Math.min(100,sat.v+f.v);satDraw();wasHungry=sat.v<25;
-  await happy(sat.v>=100?'Ммм, вкусно! Я наелся 🥰':`Ням! Вкусное ${f.n==='конфету'?'угощение':f.n}!`);
-  busy=false;
-}
-let drag=null;
-$('tray').addEventListener('pointerdown',e=>{
-  const b=e.target.closest('.food');if(!b||busy||talking)return;audio().resume?.();e.preventDefault();
-  b.setPointerCapture(e.pointerId);
-  const f=FOODS[+b.dataset.i],clone=document.createElement('div');clone.className='drag';clone.textContent=f.e;
-  clone.style.left=e.clientX+'px';clone.style.top=e.clientY+'px';document.body.appendChild(clone);
-  b.style.opacity=.3;drag={b,f,clone,x0:e.clientX,y0:e.clientY,near:false};
-});
-$('tray').addEventListener('pointermove',e=>{if(!drag)return;
-  drag.clone.style.left=e.clientX+'px';drag.clone.style.top=e.clientY+'px';
-  const[mx,my]=mouthCenter(),d=Math.hypot(e.clientX-mx,e.clientY-my),near=d<170;
-  if(near!==drag.near){drag.near=near;if(near&&sat.v<100){setMouth('open');setEyes('normal');}else idleMouth();}
-  lean=near?Math.max(-8,Math.min(8,(e.clientX-mx)/12)):0;applyBody();
-});
-function endDrag(e){if(!drag)return;const{b,f,clone,x0,y0}=drag;drag=null;b.style.opacity='';
-  const[mx,my]=mouthCenter(),d=Math.hypot(e.clientX-mx,e.clientY-my);
-  if(d<110){eat(f,clone);return;}
-  lean=0;applyBody();idleMouth();
-  if(Math.hypot(e.clientX-x0,e.clientY-y0)<8){clone.remove();say('Перетащи угощение герою прямо в рот 👄');return;}
-  const r=b.getBoundingClientRect();clone.style.transition='left .25s, top .25s';clone.style.left=(r.left+r.width/2)+'px';clone.style.top=(r.top+r.height/2)+'px';
-  setTimeout(()=>clone.remove(),260);}
-$('tray').addEventListener('pointerup',endDrag);
-$('tray').addEventListener('pointercancel',endDrag);
-$('tray').addEventListener('keydown',e=>{const b=e.target.closest('.food');if(b&&(e.key==='Enter'||e.key===' ')&&!busy&&!talking){e.preventDefault();audio().resume?.();eat(FOODS[+b.dataset.i],null);}});
-$('pet').onclick=async()=>{if(busy||talking)return;busy=true;audio().resume?.();
-  if(sat.v<25){await shakeNo('Сначала покорми меня 🥺');busy=false;return;}
-  await happy('Хи-хи, щекотно!');busy=false;};
-
-// voice: record, play back faster and higher, mouth follows loudness
-async function playBack(arrayBuf){
-  const ac=audio();let buf;
-  try{buf=await ac.decodeAudioData(arrayBuf);}catch(e){say('Не получилось прочитать запись, попробуй ещё раз.','bad');return;}
-  const src=ac.createBufferSource();src.buffer=buf;src.playbackRate.value=1.6;
-  const an=ac.createAnalyser();an.fftSize=512;src.connect(an);an.connect(ac.destination);
-  const data=new Uint8Array(an.fftSize);let on=true,last='',lt=0;talking=true;
-  (function loop(now){if(!on)return;an.getByteTimeDomainData(data);let m=0;for(const v of data)m=Math.max(m,Math.abs(v-128));
-    const k=m<7?'closed':m<20?'i':m<38?'o':'open';
-    if(k!==last&&now-lt>70){last=k;lt=now;setMouth(k);squash=k==='open'?[1.02,1.02]:[1,1];applyBody();}
-    requestAnimationFrame(loop);})(0);
-  src.onended=()=>{on=false;talking=false;squash=[1,1];applyBody();idleMouth();say('Скажи ещё что-нибудь!','ok');};
-  say('Герой повторяет…');src.start();
-}
-let rec=null,chunks=[],recTimer=null;
-$('rec').onclick=async()=>{
-  audio().resume?.();
-  if(rec&&rec.state==='recording'){rec.stop();return;}
-  try{
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    chunks=[];rec=new MediaRecorder(stream);
-    rec.ondataavailable=e=>chunks.push(e.data);
-    rec.onstop=async()=>{clearTimeout(recTimer);stream.getTracks().forEach(t=>t.stop());$('rec').textContent='🎤 Скажи что-нибудь';
-      const b=new Blob(chunks);playBack(await b.arrayBuffer());};
-    rec.start();$('rec').textContent='⏹ Стоп';say('Слушаю… (до 5 секунд)');setMouth('closed');setEyes('normal');
-    recTimer=setTimeout(()=>rec.state==='recording'&&rec.stop(),5000);
-  }catch(e){$('file-rec').hidden=false;say('Микрофон в этом окне недоступен, используй кнопку «Записать голос».','bad');}
-};
-$('voice-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;audio().resume?.();playBack(await f.arrayBuffer());e.target.value='';};
-
-// advent: one window per day from the campaign start date to 31 December
-const ADVENT_START=new Date(2026,11,1);               // start date of the campaign (month is 0-based)
-const ADV_END=new Date(ADVENT_START.getFullYear(),11,31);
-const ADV_DAYS=Math.round((ADV_END-ADVENT_START)/864e5)+1;
-const advDate=i=>{const d=new Date(ADVENT_START);d.setDate(d.getDate()+i);return d;};
-const dm=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0');
-document.querySelectorAll('.adv-d').forEach(el=>el.textContent=dm(advDate(+el.dataset.o)));
-$('advent').innerHTML=Array.from({length:ADV_DAYS},(_,i)=>`<button type="button" class="day ${i===0?'open today':''}" data-d="${i}" aria-label="${dm(advDate(i))}">${advDate(i).getDate()}</button>`).join('');
-$('advent').onclick=e=>{const d=e.target.closest('.day');if(!d)return;const n=+d.dataset.d;const s=$('advent-status');const ds=dm(advDate(n));
-  if(n===0){s.className='status ok';
-    if(!FOODS.some(f=>f.e==='🍰')){FOODS.push({e:'🍰',n:'торт',v:35,c:'#F4D9C6'});drawTray();}
-    s.textContent=ds+': новое угощение, праздничный торт 🍰 Он уже на тарелке.';}
-  else{s.className='status';s.textContent=`${ds} это окошко откроется в свой день. QR с новой упаковки даёт бонус сразу.`;}};
-
-/* ---------- price & terms (fill in) ---------- */
-const QPK=[
-  {n:'Старт',d:'Игра на карте, 5 разных QR на партию',p:350000,t:'1,5 недели'},
-  {n:'Оптимальный',d:'Старт + одна мини-игра на все точки',p:450000,t:'2 недели',best:1},
-  {n:'Защищённый',d:'Оптимальный + свой код в каждой коробке',p:600000,t:'2 недели'}];
-const PRICES={
-  drug:{pk:[{n:'Старт',d:'Мой новогодний друг',p:300000,t:'1 неделя'},
-            {n:'Коллекция',d:'Друг + разные герои в разных коробках',p:400000,t:'1 неделя',best:1},
-            {n:'Всё включено',d:'Друг + разные герои + адвент-календарь',p:550000,t:'1,5 недели'}],
-    note:'Адвент-календарь можно добавить к любому пакету, доплата от 150 000 ₸.'},
-  karta:{pk:QPK,note:'Своя мини-игра на каждой точке вместо одной: доплата от 150 000 ₸, точная цена зависит от выбранных игр.'},
-  ded:{pk:QPK.map(x=>({...x,d:x.d.replace('Игра на карте','Спасение Деда Мороза')})),note:'Своя мини-игра на каждой точке вместо одной: доплата от 150 000 ₸, точная цена зависит от выбранных игр.'}
-};
-const TERMS=['Игра работает до 31 января 2027. Размещение игры на время акции (до 2 месяцев) входит в стоимость, продление от 15 000 ₸ в месяц.',
-  'Сервер для уникальных кодов и розыгрыша в цену не входит, считаем по тиражу и сроку акции.',
+/* ---------- shared texts ---------- */
+const TERMS=['Игра работает до 31 января 2027. Размещение игры на время акции входит в стоимость.',
+  'Для короткой акции (до 31 января 2027) сервер и база кодов входят в стоимость. Для более долгой акции цена сервера зависит от срока, то есть до какого числа работает игра, а цена QR-кодов зависит от их количества.',
   'Оплата: 50% предоплата, 50% после сдачи игры. Работаем по договору и счёту от ТОО «SHŪ».',
-  'Права на героев, логотип и брендинг остаются у Saule. Движок и код игры остаются у SHŪ, Saule получает право использовать игру на срок акции.',
+  'Права на героев, логотип и брендинг остаются у заказчика. Движок и код игры остаются у SHŪ, заказчик получает право использовать игру на срок акции.',
   'Два круга правок входят. Дополнительные правки и новые идеи оплачиваются отдельно и могут сдвинуть срок.'];
-const money=n=>n.toLocaleString('ru-RU').replace(/[,\u00a0\u202f]/g,' ')+' ₸';
-function drawPrice(el,k){const p=PRICES[k];
-  el.innerHTML=`<h3>Пакеты</h3><div class="pks">${p.pk.map(x=>`<div class="pk ${x.best?'best':''}">${x.best?'<span class="ribbon">Рекомендуем</span>':''}<h4>${x.n}</h4><p>${x.d}</p><b>от ${money(x.p)}</b><small>${x.t}</small></div>`).join('')}</div>
-    <p class="pk-note">${p.note} Срок считается после оплаты и получения файлов героев и логотипа от Saule.</p>
-    <div class="terms"><h4>Условия</h4><ul class="list">${TERMS.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;}
-document.querySelectorAll('.price[data-k]').forEach(el=>drawPrice(el,el.dataset.k));
+const INCL_BASE=['Готовая игра в стиле этого демо, доработанная под ваш бренд.','Уникальные коды под ваш тираж и файлы для печати.','Сохранение прогресса и код игрока для другого устройства.','Статистика: сколько кодов активировано и сколько дошли до финала.','Проверка на iPhone и Android, один созвон и два круга правок.'];
+const extra=(title,html)=>`<div class="extra"><span class="tag">Дополнительная идея</span><h3>${title}</h3>${html}</div>`;
 
-/* ---------- 2/3. Quest ---------- */
-const CODES=['SL-4K7Q','SL-9XM2','SL-2PWD','SL-7HTR','SL-5NBE','SL-8JCV','SL-3LYA'];
-const TAKEN='SL-1ZZZ';
-const QUESTS={
-  karta:{title:'Карта сокровищ',lead:'Пять точек на новогодней карте. Каждую открывает QR из новой коробки. Пройди все пять и найди клад.',
-    finalT:'Клад найден!',share:'Я нашёл новогодний клад!',villain:false,goal:'🎁',
-    how:'Покупатель сканирует QR из коробки, и на карте открывается следующая точка. 5 точек, 5 сканов, в конце сундук с призом.',
-    incl:['Готовая игра в стиле этого демо, доработанная и с героями Saule.','Карта и герои Saule по их файлам. Сколько героев, обсудим на созвоне.','Запуск по QR, проверка на iPhone и Android.','QR-коды в файлах для печати.','Один созвон по деталям и два круга правок.']},
-  ded:{title:'Спасите Деда Мороза!',lead:'Подарки потерялись, и мешок Деда Мороза опустел. Каждый QR из коробки возвращает один подарок. Верни все 5, и праздник спасён.',
-    finalT:'Праздник спасён!',share:'Я спас Новый год!',villain:true,goal:'🎁',item:'🎁',
-    how:'Покупатель сканирует QR из коробки, герой продвигается по карте, и в мешок Деда Мороза возвращается подарок. После 5 сканов мешок полный, и Дед Мороз снова улыбается.',
-    incl:['Готовая игра в стиле этого демо, доработанная и с героями Saule.','Дед Мороз, мешок, карта и герои Saule по их файлам. Сколько героев, обсудим на созвоне.','Запуск по QR, проверка на iPhone и Android.','QR-коды в файлах для печати.','Один созвон по деталям и два круга правок.']}
-};
-const PTS=[[70,230],[180,160],[300,215],[410,120],[525,175]];
-let qk='karta',qs=null;
-function qLoad(){qs=store.get('q_'+qk,{hero:'red',done:0,used:[],stickers:0});qs.hero=heroById(qs.hero).id;}
-function qSave(){store.set('q_'+qk,qs);}
-const MP=[[320,872],[355,657],[355,512],[215,458],[315,222]],MW=572,MH=1024;
-function drawMap2(){
-  const Q=QUESTS[qk],h=heroById(qs.hero);let o='';
-  MP.forEach(([x,y],i)=>{const done=i<qs.done,cur=i===qs.done&&qs.done<5;
-    if(done||cur){const w=MW*.15,hh=w/1.2;
-      o+=`<div class="mp ${cur?'cur':''}" style="left:${x/MW*100}%;top:${y/MH*100}%;background-size:${MW/w*100}% auto;background-position:${(x-w/2)/(MW-w)*100}% ${(y-hh/2)/(MH-hh)*100}%;${cur?'background:none':''}"></div>`;}});
-  const g=MP[4];o+=`<span class="mgoal" style="left:${(g[0]+95)/MW*100}%;top:${(g[1]-10)/MH*100}%">${qs.done>=5?'🎉':Q.goal}</span>`;
-  const p=MP[Math.min(qs.done,4)];o+=`<img class="mhero" src="${full(h)}" alt="" style="left:${(p[0]+72)/MW*100}%;top:${(p[1]+18)/MH*100}%">`;
-  $('map-over').innerHTML=o;
+const GAMES=[
+ {"id": "battle", "em": "☕", "title": "Битва филиалов", "short": "Туран против Токпанова: каждый заказ приносит баллы своему филиалу", "from": 300000, "term": "1,5 недели", "lead": "Туран против Токпанова: каждый заказ в Gasteria даёт код, а код приносит баллы своему филиалу. Табло показывает, кто ведёт, а гостей филиала-победителя ждёт подарок от Gasteria.", "how": "<ol class=\"list g-steps\"><li><b>Каждый заказ в Gasteria даёт код.</b> QR на стакане навынос, на карточке в папке со счётом или на вкладыше в коробке торта.</li><li><b>Код приносит баллы своему филиалу:</b> Туран против Токпанова.</li><li><b>Табло в реальном времени</b> показывает, кто ведёт.</li><li><b>Гостям филиала-победителя подарок от Gasteria.</b> Какой подарок, решает Gasteria.</li><li><b>Персоналу мотивация:</b> команда филиала болеет за свою точку.</li><li><b>Руководству статистика по точкам:</b> сколько заказов и кодов дал каждый филиал.</li></ol>", "pw": "<b>Почему такая цена.</b> В цену входят табло филиалов, баллы за каждый код и итоги битвы. Пакет с подарками добавляет выдачу подарков гостям филиала-победителя.<br><b>Цена от 300 000 ₸</b>: зависит от количества точек и покупателей (тиража кодов). Больше заведений и покупателей: чуть выше цена.","extras":[extra("Битва напитков","<p>Вместо точек соревнуются напитки: латте против рафа и капучино.</p>")],"pk":[{"n": "Старт", "d": "Битва филиалов с табло", "p": 300000, "t": "1,5 недели"}, {"n": "С подарками", "d": "Старт + подарки гостям филиала-победителя (подарки предоставляет Gasteria)", "p": 400000, "t": "2 недели", "best": 1}]},
+ {"id": "combo", "em": "🎄", "title": "Ёлочные игрушки за блюда", "short": "Каждый напиток и блюдо дают игрушку, наборы игрушек дают подарки", "from": 350000, "term": "1,5 недели", "lead": "Латте дарит шар, раф звезду, капучино колокольчик, паста снежинку, пицца конфету, стейк оленя, десерт шишку. Соберите набор игрушек и обменяйте его на подарок: кофе, десерт с витрины или новогодний торт.", "how": "Каждый код с покупки добавляет игрушку того блюда, которое купил покупатель. Наборы из 2, 3 или 5 игрушек дают разные подарки. Если какая-то игрушка не нужна, две одинаковые меняются на одну недостающую.", "pw": "<b>Почему такая цена.</b> В цену входят 7 игрушек под блюда меню, наборы с подарками, обмен игрушек и уникальный код на каждый заказ. Пакет с ёлкой добавляет свою ёлку покупателя и картинку для сторис.<br><b>Цена от 350 000 ₸</b>: зависит от количества точек и покупателей (тиража кодов). Больше заведений и покупателей: чуть выше цена.","extras":["<div class=\"block\"><h3>Как это увеличивает продажи</h3><p>Для набора не хватает одной игрушки, и гость докупает нужную позицию: к латте берёт десерт, к пасте напиток. Растёт число позиций в заказе и средняя сумма заказа.</p></div>",extra("Редкая золотая игрушка","<p>Иногда вместо обычной игрушки выпадает золотая: она заменяет любую. Повод заказать ещё.</p>"),extra("Ёлка дома","<p>Собранные игрушки висят на виртуальной ёлке покупателя. Ёлкой можно поделиться в сторис.</p>")],"pk":[{"n": "Старт", "d": "Игрушки за блюда, наборы и обмен", "p": 350000, "t": "1,5 недели"}, {"n": "С ёлкой", "d": "Старт + своя ёлка и сторис", "p": 450000, "t": "2 недели", "best": 1}]},
+ {"id": "acity", "em": "🏘️", "title": "Адвент-город с партнёрами", "short": "Каждый день или код с заказа зажигает дом партнёра с подарком", "from": 350000, "term": "1,5 недели", "lead": "Зимний город, где каждый дом принадлежит партнёру Gasteria: цветочной лавке, кинотеатру, салону красоты, книжному, фитнес-студии. Каждый день или каждый код с заказа в Gasteria зажигает новый дом и открывает подарок партнёра. В домах Gasteria ждут подарки от Gasteria.", "how": "Гость сканирует код с заказа в Gasteria и попадает в город. Каждый день загорается новый дом, а код с заказа зажигает ещё один. Нажмите на горящий дом, и откроется подарок: подарок партнёра гость получает у партнёра, подарок Gasteria на кассе. Партнёров приглашает Gasteria, свои подарки партнёры предоставляют сами.", "pw": "<b>Почему такая цена.</b> В цену входят зимний город из 12 домов, подарки Gasteria и партнёров, дома, которые загораются по дням и по кодам с заказов. Пакет на весь декабрь добавляет новый дом на каждый день до 31 декабря и сторис-открытку, поэтому он дороже.<br><b>Цена от 350 000 ₸</b>: зависит от количества точек и покупателей (тиража кодов) и количества партнёров. Больше заведений, покупателей и партнёров: чуть выше цена.","extras":["<div class=\"block\"><h3>Почему это выгодно Gasteria</h3><ul class=\"list\"><li><b>Дешевле для Gasteria.</b> Призы дают партнёры, поэтому акция обходится Gasteria дешевле.</li><li><b>Аудитория партнёров.</b> Партнёры приводят свою аудиторию и рассказывают о Gasteria своим клиентам.</li><li><b>Новые гости.</b> Gasteria получает новых гостей, которые пришли от партнёров.</li></ul></div>"],"pk":[{"n": "Старт", "d": "Город из 12 домов: подарки Gasteria и партнёров", "p": 350000, "t": "1,5 недели"}, {"n": "Город на весь декабрь", "d": "Старт + новый дом каждый день до 31 декабря и сторис-открытка", "p": 500000, "t": "2 недели", "best": 1}]},
+ {"id": "path", "em": "🗺️", "title": "Новогодний путь по точкам", "short": "Каждый заказ открывает точку на зимней карте, в финале подарок", "from": 500000, "term": "1,5 недели", "lead": "Зимняя карта с пятью точками. Каждый заказ в Gasteria, будь то кофе, паста, пицца, стейк или десерт, даёт код, а код открывает следующую точку. Хоп-хоп по точкам, и в финале подарок от Gasteria: кофе или десерт с витрины.", "how": "Покупатель сканирует QR со стакана навынос, карточки в папке со счётом или вкладыша в коробке торта, и на карте открывается следующая точка. 5 точек, 5 кодов, в конце подарок. Подарок в финале выбирает и предоставляет Gasteria.", "pw": "<b>Почему такая цена.</b> В цену входят карта, 5 точек, привязка кодов к заказам и подарок в финале. Мини-игры на точках рисуем и программируем отдельно для каждой точки, поэтому второй пакет дороже.<br><b>Цена от 500 000 ₸</b>: зависит от количества точек и покупателей (тиража кодов). Больше точек на пути и больше заведений: чуть выше цена.","extras":[extra("Мини-игра на каждой точке","<p>На каждой точке можно поставить короткую мини-игру: например, угадать, под какой чашкой спрятан подарок. Код открывает точку, а мини-игра делает каждый шаг веселее. В демо её можно включить переключателем.</p>")],"pk":[{"n": "Старт", "d": "Путь из 5 точек и подарок в финале", "p": 500000, "t": "1,5 недели"}, {"n": "Мини-игра на каждой точке", "d": "Старт + своя мини-игра на каждой точке", "p": 650000, "t": "2 недели", "best": 1}]},
+ {"id": "advent", "em": "📅", "title": "Адвент-календарь", "short": "Окошко каждый день до 31 декабря: с пожеланиями или с подарками партнёров", "from": 350000, "term": "1 неделя", "lead": "С даты старта акции и до 31 декабря каждый день открывается окошко. Два варианта: с новогодними пожеланиями и сюрпризами Gasteria (кусочек медовика к кофе, чизкейк дня, сюрприз от бариста) или с подарками от партнёров. Код с покупки открывает бонусное окошко.", "how": "Покупатель сканирует код с покупки и попадает в календарь. Каждый день можно открыть новое окошко. Что будет в окошках, согласуем на созвоне.", "pw": "<b>Почему такая цена.</b> В цену входят 31 окошко, пожелания и сюрпризы на каждый день и бонусные окошки по кодам. В варианте с партнёрами окошки и подарки партнёров настраиваются отдельно, поэтому он дороже.<br><b>Цена от 350 000 ₸</b>: зависит от количества точек и покупателей (тиража кодов). Больше заведений и покупателей: чуть выше цена.","extras":[extra("Окошки с подарками партнёров","<p>Часть окошек дарят партнёры: например, цветочная лавка, кинотеатр или салон красоты. Партнёры сами предоставляют свои подарки и получают новых клиентов, а в календаре становится больше сюрпризов. Пригласить партнёров может сама Gasteria.</p><p>Больше партнёров и свой дом у каждого: в игре «Адвент-город с партнёрами».</p>"),extra("Игрушка в окошке","<p>В некоторых окошках ёлочная игрушка для набора. Две игры работают вместе.</p>")],"pk":[{"n": "Старт: с пожеланиями", "d": "Окошко каждый день до 31 декабря: пожелания и сюрпризы Gasteria", "p": 350000, "t": "1 неделя"}, {"n": "С партнёрами", "d": "Старт + окошки с подарками партнёров (подарки предоставляют партнёры)", "p": 400000, "t": "1,5 недели", "best": 1}]},
+ {"id": "wish", "em": "💌", "title": "Пожелание к десерту", "short": "QR на новогоднем десерте открывает открытку с тёплым пожеланием", "from": 250000, "term": "1 неделя", "lead": "Гость берёт новогодний десерт или торт, сканирует QR со вкладыша в коробке и нажимает на открытку. Она переворачивается, а внутри тёплое пожелание на Новый год. Открытку можно сохранить и отправить близким.", "how": "К каким изделиям добавить QR, выбирает Gasteria: например, новогодние десерты и торты. Каждый код открывает одно случайное пожелание, новое пожелание откроет только код с другого изделия. Тексты пожеланий согласуем на созвоне.", "pw": "<b>Почему такая цена.</b> В цену входят открытка с переворотом, набор пожеланий, один код на одно пожелание и сохранение открытки. Для сторис делаем отдельную открытку в нужном формате, поэтому второй пакет дороже.<br><b>Цена от 250 000 ₸</b>: зависит от количества точек и покупателей (тиража кодов). Больше заведений и покупателей: чуть выше цена.","extras":[extra("Открытка для сторис","<p>Пожелание собирается в открытку формата сторис в стиле Gasteria. Гость сохраняет её и может выложить в сторис или отправить друзьям.</p>")],"pk":[{"n": "Старт", "d": "Пожелание к выбранным изделиям", "p": 250000, "t": "1 неделя"}, {"n": "С открыткой для сторис", "d": "Старт + открытка с пожеланием для сторис", "p": 300000, "t": "1,5 недели", "best": 1}]},
+ {"id": "city", "em": "🏙️", "title": "Новогодний город заданий", "short": "Выполняйте задания, и дома в городе зажигают огни", "from": 350000, "term": "1,5 недели", "lead": "Новогодний город Gasteria: каждое задание зажигает огни в доме. Закажите завтрак, приходите с другом, загляните в другую кофейню. Весь город сияет, и вас ждёт подарок.", "how": "Задание засчитывается кодом с покупки. Задания можно открывать постепенно, каждый день новое. Задания и подарки задаёт заказчик.", "pw": "<b>Почему такая цена.</b> В цену входят город из 6 домов, задания, бонусы и подарок за весь город. Задание дня требует отдельного расписания на каждый день, поэтому второй пакет дороже.<br><b>Цена от 350 000 ₸</b>: зависит от количества точек и покупателей (тиража кодов). Больше заведений и покупателей: чуть выше цена.","extras":[extra("Задание дня","<p>Каждый день в городе появляется новое задание с бонусом на сегодня.</p>")],"pk":[{"n": "Старт", "d": "Город из 6 заданий и подарок", "p": 350000, "t": "1,5 недели"}, {"n": "Задание дня", "d": "Старт + новое задание каждый день", "p": 450000, "t": "2 недели", "best": 1}]}
+];
+
+const BATTLE_OPTS=[{"e": "🏛️", "n": "Туран", "v": 34}, {"e": "🏙️", "n": "Токпанова", "v": 31}];
+const BATTLE_NOTE="Выберите свой филиал и сканируйте код с заказа. В демо проценты для примера.";
+
+/* ---------- render overview, tabs, panels ---------- */
+const OVIMG={};
+$('overview').innerHTML=GAMES.map(g=>`<a class="ov" href="#${g.id}">${OVIMG[g.id]?`<img src="${A+OVIMG[g.id]}" alt="">`:`<span class="em" aria-hidden="true">${g.em}</span>`}<div><h3>${g.title}</h3><p>${g.short}</p><span>от ${money(g.from)} · ${g.term}</span></div></a>`).join('');
+$('tabs').innerHTML=GAMES.map((g,i)=>`<a class="tab" href="#${g.id}" data-t="${g.id}">${i+1}. ${g.title}</a>`).join('');
+$('panels').innerHTML=GAMES.map(g=>`<section class="panel" id="p-${g.id}">
+  <div><h2>${g.title}</h2><p class="lead">${g.lead}</p></div>
+  <div class="demo-box" id="demo-${g.id}"></div>
+  <p class="demo-note"><b>Только для пробы на сайте.</b> В настоящей игре покупатель сканирует код камерой телефона. Здесь покупку заменяет кнопка.</p>
+  <div class="block"><h3>Как это работает</h3>${g.how.startsWith('<')?g.how:`<p>${g.how}</p>`}</div>
+  ${g.extras.join('')}
+  <div class="block"><h3>Что входит в работу</h3><ul class="list">${INCL_BASE.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+  <div class="price"><h3>Пакеты</h3><div class="pks">${g.pk.map(x=>`<div class="pk ${x.best?'best':''}">${x.best?'<span class="ribbon">Рекомендуем</span>':''}<h4>${x.n}</h4><p>${x.d}</p><b>от ${money(x.p)}</b><small>${x.t}</small></div>`).join('')}</div>
+    ${g.pw?`<p class="pk-why">${g.pw}</p>`:''}<p class="pk-note">Итоговая цена зависит от сложности игры и тиража (количества кодов). Срок считается после оплаты и получения материалов бренда.</p>
+    <div class="terms alt-way"><h4>Можно и по-другому</h4><p>Это готовые идеи под вас. Если у вас есть своя идея или хочется своего, придумаем игру под вашу задачу, механику и призы: от 600 000 ₸. Можно совместить идеи из разных вариантов. Условия обсуждаем индивидуально.</p></div><div class="terms"><h4>Условия</h4><ul class="list">${TERMS.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>
+</section>`).join('');
+
+/* ---------- shared scan bar ---------- */
+function scanBar(onCode,label){
+  const used=[];
+  const w=document.createElement('div');w.className='scan-row';
+  w.innerHTML=`<button class="btn hot" type="button">📷 ${label||'Сканировать код'}</button><button class="used-try" type="button">Попробовать уже использованный код</button>`;
+  const [b,u]=w.querySelectorAll('button');
+  b.onclick=()=>{const c=rcode();used.push(c);onCode(c);};
+  u.onclick=()=>{const c=used[used.length-1]||'NY-7KQ2-M9XA';onCode(c,true);};
+  return w;
 }
-let mapFailed=false;
-function mapFallback(){mapFailed=true;$('map2').hidden=true;$('map').removeAttribute('hidden');}
-$('map-img').addEventListener('error',mapFallback);
-if($('map-img').complete&&!$('map-img').naturalWidth)mapFallback();
-// sack stage per scan: empty → toys beside → wrapping → gifts inside → (surprised Santa) → tied sack
+const status=()=>{const s=document.createElement('div');s.className='status';s.setAttribute('aria-live','polite');return s;};
+const playerLine=()=>{const p=document.createElement('p');p.className='pcode';p.innerHTML=`Код игрока: <b>${PLAYER}</b> · по нему игра продолжится на другом устройстве`;return p;};
+
+/* =========== 1. Friend (mascot) =========== */
+const MOUTHS={open:{w:144,ax:72.5},o:{w:58,ax:29.5},i:{w:185,ax:94.5},closed:{w:146,ax:73}};
+const HERO={W:440,H:512,mx:241,mtop:232,k:.42,eyeY:185,eyes:[[174,182],[323,188]]};
+function mountFriend(root){
+  root.innerHTML=`<div class="stage pet-stage" id="friend-stage">
+      <div class="sat" aria-label="Сытость"><span>Сытость</span><div class="bar"><i id="sat-bar"></i></div></div>
+      <div class="pet" id="pet" style="aspect-ratio:${HERO.W}/${HERO.H};width:min(230px,58vw)"><div class="pet-move" id="pet-move"><div class="pet-body" id="pet-body">
+        <img class="lay" id="l-body" src="${A}mascot_body.webp" alt="">
+        <img class="lay" id="l-eyes" src="${A}mascot_eyes.webp" alt="">
+        <svg class="lay" id="l-happy" viewBox="0 0 ${HERO.W} ${HERO.H}" aria-hidden="true">${HERO.eyes.map(([x,y])=>`<path d="M${x-34} ${y+12} Q${x} ${y-26} ${x+34} ${y+12}" fill="none" stroke="#2a1d3a" stroke-width="9" stroke-linecap="round"/>`).join('')}</svg>
+        <img class="mouth" id="l-mouth" alt="">
+      </div></div></div>
+      <div class="hearts" id="hearts"></div>
+    </div>
+    <div class="tray" id="tray" aria-label="Угощения"></div>
+    <div class="row"><button class="btn hot" id="rec" type="button">🎤 Скажи что-нибудь</button>
+      <span class="mic-hint">Голос никуда не отправляется и не сохраняется, всё происходит только на телефоне. Если микрофон не включается, откройте ссылку в Safari или Chrome.</span></div>
+    <div class="row" id="file-rec" hidden><label class="btn alt" for="voice-file">🎙 Записать голос</label><input id="voice-file" type="file" accept="audio/*" capture hidden></div>
+    <div class="status" id="friend-status" aria-live="polite"></div>`;
+  let ctx=null,busy=false,talking=false,lean=0,squash=[1,1],sat=70;
+  const body=$('pet-body'),move=$('pet-move'),mouthEl=$('l-mouth'),eyesEl=$('l-eyes'),happyEl=$('l-happy');
+  $('l-eyes').style.transformOrigin=`50% ${HERO.eyeY/HERO.H*100}%`;
+  const audio=()=>{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();return ctx;};
+  function setMouth(k,frown){const m=MOUTHS[k];mouthEl.src=A+'mouth_'+k+'.webp';mouthEl.style.width=(m.w*HERO.k/HERO.W*100)+'%';
+    mouthEl.style.left=((HERO.mx-m.ax*HERO.k)/HERO.W*100)+'%';mouthEl.style.top=((HERO.mtop+(frown?5:0))/HERO.H*100)+'%';mouthEl.style.transform=frown?'scaleY(-1)':'';}
+  const idle=()=>setMouth('closed',sat<25);
+  function setEyes(m){eyesEl.style.transform=m==='blink'?'scaleY(.08)':'';eyesEl.style.opacity=m==='happy'?0:1;happyEl.style.opacity=m==='happy'?1:0;}
+  const apply=()=>{body.style.transform=`rotate(${lean}deg) scale(${squash[0]},${squash[1]})`;};
+  const say=(t,c)=>{const s=$('friend-status');s.textContent=t;s.className='status '+(c||'');};
+  const satDraw=()=>{$('sat-bar').style.width=Math.round(sat)+'%';};
+  idle();setEyes('normal');satDraw();
+  const iv=setInterval(()=>{sat=Math.max(0,sat-.12);satDraw();},1000);
+  (function blink(){setTimeout(async()=>{if(!busy&&eyesEl.style.opacity!=='0'){setEyes('blink');await sleep(110);if(eyesEl.style.opacity!=='0')setEyes('normal');}blink();},1800+Math.random()*3200);})();
+  function crunch(){const ac=audio(),t=ac.currentTime;for(let j=0;j<3;j++){const n=ac.sampleRate*.05,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1600+Math.random()*2600;
+    const g=ac.createGain();g.gain.value=.9;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t+j*.028);}}
+  function blip(f0,f1,d){const ac=audio(),t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.05);}
+  function burst(ch,n){const hs=$('hearts');for(let i=0;i<n;i++){const d=document.createElement('span');d.className='heart';d.textContent=ch[i%ch.length];d.style.left=(36+Math.random()*28)+'%';d.style.top='40%';d.style.animationDelay=(i*.12)+'s';hs.appendChild(d);setTimeout(()=>d.remove(),1600);}}
+  async function happy(msg){setEyes('happy');setMouth('open');blip(420,880,.25);
+    if(!reduced)move.animate([{transform:'translateY(0)'},{transform:'translateY(4px) scale(1.06,.92)',offset:.2},{transform:'translateY(-30px) scale(.96,1.05)',offset:.55},{transform:'translateY(0)'}],{duration:620,easing:'ease-out'});
+    burst(['💜','✨','💜'],3);if(msg)say(msg,'ok');await sleep(900);setEyes('normal');idle();}
+  async function no(msg){setMouth('closed');if(!reduced)move.animate([0,-9,9,-7,7,0].map(d=>({transform:`rotate(${d}deg)`})),{duration:600});blip(300,200,.18);say(msg,'bad');await sleep(650);idle();}
+  const FOODS=[{"e": "🍕", "n": "пицца", "v": 20}, {"e": "☕", "n": "кофе", "v": 15}, {"e": "🍰", "n": "медовик", "v": 25}, {"e": "🥞", "n": "панкейк", "v": 20}];
+  $('tray').innerHTML=FOODS.map((f,i)=>`<button type="button" class="food" data-i="${i}" aria-label="Угостить: ${f.n}">${f.e}</button>`).join('');
+  const mc=()=>{const m=mouthEl.getBoundingClientRect();return[m.left+m.width/2,m.top+m.height/2];};
+  async function eat(f,clone){busy=true;lean=0;apply();
+    if(sat>=100){clone&&clone.remove();await no('Я наелся! Приходи позже 🙂');busy=false;return;}
+    if(clone){const[x,y]=mc();clone.style.transition='left .14s,top .14s,transform .14s,opacity .14s';clone.style.left=x+'px';clone.style.top=y+'px';clone.style.transform='translate(-50%,-50%) scale(.25)';clone.style.opacity='.4';await sleep(140);clone.remove();}
+    for(let r=0;r<3;r++)for(const k of ['o','closed','i','closed']){setMouth(k);squash=k==='o'?[.97,1.04]:k==='i'?[1.04,.97]:[1.02,.98];apply();if(k==='closed')crunch();await sleep(115);}
+    squash=[1,1];apply();sat=Math.min(100,sat+f.v);satDraw();await happy(sat>=100?'Ммм, вкусно! Я наелся 🥰':'Ням! Вкусно!');busy=false;}
+  let drag=null;const tray=$('tray');
+  tray.addEventListener('pointerdown',e=>{const b=e.target.closest('.food');if(!b||busy||talking)return;audio().resume?.();e.preventDefault();b.setPointerCapture(e.pointerId);
+    const f=FOODS[+b.dataset.i],c=document.createElement('div');c.className='drag';c.textContent=f.e;c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';document.body.appendChild(c);b.style.opacity=.3;drag={b,f,c,x0:e.clientX,y0:e.clientY,near:false};});
+  tray.addEventListener('pointermove',e=>{if(!drag)return;drag.c.style.left=e.clientX+'px';drag.c.style.top=e.clientY+'px';const[x,y]=mc(),d=Math.hypot(e.clientX-x,e.clientY-y),near=d<170;
+    if(near!==drag.near){drag.near=near;if(near&&sat<100){setMouth('open');setEyes('normal');}else idle();}lean=near?Math.max(-8,Math.min(8,(e.clientX-x)/12)):0;apply();});
+  function end(e){if(!drag)return;const{b,f,c,x0,y0}=drag;drag=null;b.style.opacity='';const[x,y]=mc();if(Math.hypot(e.clientX-x,e.clientY-y)<110){eat(f,c);return;}
+    lean=0;apply();idle();if(Math.hypot(e.clientX-x0,e.clientY-y0)<8){c.remove();say('Перетащи угощение герою прямо в рот 👄');return;}
+    const r=b.getBoundingClientRect();c.style.transition='left .25s,top .25s';c.style.left=(r.left+r.width/2)+'px';c.style.top=(r.top+r.height/2)+'px';setTimeout(()=>c.remove(),260);}
+  tray.addEventListener('pointerup',end);tray.addEventListener('pointercancel',end);
+  tray.addEventListener('keydown',e=>{const b=e.target.closest('.food');if(b&&(e.key==='Enter'||e.key===' ')&&!busy){e.preventDefault();audio().resume?.();eat(FOODS[+b.dataset.i],null);}});
+  $('pet').onclick=async()=>{if(busy||talking)return;busy=true;audio().resume?.();await happy('Хи-хи, щекотно!');busy=false;};
+  async function play(buf0){const ac=audio();let buf;try{buf=await ac.decodeAudioData(buf0);}catch(e){say('Не получилось прочитать запись, попробуй ещё раз.','bad');return;}
+    const src=ac.createBufferSource();src.buffer=buf;src.playbackRate.value=1.6;const an=ac.createAnalyser();an.fftSize=512;src.connect(an);an.connect(ac.destination);
+    const data=new Uint8Array(an.fftSize);let on=true,last='',lt=0;talking=true;
+    (function loop(now){if(!on)return;an.getByteTimeDomainData(data);let m=0;for(const v of data)m=Math.max(m,Math.abs(v-128));const k=m<7?'closed':m<20?'i':m<38?'o':'open';
+      if(k!==last&&now-lt>70){last=k;lt=now;setMouth(k);}requestAnimationFrame(loop);})(0);
+    src.onended=()=>{on=false;talking=false;idle();say('Скажи ещё что-нибудь!','ok');};say('Герой повторяет…');src.start();}
+  let rec=null,chunks=[],tm=null;
+  $('rec').onclick=async()=>{audio().resume?.();if(rec&&rec.state==='recording'){rec.stop();return;}
+    try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>chunks.push(e.data);
+      rec.onstop=async()=>{clearTimeout(tm);st.getTracks().forEach(t=>t.stop());$('rec').textContent='🎤 Скажи что-нибудь';play(await new Blob(chunks).arrayBuffer());};
+      rec.start();$('rec').textContent='⏹ Стоп';say('Слушаю… (до 5 секунд)');tm=setTimeout(()=>rec.state==='recording'&&rec.stop(),5000);
+    }catch(e){$('file-rec').hidden=false;say('Микрофон в этом окне недоступен, используй кнопку «Записать голос».','bad');}};
+  $('voice-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;audio().resume?.();play(await f.arrayBuffer());e.target.value='';};
+  return ()=>clearInterval(iv);
+}
+
+/* =========== 2. Santa: stages counter =========== */
 const SACK=[['sack0',255],['sack1',391],['sack2',260],['sack3',215],['sack3',215],['sack4',216]];
 const SACK_TXT=['Мешок пустой','Игрушки нашлись!','Упаковываем подарки','Подарки в мешке','Почти готово!','Мешок собран! 🎉'];
-['sack0','sack1','sack2','sack3','sack4','santa_wow','santa_joy'].forEach(n=>{const i=new Image();i.src=A+n+'.webp';});
-let lastGifts=-1;
-function drawSanta(){
-  const n=Math.min(qs.done,5),[img,w]=SACK[n],sack=$('sack-img');
-  $('santa-count').textContent=`${SACK_TXT[n]} · ${n} из 5`;
-  $('santa-man').src=A+(n>=5?'santa_joy':n===4?'santa_wow':'santa_sad')+'.webp';
-  sack.src=A+img+'.webp';sack.style.width=Math.min(100,w/330*100)+'%';
-  if(lastGifts>=0&&n>lastGifts&&!reduced){
-    sack.animate([{transform:'scale(.6)',opacity:.2},{transform:'scale(1.12)',opacity:1,offset:.6},{transform:'scale(1)'}],{duration:550,easing:'ease-out'});
-    $('santa-man').animate([{transform:'translateY(0)'},{transform:'translateY(-26px) scale(1.03)'},{transform:'translateY(0)'}],{duration:550,iterations:n>=5?2:1});}
-  lastGifts=n;
+function mountSanta(root){
+  let n=0;const used=new Set();
+  root.innerHTML=`<div class="stage-c"><div class="stage-top"><span id="sn-stage"></span><b id="sn-left"></b></div>
+    <div class="steps5" id="sn-steps">${'<i></i>'.repeat(5)}</div>
+    <div class="santa-row"><img class="santa-man" id="sn-man" src="${A}santa_sad.webp" alt="Дед Мороз"><div class="sack-wrap"><img id="sn-sack" src="${A}sack0.webp" alt="Мешок"></div></div></div>`;
+  const st=status(),bar=scanBar((c,again)=>{
+      if(again||used.has(c)){st.className='status bad';st.textContent=`Код ${c} уже использован. Один код работает один раз.`;return;}
+      if(n>=5){st.className='status';st.textContent='Мешок уже собран. Нажмите «Начать заново».';return;}
+      used.add(c);n++;draw(true);st.className='status ok';st.textContent=n>=5?'Праздник спасён! 🎉':`Код ${c} принят! Подарок вернулся в мешок.`;
+      if(n>=5)setTimeout(()=>modal({em:'🎅',title:'Праздник спасён!',text:'Приз ваш. В игре здесь будет приз от бренда.',code:rcode('GIFT')}),700);});
+  const rs=document.createElement('button');rs.className='btn alt';rs.type='button';rs.textContent='Начать заново';rs.onclick=()=>{n=0;used.clear();draw(false);st.textContent='';};
+  root.append(bar,st,playerLine(),rs);
+  function draw(anim){const[img,w]=SACK[n];$('sn-stage').textContent=`Пройдено этапов: ${n} из 5`;
+    $('sn-left').textContent=n>=5?'Праздник спасён!':`Осталось: ${5-n}`;[...$('sn-steps').children].forEach((x,i)=>x.classList.toggle('on',i<n));
+    $('sn-man').src=A+(n>=5?'santa_joy':n===4?'santa_wow':'santa_sad')+'.webp';const s=$('sn-sack');s.src=A+img+'.webp';s.style.width=Math.min(100,w/330*100)+'%';
+    if(anim&&!reduced){s.animate([{transform:'scale(.6)',opacity:.2},{transform:'scale(1.1)',opacity:1,offset:.6},{transform:'scale(1)'}],{duration:550});
+      $('sn-man').animate([{transform:'translateY(0)'},{transform:'translateY(-22px)'},{transform:'translateY(0)'}],{duration:550});}}
+  draw(false);
 }
-function drawMap(){
-  const isDed=qk==='ded';$('santa').hidden=!isDed;
-  if(isDed)drawSanta();else lastGifts=-1;
-  $('map2').hidden=mapFailed;if(mapFailed)$('map').removeAttribute('hidden');
-  drawMap2();
-  const Q=QUESTS[qk];const h=heroById(qs.hero);
-  const path=PTS.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
-  let s=`<rect width="600" height="300" fill="var(--ice)"/>`;
-  for(let i=0;i<26;i++){const x=(i*97)%600,y=(i*53)%300;s+=`<circle cx="${x}" cy="${y}" r="2" fill="var(--gold)" opacity=".55"/>`;}
-  [[30,90],[120,250],[250,70],[360,265],[470,60],[570,260]].forEach(([x,y])=>s+=`<path d="M${x} ${y-26} L${x-15} ${y} L${x+15} ${y} Z" fill="var(--pine)"/>`);
-  s+=`<path d="${path}" stroke="var(--gold)" stroke-width="5" stroke-dasharray="10 9" fill="none" stroke-linecap="round"/>`;
-  PTS.forEach((p,i)=>{const done=i<qs.done,cur=i===qs.done;
-    s+=`<circle cx="${p[0]}" cy="${p[1]}" r="22" fill="${done?'var(--pine)':cur?'var(--berry)':'var(--card)'}" stroke="var(--ink)" stroke-width="2"/>
-    <text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" font-size="17" font-weight="800" fill="${done||cur?'#fff':'var(--ink)'}" font-family="Nunito,sans-serif">${done?'✓':i+1}</text>`;});
-  const last=PTS[4];s+=`<text x="${last[0]+38}" y="${last[1]-26}" font-size="34" text-anchor="middle">${qs.done>=5?'🎉':Q.goal}</text>`;
-  const hp=PTS[Math.min(qs.done,4)];
-  s+=`<image href="${full(h)}" x="${hp[0]-24}" y="${hp[1]-82}" width="48" height="${48*h.H/h.W}"/>`;
-  $('map').innerHTML=s;
-}
-function qStatus(t,c){const s=$('q-status');s.textContent=t;s.className='status '+(c||'');}
-function renderQuest(){
-  const Q=QUESTS[qk];$('q-title').textContent=Q.title;$('q-lead').textContent=Q.lead;$('q-how').innerHTML=Q.how;$('q-incl').innerHTML=Q.incl.map(t=>`<li>${t}</li>`).join('');drawPrice($('q-price'),qk);
-  picker($('pick-quest'),qs.hero,id=>{qs.hero=id;qSave();drawMap();});
-  $('q-pick-wrap').hidden=qs.done>0;
-  $('codes').innerHTML=[...CODES,TAKEN].map(c=>`<button type="button" class="code ${qs.used.includes(c)||c===TAKEN?'used':''}" data-c="${c}">${c}</button>`).join('');
-  $('q-step').textContent=qs.done<5?`Точка ${qs.done+1} из 5: отсканируй QR из коробки`:'';
-  $('q-scan').hidden=qs.done>=5;$('q-game').hidden=true;$('try-game').hidden=false;$('g-status').textContent='';$('q-final').hidden=qs.done<5;
-  if(qs.done>=5)renderFinal();
-  qStatus('');drawMap();
-}
-function tryCode(raw){
-  const c=(raw||'').trim().toUpperCase();
-  if(!c){qStatus('Введи код из коробки.','bad');return;}
-  if(c===TAKEN){qStatus('Этот код уже использовал другой покупатель. Один код работает один раз.','bad');return;}
-  if(qs.used.includes(c)){qStatus('Ты уже использовал этот код. Нужен код из другой коробки.','bad');return;}
-  if(!CODES.includes(c)){qStatus('Такого кода нет. Проверь буквы и цифры.','bad');return;}
-  qs.used.push(c);qs.done++;qSave();const Q=QUESTS[qk];renderQuest();
-  qStatus(qs.done>=5?'':Q.item?`Код ${c} принят! Подарок вернулся в мешок 🎁`:`Код ${c} принят! Точка ${qs.done} открыта.`,'ok');
-}
-$('scan').onclick=()=>{const free=CODES.find(c=>!qs.used.includes(c));if(!free){qStatus('Демо-коды закончились, нажми «Начать заново».','bad');return;}tryCode(free);};
-$('enter').onclick=()=>tryCode($('code').value);
-$('code').onkeydown=e=>{if(e.key==='Enter')tryCode(e.target.value);};
-$('codes').onclick=e=>{const b=e.target.closest('.code');if(b)$('code').value=b.dataset.c;};
-$('try-game').onclick=()=>{startGame();$('cv').scrollIntoView({block:'center',behavior:'smooth'});};
-$('reset').onclick=()=>{qs={hero:qs.hero,done:0,used:[],stickers:0};qSave();stopGame();renderQuest();};
 
-/* mini game */
-let raf=0,G=null;
-function stopGame(){cancelAnimationFrame(raf);G=null;}
-function startGame(){
-  const Q=QUESTS[qk];$('q-game').hidden=false;$('g-status').textContent='';$('try-game').hidden=true;
-  $('g-avoid').textContent=Q.villain?' и уворачивайся от снежинок':'';$('g-what').textContent=Q.item?'подарки':'конфеты';
-  const cv=$('cv'),x=cv.getContext('2d');const h=heroById(qs.hero);
-  const img=new Image();img.src=full(h);
-  const level=qs.done;
-  G={px:300,items:[],score:0,lives:3,t0:performance.now(),last:performance.now(),spawn:0,dur:15000,over:false};
-  const move=e=>{const r=cv.getBoundingClientRect();G&&(G.px=Math.max(40,Math.min(560,(e.clientX-r.left)/r.width*600)));};
-  cv.onpointermove=move;cv.onpointerdown=move;
-  function end(win){G.over=true;cancelAnimationFrame(raf);
-    if(win){setTimeout(()=>{$('q-game').hidden=true;$('try-game').hidden=false;const st=$('g-status');st.className='status ok';
-        st.textContent=Q.item?'Победа! В игре после этого подарок летит в мешок 🎁':'Победа! В игре после этого открывается точка.';},400);}
-    else{x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,0,600,380);x.fillStyle='#fff';x.font='800 26px Nunito,sans-serif';x.textAlign='center';
-      x.fillText('Почти! Попробуй ещё раз',300,180);x.font='600 17px Nunito,sans-serif';x.fillText('Нажми на поле',300,215);
-      cv.onpointerdown=()=>{cv.onpointerdown=null;startGame();};}}
-  function frame(now){if(!G||G.over)return;const dt=Math.min(40,now-G.last);G.last=now;const el=now-G.t0;
-    G.spawn-=dt;if(G.spawn<=0){G.spawn=520-level*40;const bad=Q.villain&&Math.random()<0.3+level*0.04;
-      G.items.push({x:30+Math.random()*540,y:-20,v:(.16+level*.025+Math.random()*.08),bad});}
-    x.clearRect(0,0,600,380);
-    for(let i=0;i<30;i++){x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc((i*131)%600,((i*71)+el*.03)%380,2,0,7);x.fill();}
+/* =========== 3. Advent =========== */
+const ADV_PRIZES=[["🍯", "Кусочек медовика к кофе", "К любому напитку"], ["🍰", "Чизкейк дня", "Десерт с витрины"], ["🍝", "Паста дня со скидкой", "Только сегодня"], ["✨", "Сюрприз от бариста", "Спросите у бариста"]];
+function mountAdvent(root){
+  const days=31;let today=1;const opened=new Set();
+  root.innerHTML=`<div class="stage-c"><div class="adv-head"><b id="ad-date"></b><span class="mic-hint" style="flex:none">Открыто: <b id="ad-cnt"></b></span></div><div class="adv-grid" id="ad-grid"></div></div>`;
+  const nx=document.createElement('div');nx.className='row';nx.innerHTML=`<button class="btn" type="button" id="ad-next">Следующий день (для пробы)</button>`;
+  const st=status();root.append(nx,st,playerLine());
+  function draw(){$('ad-date').textContent=`Сегодня ${today} декабря`;$('ad-cnt').textContent=opened.size;
+    $('ad-grid').innerHTML=Array.from({length:days},(_,i)=>{const d=i+1;const cls=opened.has(d)?'open':d===today?'today':d>today?'future':'';return `<button type="button" class="${cls} ${d===31?'big':''}" data-d="${d}" aria-label="${d} декабря">${opened.has(d)?'✓':d}</button>`;}).join('');}
+  $('ad-grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;
+    if(d>today){st.className='status';st.textContent=`${d} декабря это окошко откроется в свой день.`;return;}
+    if(opened.has(d)){st.className='status';st.textContent='Это окошко уже открыто.';return;}
+    if(d<today){st.className='status';st.textContent='Этот день прошёл. Код с покупки может открыть пропущенное окошко.';return;}
+    opened.add(d);draw();const p=d===31?["🎄", "Новогодний торт", "Главный подарок сезона от Gasteria"]:ADV_PRIZES[(d-1)%ADV_PRIZES.length];
+    modal({em:p[0],title:`${d} декабря: ${p[1]}`,text:p[2],code:rcode('ADV')});};
+  $('ad-next').onclick=()=>{today=today>=31?1:today+1;if(today===1)opened.clear();draw();st.textContent='';};
+  draw();
+}
+
+/* =========== 4. Tree =========== */
+const TOYC=['#C8202A','#1E6B3A','#F2B33D','#7b5cff','#2a8fd6','#E2457A'];
+const BRAND=window.BRAND_GAME||{};
+const SLOTS=[[78,272],[176,270],[122,210],[226,266],[150,186],[126,262],[192,204],[118,136],[182,134],[150,108]];
+function star(R,r){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;d+=(i?'L':'M')+(Math.cos(a)*q).toFixed(1)+' '+(Math.sin(a)*q).toFixed(1);}return d+'Z';}
+function toy(i,cls){const[x,y]=SLOTS[i],c=i===9?'#F2B33D':TOYC[i%6];return `<g transform="translate(${x} ${y})"><g class="toy ${cls}"><line y1="-24" y2="-12" stroke="#c9a24a" stroke-width="1.2"/><rect x="-3" y="-15" width="6" height="4" rx="1" fill="#d9b25a"/>${BRAND.toys?`<circle r="12" fill="#fff" stroke="${c}" stroke-width="2.5"/><text y="5" text-anchor="middle" font-size="13">${BRAND.toys[i%BRAND.toys.length]}</text>`:`<circle r="11" fill="${c}"/><circle cx="-4" cy="-4" r="3.4" fill="#fff" opacity=".6"/>`}</g></g>`;}
+function mountTree(root){
+  let n=0;const used=new Set(),G=10;
+  root.innerHTML=`<div class="stage-c"><div class="stage-top"><span>Игрушек: <b id="tr-n"></b></span><span id="tr-left"></span></div>
+    <svg class="tree-svg" viewBox="0 0 300 360" role="img" aria-label="Новогодняя ёлка"><ellipse cx="150" cy="342" rx="140" ry="16" fill="#fff" opacity=".8"/>
+    <rect x="136" y="296" width="28" height="44" rx="4" fill="#7a4a2a"/><path d="M150 150 L274 302 Q150 320 26 302Z" fill="#1E6B3A"/><path d="M150 92 L248 230 Q150 246 52 230Z" fill="#23813f"/><path d="M150 36 L218 154 Q150 168 82 154Z" fill="#2a944a"/>
+    <g id="tr-toys"></g><g id="tr-star" class="star-t" transform="translate(150 34)"><path d="${star(17,7.5)}"/></g></svg>
+    <div class="steps5" style="grid-template-columns:repeat(10,1fr)" id="tr-seg">${'<i></i>'.repeat(G)}</div></div>`;
+  const st=status(),bar=scanBar((c,again)=>{if(again||used.has(c)){st.className='status bad';st.textContent=`Код ${c} уже использован.`;return;}
+    if(n>=G){st.className='status';st.textContent='Ёлка уже готова. Нажмите «Начать заново».';return;}
+    used.add(c);n++;$('tr-toys').insertAdjacentHTML('beforeend',toy(n-1,reduced?'':'drop'));draw();st.className='status ok';st.textContent=n>=G?'Ёлка готова!':`Код ${c} принят! Игрушка №${n} на ёлке.`;
+    if(n>=G)setTimeout(()=>modal({em:'🎄',title:'Ёлка готова!',text:'Приз ваш. Можно начать новую ёлку.',code:rcode('ELKA')}),800);},'Сканировать код с покупки');
+  const rs=document.createElement('button');rs.className='btn alt';rs.type='button';rs.textContent='Начать заново';rs.onclick=()=>{n=0;used.clear();$('tr-toys').innerHTML='';draw();st.textContent='';};
+  root.append(bar,st,playerLine(),rs);
+  function draw(){$('tr-n').textContent=`${n} из ${G}`;$('tr-left').textContent=n>=G?'Приз ваш 🎁':`До приза: ${G-n}`;[...$('tr-seg').children].forEach((x,i)=>x.classList.toggle('on',i<n));$('tr-star').classList.toggle('lit',n>=G);}
+  draw();
+}
+
+/* =========== 5. Scratch =========== */
+const SC_PRIZES=[["☕", "Кофе в подарок"], ["🍰", "Десерт с витрины"], ["🎁", "Сюрприз от Gasteria"]];
+function mountScratch(root){
+  root.innerHTML=`<div class="stage-c" style="padding-top:18px"><div class="ticket" id="tk"><div class="under" id="tk-u"></div><canvas id="tk-c"></canvas></div></div>`;
+  const st=status(),bar=scanBar((c,again)=>{if(again){st.className='status bad';st.textContent=`Код ${c} уже использован.`;return;}newCard();st.className='status ok';st.textContent=`Код ${c} принят! Сотрите слой пальцем.`;},'Сканировать код и получить карточку');
+  root.append(bar,st,playerLine());
+  const cv=$('tk-c'),x=cv.getContext('2d');let prize,done=false,drawing=false;
+  function newCard(){prize=SC_PRIZES[Math.floor(Math.random()*SC_PRIZES.length)];$('tk-u').innerHTML=`<span class="em">${prize[0]}</span><b>${prize[1]}</b><span class="pcode">Промокод: <b>${rcode('WIN')}</b></span>`;
+    const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;x.setTransform(d,0,0,d,0,0);done=false;cv.style.opacity=1;
+    const cs=getComputedStyle(document.documentElement),g=x.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,cs.getPropertyValue('--berry').trim()||'#C8202A');g.addColorStop(1,cs.getPropertyValue('--red-deep').trim()||'#9E1A20');x.globalCompositeOperation='source-over';x.fillStyle=g;x.fillRect(0,0,r.width,r.height);
+    x.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<40;i++){x.beginPath();x.arc((i*53)%r.width,(i*37)%r.height,2,0,7);x.fill();}
+    x.font='900 20px Rubik,sans-serif';x.textAlign='center';x.fillStyle='#fff';x.fillText('Сотри меня ✨',r.width/2,r.height/2+7);x.globalCompositeOperation='destination-out';}
+  function pct(){const d=x.getImageData(0,0,cv.width,cv.height).data;let c=0,t=0;for(let i=3;i<d.length;i+=64){t++;if(d[i]===0)c++;}return c/t;}
+  function rub(e){if(!drawing||done)return;const r=cv.getBoundingClientRect();x.beginPath();x.arc(e.clientX-r.left,e.clientY-r.top,20,0,7);x.fill();
+    if(pct()>.5){done=true;cv.style.opacity=0;modal({em:prize[0],title:prize[1],text:'Покажите промокод на кассе.',code:rcode('WIN')});}}
+  cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);rub(e);});cv.addEventListener('pointermove',rub);
+  cv.addEventListener('pointerup',()=>drawing=false);cv.addEventListener('pointercancel',()=>drawing=false);
+  requestAnimationFrame(newCard);
+}
+
+/* =========== 6. Catch =========== */
+function mountCatch(root){
+  root.innerHTML=`<div class="hud"><span id="g-score">🎁 0 / 5</span><span id="g-lives"></span><span id="g-time">15</span></div>
+    <canvas class="game" id="cv" width="600" height="380"></canvas><p class="mic-hint">Водите пальцем или мышкой, ловите подарки и уворачивайтесь от снежинок.</p>`;
+  const st=status(),b=document.createElement('button');b.className='btn hot';b.type='button';b.textContent='▶ Играть';root.append(b,st);
+  const cv=$('cv'),x=cv.getContext('2d'),img=new Image();img.src=A+'mascot_full.webp';let raf=0,G=null;
+  function frameStatic(t){x.clearRect(0,0,600,380);x.fillStyle='#fff';x.font='800 24px Nunito,sans-serif';x.textAlign='center';x.fillText(t,300,190);}
+  frameStatic('Нажмите «Играть»');
+  b.onclick=()=>{cancelAnimationFrame(raf);G={px:300,items:[],score:0,lives:3,t0:performance.now(),last:performance.now(),spawn:0,over:false};st.textContent='';
+    const mv=e=>{const r=cv.getBoundingClientRect();G&&(G.px=Math.max(40,Math.min(560,(e.clientX-r.left)/r.width*600)));};cv.onpointermove=mv;cv.onpointerdown=mv;raf=requestAnimationFrame(fr);};
+  function end(win){G.over=true;cancelAnimationFrame(raf);frameStatic(win?'Победа! 🎉':'Почти! Попробуйте ещё раз');
+    if(win)modal({em:'🎁',title:'Отлично поймано!',text:`Очки: ${G.score}. Промокод на скидку:`,code:rcode('GIFT')});}
+  function fr(now){if(!G||G.over)return;const dt=Math.min(40,now-G.last);G.last=now;const el=now-G.t0;G.spawn-=dt;
+    if(G.spawn<=0){G.spawn=520;G.items.push({x:30+Math.random()*540,y:-20,v:.17+Math.random()*.08,bad:Math.random()<.3});}
+    x.clearRect(0,0,600,380);for(let i=0;i<30;i++){x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc((i*131)%600,((i*71)+el*.03)%380,2,0,7);x.fill();}
     x.font='30px serif';x.textAlign='center';x.textBaseline='middle';
-    for(const it of G.items){it.y+=it.v*dt;x.fillText(it.bad?'❄️':(Q.item||'🍬'),it.x,it.y);
-      if(!it.hit&&it.y>300&&it.y<350&&Math.abs(it.x-G.px)<46){it.hit=true;if(it.bad)G.lives--;else G.score++;}}
-    G.items=G.items.filter(it=>!it.hit&&it.y<400);
-    if(img.complete)x.drawImage(img,G.px-35,286,70,70*h.H/h.W);
-    $('g-score').textContent=`${Q.item||'🍬'} ${G.score} / 5`;$('g-lives').textContent=Q.villain?'❤️'.repeat(Math.max(0,G.lives)):'';
-    $('g-time').textContent='⏱ '+Math.max(0,Math.ceil((G.dur-el)/1000));
-    if(G.score>=5)return end(true);
-    if(G.lives<=0||el>=G.dur)return end(false);
-    raf=requestAnimationFrame(frame);}
-  raf=requestAnimationFrame(frame);
+    for(const it of G.items){it.y+=it.v*dt;x.fillText(it.bad?'❄️':(["\ud83c\udf55", "\u2615", "\ud83c\udf70", "\ud83c\udf81"][Math.floor(it.x)%4]),it.x,it.y);if(!it.hit&&it.y>300&&it.y<350&&Math.abs(it.x-G.px)<46){it.hit=true;if(it.bad)G.lives--;else G.score++;}}
+    G.items=G.items.filter(it=>!it.hit&&it.y<400);if(BRAND.catcher){x.font='58px serif';x.fillText(BRAND.catcher,G.px,330);}else if(img.complete)x.drawImage(img,G.px-38,280,76,76*img.naturalHeight/img.naturalWidth);
+    $('g-score').textContent=`🎁 ${G.score} / 5`;$('g-lives').textContent='❤️'.repeat(Math.max(0,G.lives));$('g-time').textContent='⏱ '+Math.max(0,Math.ceil((15000-el)/1000));
+    if(G.score>=5)return end(true);if(G.lives<=0||el>=15000)return end(false);raf=requestAnimationFrame(fr);}
+  return ()=>cancelAnimationFrame(raf);
 }
 
-/* final + share card */
-function renderFinal(){
-  if(!qs.code){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<8;i++)r+=A[Math.floor(Math.random()*A.length)];qs.code='SL-'+r.slice(0,4)+'-'+r.slice(4);qSave();}
-  const Q=QUESTS[qk];const h=heroById(qs.hero);
-  const c=document.createElement('canvas');c.width=640;c.height=800;const x=c.getContext('2d');
-  const g=x.createLinearGradient(0,0,0,800);g.addColorStop(0,'#C8202A');g.addColorStop(1,'#7E1016');x.fillStyle=g;x.fillRect(0,0,640,800);
-  x.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<60;i++){x.beginPath();x.arc((i*137)%640,(i*89)%800,2.5,0,7);x.fill();}
-  const fin=$('q-final');
-  fin.innerHTML=`<h2>${Q.finalT}</h2><p>Приз твой! 🎉</p><div class="ucode"><small>Твой уникальный код</small><b>${qs.code}</b><small>Пример: такой код можно проверять на кассе</small></div>
-    <img id="card" alt="Картинка для сторис: ${Q.share}"><p style="font-size:13px;color:var(--muted)">Картинка для сторис</p>`;
-  const img=new Image();img.onload=()=>{x.drawImage(img,200,215,240,240*img.naturalHeight/img.naturalWidth);
-    x.fillStyle='#fff';x.textAlign='center';x.font='900 46px Rubik,sans-serif';x.fillText(Q.share,320,150,580);
-    x.font='54px serif';x.fillText(Q.goal+' 🎄 🍬',320,660);x.font='800 24px Nunito,sans-serif';x.fillStyle='#F0B84E';x.fillText('Saule · новогодняя игра',320,730);
-    $('card').src=c.toDataURL('image/png');};
-  img.src=qk==='ded'?'assets/santa_joy.webp':full(h);
+
+/* =========== Battle: every code is a vote =========== */
+function mountBattle(root){
+  const O=BATTLE_OPTS.map(o=>({...o}));let mine=null;
+  root.innerHTML=`<div class="stage-c" style="padding-top:16px"><div class="bt-rows" id="bt-rows"></div><p class="mic-hint" style="text-align:center;margin-top:8px">${BATTLE_NOTE}</p></div>`;
+  const pick=document.createElement('div');pick.className='bt-pick';pick.innerHTML=O.map((o,i)=>`<button class="btn alt" type="button" data-i="${i}">${o.e} ${o.n}</button>`).join('');
+  const st=status();
+  const bar=scanBar((c,again)=>{if(again){st.className='status bad';st.textContent=`Код ${c} уже использован.`;return;}
+    if(mine===null){st.className='status';st.textContent='Сначала выберите свой филиал: Туран или Токпанова.';return;}
+    const add=1+Math.floor(Math.random()*3);O[mine].v+=add;draw();st.className='status ok';st.textContent=`Код ${c} принят! +${add} ${add>1?'балла':'балл'} филиалу «${O[mine].n}».`;},'Сканировать код с заказа');
+  root.append(pick,bar,st,playerLine());
+  pick.onclick=e=>{const b=e.target.closest('button');if(!b)return;mine=+b.dataset.i;pick.querySelectorAll('button').forEach((x,i)=>x.className='btn '+(i===mine?'':'alt'));st.className='status ok';st.textContent=`Вы болеете за филиал «${O[mine].n}». Каждый код с заказа приносит баллы своему филиалу.`;draw();};
+  function draw(){const tot=O.reduce((a,o)=>a+o.v,0),max=Math.max(...O.map(o=>o.v));
+    $('bt-rows').innerHTML=O.map((o,i)=>{const p=Math.round(o.v/tot*100);return `<div class="bt-row ${i===mine?'mine':''}"><span class="bt-e">${o.e}</span><div class="bt-b"><div class="bt-t"><b>${o.n}${o.v===max?' · лидер':''}</b><span>${p}%</span></div><div class="bt-bar"><i style="width:${p}%"></i></div></div></div>`;}).join('');}
+  draw();
 }
 
-/* routing */
-function route(){const t=(location.hash||'#drug').slice(1);const k=['drug','karta','ded'].includes(t)?t:'drug';
+/* =========== Brand modules: combo toys, task city, postcard, puzzle, family board =========== */
+const BG=window.BRAND_GAME||{};
+
+/* --- Combo: every dish gives a tree toy, toys combine into offers, 2 same = 1 any --- */
+function mountCombo(root){
+  const C=BG.combo,inv={};C.items.forEach(it=>inv[it.k]=0);
+  root.innerHTML=`<div class="stage-c" style="padding-top:16px"><div class="cb-inv" id="cb-inv"></div></div>
+    <div class="cb-buy" id="cb-buy">${C.items.map(it=>`<button class="btn alt" type="button" data-k="${it.k}">${it.src}</button>`).join('')}</div>
+    <div class="block"><h3>Комбинации</h3><div class="cb-list" id="cb-list"></div></div>
+    <div class="cb-swap"><b>Обмен:</b> 2 одинаковые игрушки на 1 недостающую
+      <div class="row"><select id="cb-from" aria-label="Отдать две"></select><span>→</span><select id="cb-to" aria-label="Получить одну"></select><button class="btn alt" type="button" id="cb-sw">Обменять</button></div></div>`;
+  const st=status();root.append(st,playerLine());
+  const by=k=>C.items.find(i=>i.k===k);
+  function draw(){
+    $('cb-inv').innerHTML=C.items.map(it=>`<div class="cb-toy ${inv[it.k]?'on':''}"><span>${it.e}</span><b>${it.n}</b><small>× ${inv[it.k]}</small></div>`).join('');
+    $('cb-list').innerHTML=C.combos.map((c,i)=>{const ok=Object.entries(c.need).every(([k,n])=>inv[k]>=n);
+      return `<div class="cb-row ${ok?'ok':''}"><span>${Object.entries(c.need).map(([k,n])=>by(k).e.repeat(n)).join(' + ')}</span><b>${c.prize}</b><button class="btn ${ok?'':'alt'}" type="button" data-c="${i}" ${ok?'':'disabled'}>Забрать</button></div>`;}).join('');
+    $('cb-from').innerHTML=C.items.filter(it=>inv[it.k]>=2).map(it=>`<option value="${it.k}">${it.e} ${it.n} ×2</option>`).join('')||'<option value="">нет пар</option>';
+    $('cb-to').innerHTML=C.items.map(it=>`<option value="${it.k}">${it.e} ${it.n}</option>`).join('');
+  }
+  $('cb-buy').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;inv[k]++;draw();st.className='status ok';st.textContent=`Код ${rcode()} принят! ${by(k).src} = ${by(k).e} ${by(k).n}.`;};
+  $('cb-list').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b||b.disabled)return;const c=C.combos[+b.dataset.c];
+    Object.entries(c.need).forEach(([k,n])=>inv[k]-=n);draw();modal({em:'🎄',title:c.prize,text:'Покажите экран на кассе.',code:rcode('GIFT')});};
+  $('cb-sw').onclick=()=>{const f=$('cb-from').value,t=$('cb-to').value;if(!f){st.className='status bad';st.textContent='Для обмена нужны две одинаковые игрушки.';return;}
+    if(f===t){st.className='status bad';st.textContent='Выберите другую игрушку.';return;}inv[f]-=2;inv[t]++;draw();st.className='status ok';st.textContent=`Обмен: 2 × ${by(f).n} → ${by(t).e} ${by(t).n}.`;};
+  draw();
+}
+
+/* --- Task city: each task done (code at the till) lights a house --- */
+function mountCity(root){
+  const T=BG.city;const done=new Set();
+  root.innerHTML=`<div class="stage-c" style="padding-top:16px"><div class="stage-top"><span>Огни города: <b id="ct-n"></b></span><b id="ct-l"></b></div>
+    <div class="ct-grid" id="ct-grid"></div></div><p class="mic-hint">Нажмите на дом: в игре задание засчитывается кодом с покупки.</p>`;
+  const st=status();root.append(st,playerLine());
+  function draw(){$('ct-n').textContent=`${done.size} из ${T.length}`;$('ct-l').textContent=done.size>=T.length?'Город сияет!':`Осталось: ${T.length-done.size}`;
+    $('ct-grid').innerHTML=T.map((t,i)=>`<button type="button" class="ct-house ${done.has(i)?'lit':''}" data-i="${i}"><span>${done.has(i)?'🏠':'🏚️'}</span><b>${t.e} ${t.t}</b>${done.has(i)?'<small>✓ выполнено</small>':''}</button>`).join('');}
+  $('ct-grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(done.has(i)){st.className='status';st.textContent='Это задание уже выполнено.';return;}
+    done.add(i);draw();st.className='status ok';st.textContent=`Код ${rcode()} принят! Дом зажёг огни.`;
+    if(T[i].bonus)setTimeout(()=>modal({em:T[i].e,title:T[i].bonus,text:'Бонус за задание.',code:rcode('CITY')}),300);
+    if(done.size>=T.length)setTimeout(()=>modal({em:'🌟',title:'Город сияет!',text:BG.cityPrize,code:rcode('CITY')}),700);};
+  draw();
+}
+
+/* --- Postcard: recipient, wish, optional photo, rendered on the phone --- */
+function mountCard(root){
+  const P=BG.card;let photo=null;
+  root.innerHTML=`<div class="cd-form">
+      <label>Кому<select id="cd-to">${P.to.map((t,i)=>`<option value="${i}">${t.n}</option>`).join('')}</select></label>
+      <label>От кого<input type="text" id="cd-from" maxlength="24" placeholder="Ваше имя" style="text-transform:none;width:100%"></label>
+      <label>Пожелание<textarea id="cd-wish" rows="3" maxlength="160"></textarea></label>
+      ${P.photo?`<label class="btn alt cd-ph" for="cd-file">📷 ${P.photoLabel||'Добавить фото'}</label><input id="cd-file" type="file" accept="image/*" hidden>`:''}
+      <div class="row">${P.themes.map((t,i)=>`<button type="button" class="cd-theme ${i?'':'on'}" data-t="${i}" style="background:linear-gradient(160deg,${t[0]},${t[1]})" aria-label="Оформление ${i+1}"></button>`).join('')}</div>
+    </div>
+    <div class="stage-c" style="padding:14px"><canvas id="cd-c" width="600" height="800" class="cd-canvas"></canvas></div>
+    <div class="row"><a class="btn hot" id="cd-save" download="novogodnyaya-otkrytka.png">💾 Сохранить открытку</a>${P.game?`<button class="btn alt" type="button" id="cd-game">🎮 Мини-игра на открытке</button>`:''}</div>
+    <div id="cd-mini"></div>
+    <p class="mic-hint">${P.photo?'Фото никуда не отправляется: открытка собирается прямо в телефоне.':'Открытка собирается прямо в телефоне.'}</p>`;
+  let theme=0;const cv=$('cd-c'),x=cv.getContext('2d');
+  const setWish=()=>{$('cd-wish').value=P.to[+$('cd-to').value].w;};setWish();
+  function wrap(t,mx,y,maxW,lh){const words=t.split(' ');let line='';for(const w of words){const test=line?line+' '+w:w;if(x.measureText(test).width>maxW&&line){x.fillText(line,mx,y);line=w;y+=lh;}else line=test;}x.fillText(line,mx,y);return y;}
+  function draw(){const[t0,t1]=P.themes[theme];const g=x.createLinearGradient(0,0,600,800);g.addColorStop(0,t0);g.addColorStop(1,t1);x.fillStyle=g;x.fillRect(0,0,600,800);
+    x.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<70;i++){x.beginPath();x.arc((i*137)%600,(i*89)%800,(i%3)+1.5,0,7);x.fill();}
+    x.textAlign='center';x.fillStyle='#fff';x.font='800 30px '+getComputedStyle(document.body).fontFamily;x.fillText(P.brand,300,60);
+    let y=120;
+    if(photo){const s=300,r=photo.width/photo.height,sw=r>1?photo.height:photo.width,sx=(photo.width-sw)/2,sy=(photo.height-sw)/2;x.save();x.beginPath();x.arc(300,y+s/2,s/2,0,7);x.closePath();x.clip();x.drawImage(photo,sx,sy,sw,sw,150,y,s,s);x.restore();
+      x.strokeStyle='#fff';x.lineWidth=8;x.beginPath();x.arc(300,y+s/2,s/2,0,7);x.stroke();y+=s+70;}
+    else{x.font='130px serif';x.fillText(P.to[+$('cd-to').value].e,300,y+140);y+=210;}
+    x.font='900 46px '+getComputedStyle(document.body).fontFamily;x.fillText('С Новым годом,',300,y);x.fillText(P.to[+$('cd-to').value].hi+'!',300,y+54);
+    x.font='600 30px '+getComputedStyle(document.body).fontFamily;const ye=wrap($('cd-wish').value,300,y+110,520,38);
+    const fr=$('cd-from').value.trim();if(fr){x.font='italic 600 26px '+getComputedStyle(document.body).fontFamily;x.fillText('С любовью, '+fr,300,Math.min(ye+56,760));}
+    try{$('cd-save').href=cv.toDataURL('image/png');}catch(e){}}
+  root.querySelector('.cd-form').addEventListener('input',e=>{if(e.target.id==='cd-to')setWish();draw();});
+  root.querySelectorAll('.cd-theme').forEach(b=>b.onclick=()=>{theme=+b.dataset.t;root.querySelectorAll('.cd-theme').forEach(z=>z.classList.toggle('on',z===b));draw();});
+  if(P.photo)$('cd-file').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{photo=img;draw();};img.src=URL.createObjectURL(f);};
+  let stopMini=null;
+  if(P.game)$('cd-game').onclick=()=>{const m=$('cd-mini');if(stopMini){stopMini();stopMini=null;}m.className='demo-box';m.style.marginTop='12px';stopMini=MOUNT[P.game](m)||null;m.scrollIntoView({behavior:'smooth',block:'center'});};
+  document.fonts&&document.fonts.ready.then(draw);draw();
+  return ()=>{if(stopMini)stopMini();};
+}
+
+/* --- Puzzle: every code opens one piece of a picture --- */
+function mountPuzzle(root){
+  const Z=BG.puzzle,N=9;let open=new Set();const used=new Set();
+  root.innerHTML=`<div class="stage-c" style="padding-top:40px"><div class="stage-top"><span>Открыто: <b id="pz-n"></b></span><b id="pz-l"></b></div>
+    <div class="pz" id="pz" style="background-image:url(${A+Z.img})">${Array.from({length:N},(_,i)=>`<i data-i="${i}"><span>${i+1}</span></i>`).join('')}</div></div>`;
+  const st=status(),bar=scanBar((c,again)=>{if(again||used.has(c)){st.className='status bad';st.textContent=`Код ${c} уже использован.`;return;}
+    if(open.size>=N){st.className='status';st.textContent='Пазл уже собран. Нажмите «Начать заново».';return;}
+    used.add(c);const rest=[...Array(N).keys()].filter(i=>!open.has(i));open.add(rest[Math.floor(Math.random()*rest.length)]);draw();
+    st.className='status ok';st.textContent=open.size>=N?Z.done:`Код ${c} принят! Открыт кусочек ${open.size} из ${N}.`;
+    if(open.size>=N)setTimeout(()=>modal({em:'🧩',title:Z.done,text:Z.prize,code:rcode('PUZ')}),600);},'Сканировать код с покупки');
+  const rs=document.createElement('button');rs.className='btn alt';rs.type='button';rs.textContent='Начать заново';rs.onclick=()=>{open=new Set();used.clear();draw();st.textContent='';};
+  root.append(bar,st,playerLine(),rs);
+  function draw(){$('pz-n').textContent=`${open.size} из ${N}`;$('pz-l').textContent=open.size>=N?'Собрано!':`Осталось: ${N-open.size}`;
+    $('pz').querySelectorAll('i').forEach(t=>t.classList.toggle('open',open.has(+t.dataset.i)));}
+  draw();
+}
+
+/* --- Family board game: one phone, the family takes turns --- */
+function mountBoard(root){
+  const B=BG.board,L=B.cells.length;const pl=[{e:'👧',p:0},{e:'👨',p:0}];let turn=0,busy=false;
+  root.innerHTML=`<div class="stage-c" style="padding-top:16px"><div class="bd" id="bd"></div></div>
+    <div class="row"><button class="btn hot" type="button" id="bd-roll">🎲 Бросить кубик</button><span class="mic-hint" id="bd-turn"></span></div>`;
+  const st=status(),rs=document.createElement('button');rs.className='btn alt';rs.type='button';rs.textContent='Начать заново';
+  rs.onclick=()=>{pl.forEach(p=>p.p=0);turn=0;draw();st.textContent='';};root.append(st,rs);
+  function draw(){$('bd').innerHTML=B.cells.map((c,i)=>`<div class="bd-c ${i===L-1?'fin':''}"><small>${i+1}</small><span>${c.e}</span><b>${c.t}</b><em>${pl.filter(p=>p.p===i).map(p=>p.e).join('')}</em></div>`).join('');
+    $('bd-turn').textContent=`Ходит ${pl[turn].e}`;}
+  $('bd-roll').onclick=async()=>{if(busy)return;const P=pl[turn];if(P.p>=L-1)return;busy=true;const d=1+Math.floor(Math.random()*3);
+    for(let s=0;s<d&&P.p<L-1;s++){P.p++;draw();await sleep(220);}
+    const c=B.cells[P.p];st.className='status ok';st.textContent=`${P.e} выбросил ${d}: ${c.e} ${c.t}`;
+    if(P.p>=L-1)setTimeout(()=>modal({em:'🏆',title:'Семья дошла до финиша!',text:B.prize,code:rcode('FAM')}),400);
+    turn=(turn+1)%pl.length;draw();busy=false;};
+  draw();
+}
+
+/* =========== Gasteria only: path by points, advent in two variants, wish card =========== */
+function gSwitch(labels){const w=document.createElement('div');w.className='g-sw';w.setAttribute('role','group');
+  w.innerHTML=labels.map((l,i)=>`<button type="button" data-m="${i}" aria-pressed="${!i}">${l}</button>`).join('');return w;}
+
+/* --- Path: winter map with 5 points, every order code opens the next one --- */
+function mountPath(root){
+  const P=BG.path,MP=[[320,872],[355,657],[355,512],[215,458],[315,222]],MW=572,MH=1024,N=5;let done=0,mini=0;const used=new Set();
+  const sw=gSwitch(['Путь из 5 точек','С мини-игрой на точке']);root.append(sw);
+  const box=document.createElement('div');box.innerHTML=`<div class="gp-map"><img src="${A}map_locked.webp" alt="Зимняя карта с пятью точками"><div class="gp-over" id="gp-over"></div></div>
+    <div class="gp-steps" id="gp-steps"></div><div id="gp-mini"></div>`;root.append(box);
+  const st=status(),bar=scanBar((c,again)=>{if(again||used.has(c)){st.className='status bad';st.textContent=`Код ${c} уже использован.`;return;}
+    if(done>=N){st.className='status';st.textContent='Путь пройден. Нажмите «Начать заново».';return;}
+    used.add(c);if(mini)playMini(c);else openPoint(c);},'Сканировать код с заказа');
+  const rs=document.createElement('button');rs.className='btn alt';rs.type='button';rs.textContent='Начать заново';
+  rs.onclick=()=>{done=0;used.clear();$('gp-mini').innerHTML='';draw();st.textContent='';};
+  root.append(bar,st,playerLine(),rs);
+  sw.onclick=e=>{const b=e.target.closest('button');if(!b)return;mini=+b.dataset.m;sw.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===b));
+    $('gp-mini').innerHTML='';st.className='status';st.textContent=mini?'Теперь перед каждой точкой короткая мини-игра.':'';};
+  function openPoint(c){done++;draw();const p=P.points[done-1];st.className='status ok';
+    st.textContent=done>=N?'Все 5 точек пройдены!':`Код ${c} принят! ${p.e} ${p.t}: точка ${done} открыта.`;
+    if(done>=N)setTimeout(()=>modal({em:'🎁',title:'Путь пройден!',text:P.prize,code:rcode('PATH')}),700);}
+  function playMini(c){const m=$('gp-mini'),win=Math.floor(Math.random()*3);
+    m.innerHTML=`<div class="gp-game"><b>Мини-игра на точке ${done+1}: под какой чашкой подарок?</b><div class="row">${[0,1,2].map(i=>`<button type="button" class="gp-cup" data-i="${i}" aria-label="Чашка ${i+1}">☕</button>`).join('')}</div></div>`;
+    st.className='status';st.textContent='Выберите чашку.';
+    m.querySelector('.row').onclick=e=>{const b=e.target.closest('button');if(!b||m.dataset.busy)return;m.dataset.busy=1;
+      m.querySelectorAll('.gp-cup').forEach((z,i)=>{z.textContent=i===win?'🎁':'☕';z.disabled=true;});
+      const hit=+b.dataset.i===win;setTimeout(()=>{m.innerHTML='';delete m.dataset.busy;openPoint(c);
+        if(done<N)st.textContent=(hit?'Угадали! ':'Подарок был под другой чашкой, но точка всё равно открыта. ')+st.textContent;},900);};}
+  function draw(){let o='';const w=MW*.15,hh=w/1.2;
+    MP.forEach(([x,y],i)=>{const op=i<done,cur=i===done&&done<N;
+      if(op||cur)o+=`<div class="mp ${cur?'cur':''}" style="left:${x/MW*100}%;top:${y/MH*100}%;background-size:${MW/w*100}% auto;background-position:${(x-w/2)/(MW-w)*100}% ${(y-hh/2)/(MH-hh)*100}%;${cur?'background:none':''}"></div>`;
+      if(op)o+=`<span class="gp-tag" style="left:${(x+46)/MW*100}%;top:${(y-34)/MH*100}%">${P.points[i].e}</span>`;});
+    const g=MP[4];o+=`<span class="mgoal" style="left:${(g[0]+95)/MW*100}%;top:${(g[1]-10)/MH*100}%">${done>=N?'🎉':'🎁'}</span>`;
+    $('gp-over').innerHTML=o;
+    $('gp-steps').innerHTML=P.points.map((p,i)=>`<span class="${i<done?'on':''}">${i<done?'✓':i+1} ${p.e} ${p.t}</span>`).join('')+`<span class="fin ${done>=N?'on':''}">🎁 Подарок</span>`;}
+  draw();
+}
+
+/* --- Advent: two variants, wishes or partner gifts --- */
+function mountAdventG(root){
+  const V=BG.advent2,days=31;let mode=0,today=1;const opened=new Set();
+  const sw=gSwitch(['С пожеланиями','С партнёрами']);root.append(sw);
+  const box=document.createElement('div');box.innerHTML=`<p class="mic-hint" id="ag-note"></p><div class="stage-c" style="margin-top:8px"><div class="adv-head"><b id="ag-date"></b><span class="mic-hint" style="flex:none">Открыто: <b id="ag-cnt"></b></span></div><div class="adv-grid" id="ag-grid"></div></div>`;
+  root.append(box);
+  const nx=document.createElement('div');nx.className='row';nx.innerHTML=`<button class="btn" type="button" id="ag-next">Следующий день (для пробы)</button>`;
+  const st=status();root.append(nx,st,playerLine());
+  const list=()=>mode?V.partners:V.wish,prize=d=>d===31?V.last:list()[(d-1)%list().length];
+  function draw(){$('ag-note').textContent=V.notes[mode];$('ag-date').textContent=`Сегодня ${today} декабря`;$('ag-cnt').textContent=opened.size;
+    $('ag-grid').innerHTML=Array.from({length:days},(_,i)=>{const d=i+1,p=prize(d);const cls=opened.has(d)?'open':d===today?'today':d>today?'future':'';
+      return `<button type="button" class="${cls} ${d===31?'big':''} ${p[3]==='p'?'ag-p':''}" data-d="${d}" aria-label="${d} декабря">${opened.has(d)?'✓':d}</button>`;}).join('');}
+  sw.onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=+b.dataset.m;sw.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===b));opened.clear();today=1;st.textContent='';draw();};
+  $('ag-grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;
+    if(d>today){st.className='status';st.textContent=`${d} декабря это окошко откроется в свой день.`;return;}
+    if(opened.has(d)){st.className='status';st.textContent='Это окошко уже открыто.';return;}
+    if(d<today){st.className='status';st.textContent='Этот день прошёл. Код с покупки может открыть пропущенное окошко.';return;}
+    opened.add(d);draw();const p=prize(d);
+    modal({em:p[0],title:`${d} декабря: ${p[1]}`,text:p[2]+(p[3]==='p'?' Подарок предоставляет партнёр: покажите экран у него.':''),code:p[3]==='w'?'':rcode(p[3]==='p'?'PART':'ADV')});};
+  $('ag-next').onclick=()=>{today=today>=31?1:today+1;if(today===1)opened.clear();draw();st.textContent='';};
+  draw();
+}
+
+/* --- Wish card: QR on a chosen dessert flips a card with a random wish --- */
+function mountWish(root){
+  const W=BG.wishes;let bag=[],wish='',isOpen=false,ready=true;const used=new Set();
+  const next=()=>{if(!bag.length)bag=W.map((_,i)=>i).sort(()=>Math.random()-.5);return W[bag.pop()];};
+  wish=next();
+  root.innerHTML=`<div class="stage-c" style="padding-top:18px"><button type="button" class="wc" id="wc" aria-label="Открыть пожелание"><span class="wc-in">
+      <span class="wc-f"><i>🎁</i><b>Нажмите, чтобы открыть пожелание</b><small>Gasteria</small></span>
+      <span class="wc-b"><small>Gasteria желает</small><b id="wc-t"></b><i>✦ ❄ ✦</i></span></span></button></div>
+    <div class="row" id="wc-act" hidden><a class="btn hot" id="wc-save" download="pozhelanie-gasteria.png" href="#">💾 Сохранить открытку</a><button class="btn alt" type="button" id="wc-share">📤 Поделиться</button></div>`;
+  const st=status(),bar=scanBar((c,again)=>{if(again||used.has(c)){st.className='status bad';st.textContent=`Код ${c} уже использован. Новое пожелание откроет код с другого десерта.`;return;}
+    used.add(c);wish=next();ready=true;isOpen=false;$('wc').classList.remove('open');$('wc-act').hidden=true;st.className='status ok';st.textContent=`Код ${c} принят! Новое пожелание ждёт: нажмите на открытку.`;},'Сканировать QR с другого десерта');
+  root.append(bar,st,playerLine());
+  st.className='status ok';st.textContent='QR с новогоднего десерта отсканирован. Нажмите на открытку.';
+  $('wc').onclick=()=>{if(isOpen){st.className='status';st.textContent='Новое пожелание откроет код с другого десерта.';return;}
+    if(!ready)return;isOpen=true;ready=false;$('wc-t').textContent=wish;$('wc').classList.add('open');$('wc-act').hidden=false;st.className='status ok';st.textContent='Открытку можно сохранить или отправить близким.';
+    try{$('wc-save').href=story().toDataURL('image/png');}catch(e){}};
+  function story(){const cv=document.createElement('canvas');cv.width=540;cv.height=960;const x=cv.getContext('2d'),f=getComputedStyle(document.body).fontFamily;
+    const g=x.createLinearGradient(0,0,540,960);g.addColorStop(0,'#3A2A22');g.addColorStop(1,'#6b4a3a');x.fillStyle=g;x.fillRect(0,0,540,960);
+    x.fillStyle='rgba(233,217,198,.55)';for(let i=0;i<60;i++){x.beginPath();x.arc((i*137)%540,(i*89)%960,(i%3)+1.5,0,7);x.fill();}
+    x.fillStyle='#FBF7F2';x.beginPath();x.roundRect?x.roundRect(50,250,440,460,28):x.rect(50,250,440,460);x.fill();
+    x.textAlign='center';x.fillStyle='#E9D9C6';x.font='600 26px '+f;x.fillText('GASTERIA',270,140);x.font='800 40px '+f;x.fillStyle='#fff';x.fillText('С Новым годом!',270,200);
+    x.fillStyle='#B7410E';x.font='600 22px '+f;x.fillText('Gasteria желает',270,320);x.fillStyle='#33241D';x.font='800 32px '+f;
+    const words=wish.split(' ');let line='',y=400;for(const w of words){const t=line?line+' '+w:w;if(x.measureText(t).width>380&&line){x.fillText(line,270,y);line=w;y+=44;}else line=t;}x.fillText(line,270,y);
+    x.fillStyle='#C9A063';x.font='30px serif';x.fillText('✦ ❄ ✦',270,660);return cv;}
+  $('wc-share').onclick=async()=>{try{const b=await new Promise(r=>story().toBlob(r));const file=new File([b],'pozhelanie-gasteria.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:wish});return;}}catch(e){}
+    st.className='status';st.textContent='Сохраните открытку и отправьте её близким или выложите в сторис.';};
+}
+
+/* --- Advent city with partners: every day or order code lights a partner house, a lit house opens its gift --- */
+function mountAdvCity(root){
+  const H=BG.acity.houses,N=H.length;let lit=1,day=1,fresh=-1;const used=new Set();
+  root.innerHTML=`<div class="ac-sky"><div class="stage-top"><span>Горит домов: <b id="ac-n"></b></span><b id="ac-d"></b></div>
+    <div class="ac-grid" id="ac-grid"></div></div><p class="mic-hint" style="flex:none">${BG.acity.note}</p>`;
+  const st=status(),bar=scanBar((c,again)=>{if(again||used.has(c)){st.className='status bad';st.textContent=`Код ${c} уже использован.`;return;}
+    used.add(c);light(`Код ${c} принят!`);},'Сканировать код с заказа');
+  const row=document.createElement('div');row.className='row';
+  row.innerHTML=`<button class="btn alt" type="button" id="ac-next">Следующий день (для пробы)</button><button class="btn alt" type="button" id="ac-rs">Начать заново</button>`;
+  root.append(bar,row,st,playerLine());
+  function light(pre){if(lit>=N){st.className='status';st.textContent='Весь город уже сияет. Нажмите «Начать заново».';return;}
+    fresh=lit;lit++;draw();const h=H[fresh];st.className='status ok';
+    st.textContent=`${pre} Загорелся дом: ${h[1]}. Нажмите на него, чтобы открыть подарок.`;}
+  function draw(){$('ac-n').textContent=`${lit} из ${N}`;$('ac-d').textContent=`${day} декабря`;
+    $('ac-grid').innerHTML=H.map((h,i)=>{const on=i<lit;
+      return `<button type="button" class="ac-h ${on?'lit':''} ${h[3]==='g'?'ac-g':''} ${i===fresh?'new':''}" data-i="${i}" aria-label="${on?h[1]:'Дом '+(i+1)+', пока без огней'}">
+        <span class="ac-roof" aria-hidden="true"></span><span class="ac-e">${on?h[0]:'🏠'}</span><b>${on?h[1]:'Дом '+(i+1)}</b>${on?`<small>${h[3]==='g'?'Подарок Gasteria':'Подарок партнёра'}</small>`:''}</button>`;}).join('');}
+  $('ac-grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,h=H[i];
+    if(i>=lit){st.className='status';st.textContent='Этот дом загорится позже: в свой день или по коду с заказа в Gasteria.';return;}
+    modal({em:h[0],title:`${h[1]}: ${h[2]}`,text:h[3]==='g'?'Подарок от Gasteria: покажите экран на кассе.':'Подарок предоставляет партнёр: покажите экран у партнёра.',code:rcode(h[3]==='g'?'GAS':'PART')});};
+  $('ac-next').onclick=()=>{day=day>=31?1:day+1;light(`Наступило ${day} декабря.`);};
+  $('ac-rs').onclick=()=>{lit=1;day=1;fresh=-1;used.clear();draw();st.textContent='';};
+  draw();
+}
+
+/* ---------- routing ---------- */
+const MOUNT={drug:mountFriend,ded:mountSanta,advent:mountAdvent,elka:mountTree,scratch:mountScratch,catch:mountCatch,battle:mountBattle,combo:mountCombo,city:mountCity,card:mountCard,puzzle:mountPuzzle,board:mountBoard,path:mountPath,advent:mountAdventG,wish:mountWish,acity:mountAdvCity};
+let cleanup=null,current='';
+function route(){const t=(location.hash||'#battle').slice(1);const k=MOUNT[t]&&GAMES.some(g=>g.id===t)?t:'battle';
   document.querySelectorAll('.tab').forEach(a=>a.setAttribute('aria-current',a.dataset.t===k));
-  stopGame();$('v-drug').hidden=k!=='drug';$('v-quest').hidden=k==='drug';
-  if(k!=='drug'){qk=k;qLoad();renderQuest();}}
-window.addEventListener('hashchange',route);route();
-function shareTxt(){const k=(location.hash||'#drug').slice(1);$('share-txt').textContent=k==='karta'||k==='ded'?'«Я спас Новый год!»':'«Мой новогодний друг Saule»';}
-window.addEventListener('hashchange',shareTxt);shareTxt();
-document.querySelectorAll('.ov').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>document.querySelector('.tabs').scrollIntoView({behavior:'smooth'}),50)));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+k));
+  if(k===current)return;if(cleanup){cleanup();cleanup=null;}
+  document.querySelectorAll('.demo-box').forEach(d=>d.innerHTML='');current=k;cleanup=MOUNT[k]($('demo-'+k))||null;}
+addEventListener('hashchange',route);route();
+document.querySelectorAll('.ov').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>$('tabs').scrollIntoView({behavior:'smooth'}),50)));
+document.addEventListener('click',e=>{if(e.target.closest('[data-go-catch]'))location.hash='#catch';});
 })();
 </script>
