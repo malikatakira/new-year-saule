@@ -1,0 +1,820 @@
+<title>Saule: новогодние игры</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&family=Rubik:wght@700;800;900&family=Nunito:wght@400;600;700;800&display=swap&subset=cyrillic">
+<style>
+/* Palette taken from the Funky Pop box: cream lid, Saule red sides, fir green bubbles, gold stars */
+:root{
+  --bg:#FBF7F0; --card:#FFFFFF; --ink:#3A1A16; --muted:#7A5B50; --line:#EAD8C0;
+  --berry:#C8202A; --pine:#1E6B3A; --gold:#F2B33D; --ice:#F7F2EA; --soft:#FCE6E1;
+  --red-deep:#9E1A20; --stage-a:#FFF7EA; --stage-b:#F3E0C4;
+  --display:"Rubik Bubbles", "Rubik", system-ui, sans-serif;
+  --pixel:"Rubik", system-ui, sans-serif;
+  --body:"Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23F2B33D' opacity='.28'%3E%3Cpath d='M30 18l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'/%3E%3Cpath d='M120 96l2 5 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1z'/%3E%3C/g%3E%3Cg stroke='%231E6B3A' stroke-width='2' stroke-linecap='round' opacity='.18'%3E%3Cpath d='M110 20v20M100 30h20M103 23l14 14M117 23l-14 14'/%3E%3Cpath d='M40 110v16M32 118h16M34 112l12 12M46 112l-12 12'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 48px;
+  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#FFE7B8;font-weight:800}
+.top{background:linear-gradient(160deg,var(--berry),var(--red-deep));border-radius:26px;padding:20px 20px 22px;position:relative;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.top .lead{color:#FFF1E4}
+.top .badge{display:inline-block;background:#fff;color:var(--berry);font:900 15px var(--pixel);padding:4px 12px;border-radius:10px;margin-right:6px;letter-spacing:0;text-transform:none}
+.top .stars{position:absolute;right:14px;top:10px;font-size:22px;letter-spacing:6px;opacity:.9}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,8vw,48px);line-height:1.1;margin:6px 0 8px;text-wrap:balance;color:#fff;text-shadow:0 3px 0 var(--red-deep)}
+h2{font-family:var(--pixel);font-weight:900;font-size:clamp(20px,5vw,26px);line-height:1.2;margin:0 0 6px;text-wrap:balance;color:var(--berry)}
+h3{font-family:var(--pixel);font-weight:800;font-size:17px;margin:0 0 4px;color:var(--pine)}
+p{margin:0}
+.lead{color:var(--muted);max-width:62ch}
+.note{background:var(--soft);border-radius:16px;padding:10px 14px;font-size:13px;color:var(--ink);margin-top:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+.tab{font:800 14px var(--body);border:2px solid var(--line);background:var(--card);color:var(--ink);padding:9px 15px;border-radius:999px;cursor:pointer;text-decoration:none}
+.tab[aria-current="true"]{border-color:var(--pine);background:var(--pine);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 6px 0 rgba(158,26,32,.08);display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:800 15px var(--body);border:0;border-radius:999px;padding:12px 18px;cursor:pointer;background:var(--pine);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.btn.alt{background:var(--ice);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.hot{background:var(--berry)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,.hero-pick:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=text]{font:600 16px var(--body);padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:150px;text-transform:uppercase}
+.heroes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:360px}
+.hero-pick{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:6px 4px 8px;cursor:pointer;color:var(--ink);font:700 12px var(--body);display:flex;flex-direction:column;align-items:center;gap:2px}
+.hero-pick[aria-pressed="true"]{border-color:var(--berry);background:var(--soft)}
+.hero-pick svg{width:56px;height:56px}
+.stage{display:flex;justify-content:center;align-items:center;background:var(--ice);border-radius:16px;min-height:260px;position:relative;overflow:hidden}
+.stage svg.big{width:210px;height:210px;transition:transform .2s}
+.status{font-weight:700;min-height:1.5em}
+.status.ok{color:var(--pine)} .status.bad{color:var(--berry)}
+.advent{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.day{aspect-ratio:1;border-radius:8px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 12px var(--body);color:var(--muted);font-variant-numeric:tabular-nums;cursor:pointer}
+.day.open{background:var(--berry);color:#fff;border-color:var(--berry)}
+.day.today{outline:2px solid var(--berry)}
+.map2{position:relative;width:100%;max-width:420px;margin:0 auto;border-radius:20px;overflow:hidden;aspect-ratio:572/1024}
+.map2 #map-img{width:100%;height:100%;display:block}
+#map-over{position:absolute;inset:0}
+.mp{position:absolute;width:15%;aspect-ratio:1.2;transform:translate(-50%,-50%);background:url(../../assets/map_open.webp) no-repeat;border-radius:50%}
+.mp.cur::after{content:"";position:absolute;inset:-12%;border-radius:50%;border:4px solid var(--gold);animation:ring 1.2s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.mhero{position:absolute;width:13%;transform:translate(-50%,-100%);transition:left .6s,top .6s;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
+.mgoal{position:absolute;font-size:clamp(28px,9vw,44px);transform:translate(-50%,-50%)}
+@media (prefers-reduced-motion:reduce){.mp.cur::after{animation:none}}
+.santa{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:2%;padding:48px 10px 22px;border-radius:22px;border:2px solid var(--line);background:radial-gradient(ellipse 70% 12% at 50% 92%,rgba(158,26,32,.14),transparent 70%),linear-gradient(var(--stage-a),var(--stage-b));overflow:hidden}
+.santa-count{position:absolute;top:12px;left:0;right:0;text-align:center;font:900 15px var(--pixel);color:var(--berry)}
+.santa-man{width:44%;max-width:220px;transform-origin:50% 100%}
+.sack-wrap{position:relative;width:52%;max-width:270px;display:flex;justify-content:center;align-items:flex-end}
+.sack-wrap img{display:block;transform-origin:50% 100%;max-width:100%}
+.gifts{position:absolute;left:12%;right:12%;bottom:62%;height:0;z-index:0}
+.gift{position:absolute;bottom:0;font-size:clamp(26px,8vw,40px);line-height:1;transform:translateX(-50%)}
+.gift.new{animation:drop .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes drop{from{transform:translate(-50%,-160px) rotate(-30deg);opacity:0}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.gift.new{animation:none}}
+.map{width:100%;height:auto;max-width:100%;border-radius:16px;display:block}
+.codes{display:flex;gap:6px;flex-wrap:wrap}
+.code{font:700 12px ui-monospace,monospace;padding:4px 8px;border-radius:8px;background:var(--bg);border:1px dashed var(--line);cursor:pointer;color:var(--ink)}
+.code.used{text-decoration:line-through;opacity:.5}
+canvas.game{width:100%;max-width:100%;border-radius:20px;background:linear-gradient(#1E6B3A,#154A2A);touch-action:none;display:block}
+.hud{display:flex;justify-content:space-between;font-weight:800;font-variant-numeric:tabular-nums}
+.how{display:grid;gap:8px;margin:0;padding-left:20px}
+.how li{min-width:0}
+.final{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.final img{border-radius:16px;max-width:320px;width:100%}
+.sticker{display:inline-flex;gap:6px;align-items:center;background:var(--gold);color:#2b1a00;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px}
+.hearts{position:absolute;inset:0;pointer-events:none}
+.heart{position:absolute;font-size:26px;animation:up 1.1s ease-out forwards}
+@keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-120px);opacity:0}}
+@keyframes chew{0%,100%{transform:scale(1)}50%{transform:scale(1.06,.94)}}
+.chew{animation:chew .25s 4}
+@media (prefers-reduced-motion:reduce){.heart,.chew{animation:none}}
+.heroes.two{grid-template-columns:repeat(2,1fr);max-width:360px}
+.hero-pick img{width:72px;height:auto;display:block}
+.pet-stage{min-height:0;padding:44px 0 18px;background:radial-gradient(ellipse 60% 14% at 50% 94%,rgba(158,26,32,.14),transparent 70%),linear-gradient(var(--stage-a),var(--stage-b));flex-direction:column;border:2px solid var(--line);border-radius:22px}
+.sat{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:10px;align-items:center;font:800 12px var(--body);color:var(--ink)}
+.bar{flex:1;height:12px;border-radius:99px;background:rgba(0,0,0,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--pine),#7CC243);border-radius:99px;transition:width .5s}
+.pet{width:min(260px,64vw);position:relative;animation:breath 3.2s ease-in-out infinite;transform-origin:50% 100%;cursor:pointer;touch-action:manipulation}
+@keyframes breath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,.985)}}
+.pet-move{transform-origin:50% 100%}
+.pet-body{position:relative;transform-origin:50% 90%;transition:transform .18s ease-out}
+.pet-body .lay{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none}
+.pet-body #l-body{position:relative}
+#l-eyes{transition:transform .07s}
+#l-happy{opacity:0}
+.mouth{position:absolute;pointer-events:none;user-select:none}
+.tray{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.food{font-size:38px;line-height:1;width:66px;height:66px;border-radius:16px;border:2px solid var(--line);background:var(--bg);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;align-items:center;justify-content:center}
+.food:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.drag{position:fixed;z-index:50;font-size:46px;pointer-events:none;transform:translate(-50%,-50%);transition:none}
+.crumb{position:absolute;width:7px;height:7px;border-radius:2px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.pet{animation:none}}
+.block p+p{margin-top:6px}
+.extra{border:2px dashed var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.tag{align-self:flex-start;display:inline-block;background:var(--pine);color:#fff;font:800 11px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:6px}
+.opt{background:var(--ice);border:2px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.opt h4{margin:0;font:800 16px var(--body)}
+.minus{font-size:13px;color:var(--muted)}
+.cost{font:900 18px var(--pixel);color:var(--berry);margin-top:auto}
+.flow b{white-space:nowrap}
+.list{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.price{background:linear-gradient(160deg,var(--berry),var(--red-deep));color:#fff;border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+.price .pl{display:block;font:700 12px var(--body);text-transform:uppercase;letter-spacing:.06em;color:#FFE7B8}
+.price b{font:900 24px var(--pixel)}
+
+.scheme{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:4px 0}
+.sc-col{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.sc-col img{width:56px;height:auto}
+.sc-col small{font-weight:800;font-size:12px}
+.bx{width:62px;height:42px;background:var(--berry);border-radius:7px;position:relative;box-shadow:inset 0 9px 0 #F6E3C6}
+.qr{position:absolute;left:50%;top:15px;width:20px;height:20px;transform:translateX(-50%);background:#fff;border-radius:3px;
+  background-image:linear-gradient(90deg,#222 33%,transparent 33% 66%,#222 66%),linear-gradient(#222 33%,transparent 33% 66%,#222 66%);background-size:8px 8px;background-position:2px 2px;background-repeat:repeat}
+.arr{font-weight:900;color:var(--muted);line-height:1}
+.qm{width:56px;height:72px;border-radius:28px;border:3px dashed var(--muted);display:flex;align-items:center;justify-content:center;font:900 28px var(--pixel);color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-weight:700}
+.flow span{background:var(--ice);border:2px solid var(--line);border-radius:99px;padding:4px 10px}
+.flow span.hot{background:var(--berry);border-color:var(--berry);color:#fff}
+.flow b{color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.cal>div{background:var(--ice);border:2px solid var(--line);border-radius:12px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;min-width:0}
+.cal b{font:900 15px var(--pixel);color:var(--berry)}
+.cal span{font-size:22px;line-height:1.2}
+.cal small{font-size:11px;font-weight:700;line-height:1.2}
+.cal .dots{justify-content:center;font:900 22px var(--pixel);color:var(--muted);background:none;border-style:dashed}
+.cal .big{background:var(--berry);border-color:var(--berry);color:#fff}
+.cal .big b{color:#FFE7B8}
+.try{font-size:13px;color:var(--muted);margin-top:4px}
+.price{grid-template-columns:1fr;gap:12px}
+.pr-rows{display:grid;gap:6px}
+.pr{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:14px;color:#FFF1E4}
+.pr b{font:800 16px var(--pixel);white-space:nowrap;color:#fff}
+.pr.main span{font-weight:800;color:#fff}.pr.main b{font-size:22px}
+.pr.all{border-top:1px dashed rgba(255,255,255,.4);padding-top:8px}
+.pr.all b{color:#FFE7B8}
+.pr-term{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.pr-term b{font:900 22px var(--pixel)}
+.pr-term small{color:#FFE7B8;font-weight:700}
+.qrw .sub{font-size:11px;color:var(--muted);line-height:1.25}
+.bx em,.card em{position:absolute;right:-8px;top:-8px;width:22px;height:22px;border-radius:50%;font:900 13px/22px var(--body);font-style:normal;color:#fff;text-align:center}
+.no{background:#B3261E}.yes{background:var(--pine)}
+.bx.open{box-shadow:none;margin-top:14px}
+.bx.open::before{content:"";position:absolute;left:0;right:0;top:-16px;height:18px;background:#F6E3C6;border:2px solid var(--berry);border-radius:6px 6px 0 0;transform:skewX(-12deg)}
+.bx.open .qr.lid{top:-14px;width:14px;height:14px;z-index:1;background-size:6px 6px}
+.card{position:relative;width:66px;height:46px;background:#fff;border:2px solid var(--line);border-radius:8px;display:flex;align-items:center;gap:3px;padding:0 4px}
+.card .qr{position:static;transform:none;width:20px;height:20px;flex:none}
+.card b{font:800 8px ui-monospace,monospace;color:#222}
+.mini{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}
+.mini .b5{width:26px;height:22px;border-radius:5px;background:var(--berry);color:#fff;font:900 12px/22px var(--pixel);text-align:center;box-shadow:inset 0 5px 0 #F6E3C6;padding-top:3px;box-sizing:content-box}
+.mini .cd{font:800 11px ui-monospace,monospace;background:#fff;color:#222;border:1px dashed #999;border-radius:5px;padding:2px 5px}
+.mini .pt{font-weight:800;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:2px 8px}
+.mini b{color:var(--muted)}
+.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.ov{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px 12px;text-decoration:none;color:var(--ink);box-shadow:0 4px 0 rgba(158,26,32,.08)}
+.ov:hover{border-color:var(--berry)}
+.ov img{width:58px;height:72px;object-fit:contain;flex:none}
+.ov img.ov-map{object-fit:cover;border-radius:10px}
+.ov h3{margin:0;font-size:16px;color:var(--berry)}
+.ov p{font-size:13px;line-height:1.3;color:var(--muted)}
+.ov span{display:inline-block;margin-top:4px;font:800 12px var(--body);color:var(--pine)}
+.ov-hint{font-size:13px;color:var(--muted);margin-top:8px}
+.steps{margin-top:16px;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px}
+.steps ol{margin:8px 0 0;padding-left:22px;display:grid;gap:6px}
+.demo-note{font-size:13px;color:var(--muted);margin:8px 0 4px;background:var(--ice);border:2px dashed var(--line);border-radius:12px;padding:8px 10px}
+.mic-hint{font-size:12px;color:var(--muted);flex:1 1 200px}
+.price{display:block;background:none;color:var(--ink);padding:0}
+.price h3{margin-bottom:8px}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.pk{position:relative;border:2px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;background:var(--card)}
+.pk h4{margin:0;font:900 16px var(--pixel);color:var(--pine)}
+.pk p{font-size:13px;line-height:1.35}
+.pk b{font:900 22px var(--pixel);color:var(--ink);margin-top:auto;padding-top:6px}
+.pk small{font-weight:700;color:var(--muted)}
+.pk.best{background:linear-gradient(160deg,var(--berry),var(--red-deep));border-color:var(--berry);color:#fff}
+.pk.best h4,.pk.best b{color:#fff}.pk.best small{color:#FFE7B8}
+.ribbon{position:absolute;top:-11px;right:12px;background:var(--gold);color:#3A1A16;font:800 11px var(--body);padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.pk-note{font-size:13px;color:var(--muted);margin-top:10px}
+.pk p{color:var(--ink)}.pk.best p{color:#FFF1E4}
+.wanted,.bonus{margin-top:16px;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px}
+.wanted p{margin-top:6px}
+.bn{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.bn>div{background:var(--ice);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.bn>div>span:first-child{font-size:26px;display:block}
+.bn .tag{margin:2px 0 4px}
+.bn h3{margin:4px 0 2px}
+.bn p{font-size:14px}
+.ask{margin-top:12px;font-weight:800;color:var(--berry)}
+.ucode{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:2px dashed var(--berry);border-radius:14px;padding:10px 16px}
+.ucode b{font:900 24px ui-monospace,monospace;letter-spacing:.06em;color:var(--berry)}
+.ucode small{font-size:12px;color:var(--muted)}
+.terms{margin-top:12px;background:var(--ice);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.terms h4{margin:0;font:900 16px var(--pixel);color:var(--pine)}
+.terms .list{font-size:14px}
+.deadline{margin-top:10px;background:var(--soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:#25D366;color:#fff;font:900 17px var(--body);text-decoration:none;padding:15px 26px;border-radius:999px;box-shadow:0 4px 0 #128C4A}
+.wa:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (max-width:600px){.wa{display:flex;width:100%}}
+.advent{grid-template-columns:repeat(7,1fr)}
+footer{margin-top:22px;font-size:12px;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header class="top">
+  <span class="stars" aria-hidden="true">⭐ ❄️</span>
+  <div class="eyebrow"><span class="badge">Saule</span>Funky Pop</div>
+  <h1>Новогодние игры</h1>
+  <p class="lead">3 концепта для Saule.</p>
+  </header>
+
+  <section class="wanted">
+    <h2>Что вы хотели</h2>
+    <p>Новогодний промо-проект с героями Saule, в который покупатель играет по QR из коробки. Вы прислали три идеи: виртуальный друг, как «Говорящий Том»; карта сокровищ, где около 5 QR ведут к кладу; спасение Деда Мороза за 5 QR. Мы сделали демо каждой идеи, в них можно поиграть прямо здесь.</p>
+  </section>
+
+  <div class="overview">
+    <a class="ov" href="#drug" data-go="drug"><img src="../../assets/red_full.webp" alt=""><div><h3>Мой новогодний друг</h3><p>Герой из коробки ест, смеётся и повторяет голос</p><span>от 300 000 ₸ · 1 неделя</span></div></a>
+    <a class="ov" href="#karta" data-go="karta"><img class="ov-map" src="../../assets/map_open.webp" alt=""><div><h3>Карта сокровищ</h3><p>5 QR из коробок ведут по карте к сундуку</p><span>от 350 000 ₸ · 1,5 недели</span></div></a>
+    <a class="ov" href="#ded" data-go="ded"><img src="../../assets/santa_joy.webp" alt=""><div><h3>Спасите Деда Мороза</h3><p>5 QR из коробок собирают подарки в мешок</p><span>от 350 000 ₸ · 1,5 недели</span></div></a>
+  </div>
+  <p class="ov-hint">Нажмите на игру, чтобы попробовать её и посмотреть пакеты.</p>
+
+  <nav class="tabs" aria-label="Варианты">
+    <a class="tab" href="#drug" data-t="drug">1. Мой новогодний друг</a>
+    <a class="tab" href="#karta" data-t="karta">2. Карта сокровищ</a>
+    <a class="tab" href="#ded" data-t="ded">3. Спасите Деда Мороза</a>
+  </nav>
+
+  <!-- 1. Virtual friend -->
+  <section class="panel" id="v-drug" hidden>
+    <div>
+      <h2>Мой новогодний друг</h2>
+      <p class="lead">Выбери героя. Перетащи угощение ему в рот, и он схрумкает его. Нажми на героя, и он засмеётся. Скажи что-нибудь, и он повторит смешным голосом.</p>
+    </div>
+    <div class="heroes two" id="pick-drug"></div>
+    <div class="stage pet-stage" id="friend-stage">
+      <div class="sat" aria-label="Сытость"><span>Сытость</span><div class="bar"><i id="sat-bar"></i></div></div>
+      <div class="pet" id="pet"><div class="pet-move" id="pet-move"><div class="pet-body" id="pet-body">
+        <img class="lay" id="l-body" alt="">
+        <img class="lay" id="l-eyes" alt="">
+        <svg class="lay" id="l-happy" aria-hidden="true"></svg>
+        <img class="mouth" id="l-mouth" alt="">
+      </div></div></div>
+      <div class="hearts" id="hearts"></div>
+    </div>
+    <div class="tray" id="tray" aria-label="Угощения"></div>
+    <div class="row">
+      <button class="btn hot" id="rec" type="button">🎤 Скажи что-нибудь</button>
+      <span class="mic-hint">Голос никуда не отправляется и не сохраняется, всё происходит только на телефоне покупателя. Если микрофон не включается, открой ссылку в Safari или Chrome, а не внутри Telegram или Instagram.</span>
+    </div>
+    <div class="row" id="file-rec" hidden>
+      <label class="btn alt" for="voice-file">🎙 Записать голос</label>
+      <input id="voice-file" type="file" accept="audio/*" capture hidden>
+      <span style="font-size:13px;color:var(--muted)">В этом окне микрофон закрыт. На сайте игры запись идёт по кнопке выше, здесь запиши голос через этот вариант.</span>
+    </div>
+    <div class="status" id="friend-status" aria-live="polite"></div>
+    <div class="block">
+      <h3>Как это работает</h3>
+      <p>Внутри коробки QR-код. Покупатель сканирует его телефоном, и открывается новогодний друг. Ничего не нужно скачивать.</p>
+    </div>
+    <div class="extra">
+      <span class="tag">Дополнительная идея</span>
+      <h3>Разные герои в разных коробках</h3>
+      <div class="scheme">
+        <div class="sc-col"><div class="bx"><i class="qr"></i></div><span class="arr">↓</span><img src="../../assets/red_full.webp" alt="Герой 1"><small>Герой 1</small></div>
+        <div class="sc-col"><div class="bx"><i class="qr"></i></div><span class="arr">↓</span><img src="../../assets/green_full.webp" alt="Герой 2"><small>Герой 2</small></div>
+        <div class="sc-col"><div class="bx"><i class="qr"></i></div><span class="arr">↓</span><div class="qm">?</div><small>Герой 3</small></div>
+      </div>
+      <div class="flow"><span>Купил коробку</span><b>→</b><span>Попался герой</span><b>→</b><span>Хочется остальных</span><b>→</b><span class="hot">Ещё коробка</span></div>
+      <ul class="list">
+        <li><b>Как работает:</b> делаем 2–3 разных QR, каждая коробка получает один. Выбрать героя нельзя: какой попался, тот и твой.</li>
+        <li><b>Зачем Saule:</b> чтобы собрать всех героев, нужно купить 2–3 коробки. Это повторные покупки, как у коллекционных брелоков.</li>
+      </ul>
+    </div>
+    <div class="extra">
+      <span class="tag">Дополнительная идея</span>
+      <h3>Адвент-календарь до 31 декабря</h3>
+      <div class="cal">
+        <div><b class="adv-d" data-o="0"></b><span>🍪</span><small>угощение</small></div>
+        <div><b class="adv-d" data-o="1"></b><span>⭐</span><small>задание</small></div>
+        <div><b class="adv-d" data-o="2"></b><span>🎁</span><small>сюрприз</small></div>
+        <div class="dots">…</div>
+        <div class="big"><b>31.12</b><span>🎁</span><small>большой подарок</small></div>
+      </div>
+      <div class="flow"><span>Каждый день новое окошко</span><b>→</b><span>Покупатель заходит в игру</span><b>→</b><span class="hot">каждый день новая встреча с брендом</span></div>
+      <ul class="list">
+        <li><b>Как работает:</b> с даты старта акции и до 31 декабря каждый день открывается окошко с сюрпризом для друга. Что будет в окошках, согласуем на созвоне.</li>
+        <li><b>Зачем Saule:</b> покупатель возвращается к бренду каждый день, а не один раз.</li>
+      </ul>
+      <p class="try">Попробуйте, нажмите на первое окошко:</p>
+      <div class="advent" id="advent"></div>
+      <div class="status" id="advent-status" aria-live="polite"></div>
+    </div>
+    <div class="block">
+      <h3>Что входит в работу</h3>
+      <ul class="list">
+        <li>Готовая игра в стиле этого демо, доработанная и с героями Saule.</li>
+        <li>Подготовка героев Saule для игры по их файлам. Сколько героев, обсудим на созвоне.</li>
+        <li>Запуск по QR, проверка на iPhone и Android.</li>
+        <li>QR-коды в файлах для печати.</li>
+        <li>Один созвон по деталям и два круга правок.</li>
+      </ul>
+    </div>
+    <div class="price" data-k="drug"></div>
+  </section>
+
+  <!-- 2 & 3. Quest engine -->
+  <section class="panel" id="v-quest" hidden>
+    <div>
+      <h2 id="q-title"></h2>
+      <p class="lead" id="q-lead"></p>
+    </div>
+    <div id="q-pick-wrap">
+      <h3>Выбери героя</h3>
+      <div class="heroes" id="pick-quest"></div>
+    </div>
+    <div class="map2" id="map2" role="img" aria-label="Карта с пятью точками">
+      <img id="map-img" src="../../assets/map_locked.webp" alt="">
+      <div id="map-over"></div>
+    </div>
+    <div class="santa" id="santa" hidden>
+      <div class="santa-count" id="santa-count"></div>
+      <img class="santa-man" id="santa-man" src="../../assets/santa_sad.webp" alt="Дед Мороз">
+      <div class="sack-wrap" id="sack-wrap"><img id="sack-img" src="../../assets/sack0.webp" alt="Мешок Деда Мороза"></div>
+    </div>
+    <svg class="map" id="map" viewBox="0 0 600 300" role="img" aria-label="Карта с пятью точками" hidden></svg>
+    <div id="q-scan">
+      <h3 id="q-step"></h3>
+      <div class="row">
+        <button class="btn hot" id="scan" type="button">📷 Сканировать QR</button>
+        <input type="text" id="code" maxlength="8" placeholder="SL-XXXX" aria-label="Код из коробки">
+        <button class="btn alt" id="enter" type="button">Ввести код</button>
+      </div>
+      <p class="demo-note"><b>Только для пробы на сайте.</b> В настоящей игре покупатель просто наводит камеру телефона на QR из коробки. Здесь нажмите «Сканировать» или подставьте код из списка, зачёркнутый уже использован.</p>
+      <div class="codes" id="codes"></div>
+      <div class="status" id="q-status" aria-live="polite"></div>
+    </div>
+    <div id="q-final" class="final" hidden></div>
+    <div class="row"><button class="btn alt" id="reset" type="button">Начать заново</button></div>
+    <div class="block">
+      <h3>Как это работает</h3>
+      <p id="q-how"></p>
+    </div>
+    <div class="extra">
+      <span class="tag">Дополнительная идея</span>
+      <h3>Мини-игра на каждой точке</h3>
+      <div class="flow"><span>Скан QR</span><b>→</b><span>Короткая мини-игра</span><b>→</b><span class="hot">Точка открыта</span></div>
+      <div class="opts">
+        <div class="opt"><h4>Одна игра на все точки</h4><p>Например, «лови подарки и уворачивайся от снежинок». С каждой точкой немного сложнее.</p><p class="cost">Доплата от 100 000 ₸</p></div>
+        <div class="opt"><h4>Своя игра на каждой точке</h4><p>На каждой точке своя простая игра. Например: поймай подарки, попади снежком в цель, собери пазл.</p><p class="cost">Доплата от 150 000 ₸</p><p class="minus">Цена зависит от того, какие игры выберете: простые (поймай, попади) дешевле, сложнее (пазл, найди отличия) дороже. Точную сумму считаем после выбора игр.</p></div>
+      </div>
+      <ul class="list"><li><b>Зачем Saule:</b> покупатель проводит в игре больше времени, ему интереснее, и он охотнее делится результатом.</li></ul>
+      <div class="row"><button class="btn" id="try-game" type="button">▶ Попробовать пример игры</button></div>
+    <div id="q-game" hidden>
+      <div class="hud"><span id="g-score">🍬 0 / 5</span><span id="g-lives"></span><span id="g-time">15</span></div>
+      <canvas class="game" id="cv" width="600" height="380"></canvas>
+      <p style="font-size:13px;color:var(--muted);margin-top:6px">Води пальцем или мышкой, лови <span id="g-what">конфеты</span><span id="g-avoid"></span>.</p>
+    </div>
+      <div class="status" id="g-status" aria-live="polite"></div>
+    </div>
+    <div class="block">
+      <h3>Где будут QR</h3>
+      <div class="scheme qrw">
+        <div class="sc-col"><div class="bx"><i class="qr"></i><em class="no">✕</em></div><small>Снаружи коробки</small><span class="sub">Отсканируют в магазине, не покупая</span></div>
+        <div class="sc-col"><div class="bx open"><i class="qr lid"></i><em class="yes">✓</em></div><small>Внутри крышки</small><span class="sub">Видно только после покупки</span></div>
+        <div class="sc-col"><div class="card"><i class="qr"></i><b>SL-4K7Q</b><em class="yes">✓</em></div><small>Карточка-вкладыш</small><span class="sub">Если внутри печатать нельзя</span></div>
+      </div>
+      <p>QR должен быть виден только после покупки. Рядом с QR можно напечатать короткий код: его вводят вручную, если камера не сработала.</p>
+    </div>
+    <div class="block">
+      <h3>Как разложить коды по коробкам</h3>
+      <div class="opts">
+        <div class="opt"><span class="tag">Проще</span><h4>5 разных QR на всю партию</h4>
+          <div class="mini"><span class="b5">1</span><span class="b5">2</span><span class="b5">3</span><span class="b5">4</span><span class="b5">5</span><b>→</b><span class="pt">5 точек карты</span></div>
+          <p>Делаем 5 разных QR, и каждая коробка получает один из них. Чтобы пройти всю карту, нужно найти все 5. Печать обычная, без отдельной базы кодов.</p>
+          <p class="minus">Минус: коды можно переслать друзьям или выложить в интернет.</p></div>
+        <div class="opt"><span class="tag">Защищённо</span><h4>Свой код в каждой коробке</h4>
+          <div class="mini"><span class="cd">A7K2</span><span class="cd">Q9M4</span><span class="cd">Z3P8</span><b>→</b><span class="pt">Проверка: новый ✓ · уже был ✕</span></div>
+          <p>Каждый код уникальный и срабатывает один раз. Переслать нельзя: чужой код уже использован. Подойдёт, если в конце ценный приз.</p>
+          <p class="minus">Минус: нужна печать с разными кодами на каждой коробке.</p></div>
+      </div>
+    </div>
+    <div class="block">
+      <h3>Что после 5 сканов</h3>
+      <p>Варианты финала, можно сочетать:</p>
+      <ul class="list">
+        <li>Сундук открывается: секретный герой или картинка для сторис.</li>
+        <li>Участие в розыгрыше призов от Saule. Для этого покупатель оставляет телефон. Покупатель ставит галочку согласия на обработку номера. Правила розыгрыша, призы и их выдачу берёт на себя Saule.</li>
+        <li>Промокод или скидка на следующую покупку.</li>
+        <li>Подарок в магазине: на экране финала уникальный код, его проверяют на кассе (нужен сервер, подходит для ценных призов).</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h3>Что входит в работу</h3>
+      <ul class="list" id="q-incl"></ul>
+    </div>
+    <div class="block">
+      <h3>Что обсудим на созвоне</h3>
+      <p>Это 10–15 минут разговора, можно ответить и письменно. Если чего-то пока нет, подскажем.</p>
+      <ul class="list">
+        <li>Тираж: сколько коробок в партии и будет ли несколько партий.</li>
+        <li>Сроки производства: когда печатаются коробки и успеваем ли добавить QR.</li>
+        <li>Где можно разместить QR: внутри крышки, на дне или на карточке-вкладыше.</li>
+        <li>Может ли типография напечатать свой код на каждой коробке (нужно для защищённого варианта).</li>
+        <li>Какой финал и приз: кто выдаёт приз, будет ли розыгрыш.</li>
+        <li>Сроки акции: с какого и по какое число игра должна работать.</li>
+        <li>Есть ли исходные файлы героев и логотипа.</li>
+      </ul>
+    </div>
+    <div class="price" id="q-price"></div>
+  </section>
+
+  <section class="bonus">
+    <h2>Выгода для бренда</h2>
+    <div class="bn">
+      <div><span>📣</span><h3>Вирусность</h3><p>Например, покупатель получает картинку <span id="share-txt">«Я спас Новый год!»</span>, чтобы опубликовать её в сторис.</p></div>
+      <div class="opt-extra"><span>🎨</span><span class="tag">Дополнительно</span><h3>Художник из Казахстана</h3><p>Рисунки для игры может нарисовать художник из Казахстана. Это отдельная договорённость: стоимость и сроки художник обсуждает индивидуально, поэтому в цену пакетов она не входит.</p></div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <h2>Как начать</h2>
+    <ol>
+      <li><b>Выбираете игру и пакет.</b> Можно взять одну игру или несколько.</li>
+      <li><b>Созвон на 10–15 минут.</b> Обсуждаем героев, приз и где будут QR.</li>
+      <li><b>Договор, оплата и файлы.</b> Срок считаем с момента, когда есть оплата и файлы героев и логотипа.</li>
+      <li><b>Через 1–2 недели</b> готовая игра и QR-коды для печати, срок зависит от пакета.</li>
+    </ol>
+    <p class="deadline">Чтобы игра заработала в декабре, решение нужно до 25 ноября. QR-коды даём в первые 2–3 дня после получения файлов, чтобы успеть с печатью вкладышей или наклеек.</p>
+    <p class="ask">Делаем такой вариант? Выберите игру, и договоримся о созвоне 🤍</p>
+    <a class="wa" href="https://wa.me/77066767162?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D1%8B%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%D0%B8%20%D0%B8%D0%B3%D1%80%D1%8B%20%D0%B4%D0%BB%D1%8F%20Saule%2C%20%D1%85%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C" target="_blank" rel="noopener">💬 Написать в WhatsApp</a>
+  </section>
+
+  <footer>SHŪ для Saule · ноябрь 2026</footer>
+</div>
+
+<script>
+(function(){
+const HEROES=[
+  {id:'red',name:'Герой 1',W:440,H:580,nose:[232.8,264],eyeY:224,eyes:[[180,224.5],[281,223]],k:.6},
+  {id:'green',name:'Герой 2',W:440,H:570,nose:[206.7,252],eyeY:213,eyes:[[164,213],[252.5,213]],k:.66}
+];
+const MOUTHS={open:{w:144,h:78,ax:72.5},o:{w:58,h:76,ax:29.5},i:{w:185,h:45,ax:94.5},closed:{w:146,h:34,ax:73}};
+const A='assets/';
+const full=h=>A+h.id+'_full.webp';
+Object.keys(MOUTHS).forEach(k=>{const i=new Image();i.src=A+'mouth_'+k+'.webp';});
+HEROES.forEach(h=>['body','eyes','full'].forEach(p=>{const i=new Image();i.src=A+h.id+'_'+p+'.webp';}));
+const heroById=id=>HEROES.find(x=>x.id===id)||HEROES[0];
+function picker(el,sel,onPick){
+  el.innerHTML=HEROES.map(h=>`<button type="button" class="hero-pick" data-id="${h.id}" aria-pressed="${h.id===sel}"><img src="${full(h)}" alt="">${h.name}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('.hero-pick');if(!b)return;
+    el.querySelectorAll('.hero-pick').forEach(x=>x.setAttribute('aria-pressed',x===b));onPick(b.dataset.id);};
+}
+const store={get(k,d){try{const v=localStorage.getItem('saule_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('saule_'+k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 1. Friend ---------- */
+let fHero=heroById(store.get('fh2','red')).id,ctx=null,busy=false,talking=false,lean=0,squash=[1,1];
+let sat={v:70,t:Date.now()};                                 // demo always starts fed and happy
+const body=$('pet-body'),move=$('pet-move'),mouthEl=$('l-mouth'),eyesEl=$('l-eyes'),happyEl=$('l-happy');
+function audio(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();return ctx;}
+function setMouth(kind,frown){
+  const h=heroById(fHero),m=MOUTHS[kind];
+  mouthEl.src=A+'mouth_'+kind+'.webp';
+  mouthEl.style.width=(m.w*h.k/h.W*100)+'%';
+  mouthEl.style.left=((h.nose[0]-m.ax*h.k)/h.W*100)+'%';
+  mouthEl.style.top=((h.nose[1]+4+(frown?6:0))/h.H*100)+'%';
+  mouthEl.style.transform=frown?'scaleY(-1)':'';
+}
+function idleMouth(){setMouth('closed',sat.v<25);}
+function setEyes(mode){ // normal | blink | happy
+  eyesEl.style.transform=mode==='blink'?'scaleY(.08)':'';
+  eyesEl.style.opacity=mode==='happy'?0:1;happyEl.style.opacity=mode==='happy'?1:0;
+}
+function applyBody(){body.style.transform=`rotate(${lean}deg) scale(${squash[0]},${squash[1]})`;}
+function drawFriend(){
+  const h=heroById(fHero);
+  $('pet').style.aspectRatio=h.W+'/'+h.H;
+  $('l-body').src=A+h.id+'_body.webp';eyesEl.src=A+h.id+'_eyes.webp';
+  eyesEl.style.transformOrigin=`50% ${h.eyeY/h.H*100}%`;
+  happyEl.setAttribute('viewBox',`0 0 ${h.W} ${h.H}`);
+  happyEl.innerHTML=h.eyes.map(([x,y])=>`<path d="M${x-27} ${y+10} Q${x} ${y-24} ${x+27} ${y+10}" fill="none" stroke="#1a0c0e" stroke-width="9" stroke-linecap="round"/>`).join('');
+  idleMouth();setEyes('normal');
+}
+picker($('pick-drug'),fHero,id=>{fHero=id;store.set('fh2',id);drawFriend();
+  move.animate([{transform:'translateY(0)'},{transform:'translateY(-24px)'},{transform:'translateY(0)'}],{duration:420,easing:'ease-out'});});
+drawFriend();
+function say(t,cls){const s=$('friend-status');s.textContent=t;s.className='status '+(cls||'');}
+function satDraw(){$('sat-bar').style.width=Math.round(sat.v)+'%';store.set('sat',{v:sat.v,t:Date.now()});}
+satDraw();
+let wasHungry=sat.v<25;
+setInterval(()=>{sat.v=Math.max(0,sat.v-.12);satDraw();
+  const hungry=sat.v<25;if(hungry!==wasHungry){wasHungry=hungry;if(!busy&&!talking)idleMouth();if(hungry)say('Я проголодался… Покорми меня 🥺');}},1000);
+if(sat.v<25)say('Я проголодался… Покорми меня 🥺');
+
+// blinking
+(function blinkLoop(){setTimeout(async()=>{if(!busy&&eyesEl.style.opacity!=='0'){setEyes('blink');await sleep(110);if(eyesEl.style.opacity!=='0')setEyes('normal');}blinkLoop();},1800+Math.random()*3200);})();
+
+// sounds, generated on the phone: crunch = short filtered noise bursts, yum = rising blip
+function crunch(){const ac=audio(),t=ac.currentTime;
+  for(let j=0;j<3;j++){const n=ac.sampleRate*.05,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+    const s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1600+Math.random()*2600;f.Q.value=.9;
+    const g=ac.createGain();g.gain.value=.9;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t+j*.028+Math.random()*.01);}}
+function blip(f0,f1,dur){const ac=audio(),t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+  o.type='triangle';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur+.05);}
+
+function burst(chars,n){const hs=$('hearts');for(let i=0;i<n;i++){const d=document.createElement('span');d.className='heart';d.textContent=chars[i%chars.length];
+  d.style.left=(36+Math.random()*28)+'%';d.style.top='40%';d.style.animationDelay=(i*.12)+'s';hs.appendChild(d);setTimeout(()=>d.remove(),1600);}}
+function crumbs(color){const st=$('friend-stage'),r=st.getBoundingClientRect(),m=mouthEl.getBoundingClientRect();
+  for(let i=0;i<7;i++){const c=document.createElement('span');c.className='crumb';c.style.background=color;
+    c.style.left=(m.left-r.left+m.width/2)+'px';c.style.top=(m.top-r.top+m.height/2)+'px';st.appendChild(c);
+    const dx=(Math.random()-.5)*120,dy=30+Math.random()*70;
+    c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${dx*4}deg)`,opacity:0}],{duration:600+Math.random()*300,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>c.remove();}}
+
+async function happy(msg){setEyes('happy');setMouth('open');blip(420,880,.25);
+  if(!reduced)move.animate([{transform:'translateY(0) scale(1,1)'},{transform:'translateY(4px) scale(1.06,.92)',offset:.2},{transform:'translateY(-34px) scale(.96,1.05)',offset:.55},{transform:'translateY(0) scale(1,1)'}],{duration:620,easing:'ease-out'});
+  burst(['💖','✨','💖'],3);if(msg)say(msg,'ok');await sleep(900);setEyes('normal');idleMouth();}
+async function shakeNo(msg){setMouth('closed');lean=0;applyBody();
+  if(!reduced)move.animate([0,-9,9,-7,7,0].map(d=>({transform:`rotate(${d}deg)`})),{duration:600});
+  blip(300,200,.18);say(msg,'bad');await sleep(650);idleMouth();}
+
+// food
+const FOODS=[{e:'🍪',n:'печенье',v:20,c:'#C98A4B'},{e:'🍊',n:'мандарин',v:25,c:'#F28C1E'},{e:'🍬',n:'конфету',v:15,c:'#E2457A'},{e:'🍫',n:'шоколад',v:20,c:'#6B3B22'}];
+function drawTray(){$('tray').innerHTML=FOODS.map((f,i)=>`<button type="button" class="food" data-i="${i}" aria-label="Угостить: ${f.n}">${f.e}</button>`).join('');}
+drawTray();
+function mouthCenter(){const m=mouthEl.getBoundingClientRect();return[m.left+m.width/2,m.top+m.height/2];}
+async function eat(f,clone){
+  busy=true;lean=0;applyBody();
+  if(sat.v>=100){clone&&clone.remove();await shakeNo('Я наелся! Приходи позже 🙂');busy=false;return;}
+  if(clone){const[mx,my]=mouthCenter();clone.style.transition='left .14s ease-in, top .14s ease-in, transform .14s ease-in, opacity .14s';
+    clone.style.left=mx+'px';clone.style.top=my+'px';clone.style.transform='translate(-50%,-50%) scale(.25)';clone.style.opacity='.4';await sleep(140);clone.remove();}
+  const seq=['o','closed','i','closed'];
+  for(let r=0;r<3;r++)for(const k of seq){
+    setMouth(k);squash=k==='o'?[.97,1.04]:k==='i'?[1.04,.97]:[1.02,.98];applyBody();
+    if(k==='closed'){crunch();if(r<2)crumbs(f.c);}
+    await sleep(115);}
+  squash=[1,1];applyBody();
+  sat.v=Math.min(100,sat.v+f.v);satDraw();wasHungry=sat.v<25;
+  await happy(sat.v>=100?'Ммм, вкусно! Я наелся 🥰':`Ням! Вкусное ${f.n==='конфету'?'угощение':f.n}!`);
+  busy=false;
+}
+let drag=null;
+$('tray').addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.food');if(!b||busy||talking)return;audio().resume?.();e.preventDefault();
+  b.setPointerCapture(e.pointerId);
+  const f=FOODS[+b.dataset.i],clone=document.createElement('div');clone.className='drag';clone.textContent=f.e;
+  clone.style.left=e.clientX+'px';clone.style.top=e.clientY+'px';document.body.appendChild(clone);
+  b.style.opacity=.3;drag={b,f,clone,x0:e.clientX,y0:e.clientY,near:false};
+});
+$('tray').addEventListener('pointermove',e=>{if(!drag)return;
+  drag.clone.style.left=e.clientX+'px';drag.clone.style.top=e.clientY+'px';
+  const[mx,my]=mouthCenter(),d=Math.hypot(e.clientX-mx,e.clientY-my),near=d<170;
+  if(near!==drag.near){drag.near=near;if(near&&sat.v<100){setMouth('open');setEyes('normal');}else idleMouth();}
+  lean=near?Math.max(-8,Math.min(8,(e.clientX-mx)/12)):0;applyBody();
+});
+function endDrag(e){if(!drag)return;const{b,f,clone,x0,y0}=drag;drag=null;b.style.opacity='';
+  const[mx,my]=mouthCenter(),d=Math.hypot(e.clientX-mx,e.clientY-my);
+  if(d<110){eat(f,clone);return;}
+  lean=0;applyBody();idleMouth();
+  if(Math.hypot(e.clientX-x0,e.clientY-y0)<8){clone.remove();say('Перетащи угощение герою прямо в рот 👄');return;}
+  const r=b.getBoundingClientRect();clone.style.transition='left .25s, top .25s';clone.style.left=(r.left+r.width/2)+'px';clone.style.top=(r.top+r.height/2)+'px';
+  setTimeout(()=>clone.remove(),260);}
+$('tray').addEventListener('pointerup',endDrag);
+$('tray').addEventListener('pointercancel',endDrag);
+$('tray').addEventListener('keydown',e=>{const b=e.target.closest('.food');if(b&&(e.key==='Enter'||e.key===' ')&&!busy&&!talking){e.preventDefault();audio().resume?.();eat(FOODS[+b.dataset.i],null);}});
+$('pet').onclick=async()=>{if(busy||talking)return;busy=true;audio().resume?.();
+  if(sat.v<25){await shakeNo('Сначала покорми меня 🥺');busy=false;return;}
+  await happy('Хи-хи, щекотно!');busy=false;};
+
+// voice: record, play back faster and higher, mouth follows loudness
+async function playBack(arrayBuf){
+  const ac=audio();let buf;
+  try{buf=await ac.decodeAudioData(arrayBuf);}catch(e){say('Не получилось прочитать запись, попробуй ещё раз.','bad');return;}
+  const src=ac.createBufferSource();src.buffer=buf;src.playbackRate.value=1.6;
+  const an=ac.createAnalyser();an.fftSize=512;src.connect(an);an.connect(ac.destination);
+  const data=new Uint8Array(an.fftSize);let on=true,last='',lt=0;talking=true;
+  (function loop(now){if(!on)return;an.getByteTimeDomainData(data);let m=0;for(const v of data)m=Math.max(m,Math.abs(v-128));
+    const k=m<7?'closed':m<20?'i':m<38?'o':'open';
+    if(k!==last&&now-lt>70){last=k;lt=now;setMouth(k);squash=k==='open'?[1.02,1.02]:[1,1];applyBody();}
+    requestAnimationFrame(loop);})(0);
+  src.onended=()=>{on=false;talking=false;squash=[1,1];applyBody();idleMouth();say('Скажи ещё что-нибудь!','ok');};
+  say('Герой повторяет…');src.start();
+}
+let rec=null,chunks=[],recTimer=null;
+$('rec').onclick=async()=>{
+  audio().resume?.();
+  if(rec&&rec.state==='recording'){rec.stop();return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[];rec=new MediaRecorder(stream);
+    rec.ondataavailable=e=>chunks.push(e.data);
+    rec.onstop=async()=>{clearTimeout(recTimer);stream.getTracks().forEach(t=>t.stop());$('rec').textContent='🎤 Скажи что-нибудь';
+      const b=new Blob(chunks);playBack(await b.arrayBuffer());};
+    rec.start();$('rec').textContent='⏹ Стоп';say('Слушаю… (до 5 секунд)');setMouth('closed');setEyes('normal');
+    recTimer=setTimeout(()=>rec.state==='recording'&&rec.stop(),5000);
+  }catch(e){$('file-rec').hidden=false;say('Микрофон в этом окне недоступен, используй кнопку «Записать голос».','bad');}
+};
+$('voice-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;audio().resume?.();playBack(await f.arrayBuffer());e.target.value='';};
+
+// advent: one window per day from the campaign start date to 31 December
+const ADVENT_START=new Date(2026,11,1);               // start date of the campaign (month is 0-based)
+const ADV_END=new Date(ADVENT_START.getFullYear(),11,31);
+const ADV_DAYS=Math.round((ADV_END-ADVENT_START)/864e5)+1;
+const advDate=i=>{const d=new Date(ADVENT_START);d.setDate(d.getDate()+i);return d;};
+const dm=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0');
+document.querySelectorAll('.adv-d').forEach(el=>el.textContent=dm(advDate(+el.dataset.o)));
+$('advent').innerHTML=Array.from({length:ADV_DAYS},(_,i)=>`<button type="button" class="day ${i===0?'open today':''}" data-d="${i}" aria-label="${dm(advDate(i))}">${advDate(i).getDate()}</button>`).join('');
+$('advent').onclick=e=>{const d=e.target.closest('.day');if(!d)return;const n=+d.dataset.d;const s=$('advent-status');const ds=dm(advDate(n));
+  if(n===0){s.className='status ok';
+    if(!FOODS.some(f=>f.e==='🍰')){FOODS.push({e:'🍰',n:'торт',v:35,c:'#F4D9C6'});drawTray();}
+    s.textContent=ds+': новое угощение, праздничный торт 🍰 Он уже на тарелке.';}
+  else{s.className='status';s.textContent=`${ds} это окошко откроется в свой день. QR с новой упаковки даёт бонус сразу.`;}};
+
+/* ---------- price & terms (fill in) ---------- */
+const QPK=[
+  {n:'Старт',d:'Игра на карте, 5 разных QR на партию',p:350000,t:'1,5 недели'},
+  {n:'Оптимальный',d:'Старт + одна мини-игра на все точки',p:450000,t:'2 недели',best:1},
+  {n:'Защищённый',d:'Оптимальный + свой код в каждой коробке',p:600000,t:'2 недели'}];
+const PRICES={
+  drug:{pk:[{n:'Старт',d:'Мой новогодний друг',p:300000,t:'1 неделя'},
+            {n:'Коллекция',d:'Друг + разные герои в разных коробках',p:400000,t:'1 неделя',best:1},
+            {n:'Всё включено',d:'Друг + разные герои + адвент-календарь',p:550000,t:'1,5 недели'}],
+    note:'Адвент-календарь можно добавить к любому пакету, доплата от 150 000 ₸.'},
+  karta:{pk:QPK,note:'Своя мини-игра на каждой точке вместо одной: доплата от 150 000 ₸, точная цена зависит от выбранных игр.'},
+  ded:{pk:QPK.map(x=>({...x,d:x.d.replace('Игра на карте','Спасение Деда Мороза')})),note:'Своя мини-игра на каждой точке вместо одной: доплата от 150 000 ₸, точная цена зависит от выбранных игр.'}
+};
+const TERMS=['Игра работает до 31 января 2027. Размещение игры на время акции (до 2 месяцев) входит в стоимость, продление от 15 000 ₸ в месяц.',
+  'Сервер для уникальных кодов и розыгрыша в цену не входит, считаем по тиражу и сроку акции.',
+  'Оплата: 50% предоплата, 50% после сдачи игры. Работаем по договору и счёту от ТОО «SHŪ».',
+  'Права на героев, логотип и брендинг остаются у Saule. Движок и код игры остаются у SHŪ, Saule получает право использовать игру на срок акции.',
+  'Два круга правок входят. Дополнительные правки и новые идеи оплачиваются отдельно и могут сдвинуть срок.'];
+const money=n=>n.toLocaleString('ru-RU').replace(/[,\u00a0\u202f]/g,' ')+' ₸';
+function drawPrice(el,k){const p=PRICES[k];
+  el.innerHTML=`<h3>Пакеты</h3><div class="pks">${p.pk.map(x=>`<div class="pk ${x.best?'best':''}">${x.best?'<span class="ribbon">Рекомендуем</span>':''}<h4>${x.n}</h4><p>${x.d}</p><b>от ${money(x.p)}</b><small>${x.t}</small></div>`).join('')}</div>
+    <p class="pk-note">${p.note} Срок считается после оплаты и получения файлов героев и логотипа от Saule.</p>
+    <div class="terms"><h4>Условия</h4><ul class="list">${TERMS.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;}
+document.querySelectorAll('.price[data-k]').forEach(el=>drawPrice(el,el.dataset.k));
+
+/* ---------- 2/3. Quest ---------- */
+const CODES=['SL-4K7Q','SL-9XM2','SL-2PWD','SL-7HTR','SL-5NBE','SL-8JCV','SL-3LYA'];
+const TAKEN='SL-1ZZZ';
+const QUESTS={
+  karta:{title:'Карта сокровищ',lead:'Пять точек на новогодней карте. Каждую открывает QR из новой коробки. Пройди все пять и найди клад.',
+    finalT:'Клад найден!',share:'Я нашёл новогодний клад!',villain:false,goal:'🎁',
+    how:'Покупатель сканирует QR из коробки, и на карте открывается следующая точка. 5 точек, 5 сканов, в конце сундук с призом.',
+    incl:['Готовая игра в стиле этого демо, доработанная и с героями Saule.','Карта и герои Saule по их файлам. Сколько героев, обсудим на созвоне.','Запуск по QR, проверка на iPhone и Android.','QR-коды в файлах для печати.','Один созвон по деталям и два круга правок.']},
+  ded:{title:'Спасите Деда Мороза!',lead:'Подарки потерялись, и мешок Деда Мороза опустел. Каждый QR из коробки возвращает один подарок. Верни все 5, и праздник спасён.',
+    finalT:'Праздник спасён!',share:'Я спас Новый год!',villain:true,goal:'🎁',item:'🎁',
+    how:'Покупатель сканирует QR из коробки, герой продвигается по карте, и в мешок Деда Мороза возвращается подарок. После 5 сканов мешок полный, и Дед Мороз снова улыбается.',
+    incl:['Готовая игра в стиле этого демо, доработанная и с героями Saule.','Дед Мороз, мешок, карта и герои Saule по их файлам. Сколько героев, обсудим на созвоне.','Запуск по QR, проверка на iPhone и Android.','QR-коды в файлах для печати.','Один созвон по деталям и два круга правок.']}
+};
+const PTS=[[70,230],[180,160],[300,215],[410,120],[525,175]];
+let qk='karta',qs=null;
+function qLoad(){qs=store.get('q_'+qk,{hero:'red',done:0,used:[],stickers:0});qs.hero=heroById(qs.hero).id;}
+function qSave(){store.set('q_'+qk,qs);}
+const MP=[[320,872],[355,657],[355,512],[215,458],[315,222]],MW=572,MH=1024;
+function drawMap2(){
+  const Q=QUESTS[qk],h=heroById(qs.hero);let o='';
+  MP.forEach(([x,y],i)=>{const done=i<qs.done,cur=i===qs.done&&qs.done<5;
+    if(done||cur){const w=MW*.15,hh=w/1.2;
+      o+=`<div class="mp ${cur?'cur':''}" style="left:${x/MW*100}%;top:${y/MH*100}%;background-size:${MW/w*100}% auto;background-position:${(x-w/2)/(MW-w)*100}% ${(y-hh/2)/(MH-hh)*100}%;${cur?'background:none':''}"></div>`;}});
+  const g=MP[4];o+=`<span class="mgoal" style="left:${(g[0]+95)/MW*100}%;top:${(g[1]-10)/MH*100}%">${qs.done>=5?'🎉':Q.goal}</span>`;
+  const p=MP[Math.min(qs.done,4)];o+=`<img class="mhero" src="${full(h)}" alt="" style="left:${(p[0]+72)/MW*100}%;top:${(p[1]+18)/MH*100}%">`;
+  $('map-over').innerHTML=o;
+}
+let mapFailed=false;
+function mapFallback(){mapFailed=true;$('map2').hidden=true;$('map').removeAttribute('hidden');}
+$('map-img').addEventListener('error',mapFallback);
+if($('map-img').complete&&!$('map-img').naturalWidth)mapFallback();
+// sack stage per scan: empty → toys beside → wrapping → gifts inside → (surprised Santa) → tied sack
+const SACK=[['sack0',255],['sack1',391],['sack2',260],['sack3',215],['sack3',215],['sack4',216]];
+const SACK_TXT=['Мешок пустой','Игрушки нашлись!','Упаковываем подарки','Подарки в мешке','Почти готово!','Мешок собран! 🎉'];
+['sack0','sack1','sack2','sack3','sack4','santa_wow','santa_joy'].forEach(n=>{const i=new Image();i.src=A+n+'.webp';});
+let lastGifts=-1;
+function drawSanta(){
+  const n=Math.min(qs.done,5),[img,w]=SACK[n],sack=$('sack-img');
+  $('santa-count').textContent=`${SACK_TXT[n]} · ${n} из 5`;
+  $('santa-man').src=A+(n>=5?'santa_joy':n===4?'santa_wow':'santa_sad')+'.webp';
+  sack.src=A+img+'.webp';sack.style.width=Math.min(100,w/330*100)+'%';
+  if(lastGifts>=0&&n>lastGifts&&!reduced){
+    sack.animate([{transform:'scale(.6)',opacity:.2},{transform:'scale(1.12)',opacity:1,offset:.6},{transform:'scale(1)'}],{duration:550,easing:'ease-out'});
+    $('santa-man').animate([{transform:'translateY(0)'},{transform:'translateY(-26px) scale(1.03)'},{transform:'translateY(0)'}],{duration:550,iterations:n>=5?2:1});}
+  lastGifts=n;
+}
+function drawMap(){
+  const isDed=qk==='ded';$('santa').hidden=!isDed;
+  if(isDed)drawSanta();else lastGifts=-1;
+  $('map2').hidden=mapFailed;if(mapFailed)$('map').removeAttribute('hidden');
+  drawMap2();
+  const Q=QUESTS[qk];const h=heroById(qs.hero);
+  const path=PTS.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
+  let s=`<rect width="600" height="300" fill="var(--ice)"/>`;
+  for(let i=0;i<26;i++){const x=(i*97)%600,y=(i*53)%300;s+=`<circle cx="${x}" cy="${y}" r="2" fill="var(--gold)" opacity=".55"/>`;}
+  [[30,90],[120,250],[250,70],[360,265],[470,60],[570,260]].forEach(([x,y])=>s+=`<path d="M${x} ${y-26} L${x-15} ${y} L${x+15} ${y} Z" fill="var(--pine)"/>`);
+  s+=`<path d="${path}" stroke="var(--gold)" stroke-width="5" stroke-dasharray="10 9" fill="none" stroke-linecap="round"/>`;
+  PTS.forEach((p,i)=>{const done=i<qs.done,cur=i===qs.done;
+    s+=`<circle cx="${p[0]}" cy="${p[1]}" r="22" fill="${done?'var(--pine)':cur?'var(--berry)':'var(--card)'}" stroke="var(--ink)" stroke-width="2"/>
+    <text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" font-size="17" font-weight="800" fill="${done||cur?'#fff':'var(--ink)'}" font-family="Nunito,sans-serif">${done?'✓':i+1}</text>`;});
+  const last=PTS[4];s+=`<text x="${last[0]+38}" y="${last[1]-26}" font-size="34" text-anchor="middle">${qs.done>=5?'🎉':Q.goal}</text>`;
+  const hp=PTS[Math.min(qs.done,4)];
+  s+=`<image href="${full(h)}" x="${hp[0]-24}" y="${hp[1]-82}" width="48" height="${48*h.H/h.W}"/>`;
+  $('map').innerHTML=s;
+}
+function qStatus(t,c){const s=$('q-status');s.textContent=t;s.className='status '+(c||'');}
+function renderQuest(){
+  const Q=QUESTS[qk];$('q-title').textContent=Q.title;$('q-lead').textContent=Q.lead;$('q-how').innerHTML=Q.how;$('q-incl').innerHTML=Q.incl.map(t=>`<li>${t}</li>`).join('');drawPrice($('q-price'),qk);
+  picker($('pick-quest'),qs.hero,id=>{qs.hero=id;qSave();drawMap();});
+  $('q-pick-wrap').hidden=qs.done>0;
+  $('codes').innerHTML=[...CODES,TAKEN].map(c=>`<button type="button" class="code ${qs.used.includes(c)||c===TAKEN?'used':''}" data-c="${c}">${c}</button>`).join('');
+  $('q-step').textContent=qs.done<5?`Точка ${qs.done+1} из 5: отсканируй QR из коробки`:'';
+  $('q-scan').hidden=qs.done>=5;$('q-game').hidden=true;$('try-game').hidden=false;$('g-status').textContent='';$('q-final').hidden=qs.done<5;
+  if(qs.done>=5)renderFinal();
+  qStatus('');drawMap();
+}
+function tryCode(raw){
+  const c=(raw||'').trim().toUpperCase();
+  if(!c){qStatus('Введи код из коробки.','bad');return;}
+  if(c===TAKEN){qStatus('Этот код уже использовал другой покупатель. Один код работает один раз.','bad');return;}
+  if(qs.used.includes(c)){qStatus('Ты уже использовал этот код. Нужен код из другой коробки.','bad');return;}
+  if(!CODES.includes(c)){qStatus('Такого кода нет. Проверь буквы и цифры.','bad');return;}
+  qs.used.push(c);qs.done++;qSave();const Q=QUESTS[qk];renderQuest();
+  qStatus(qs.done>=5?'':Q.item?`Код ${c} принят! Подарок вернулся в мешок 🎁`:`Код ${c} принят! Точка ${qs.done} открыта.`,'ok');
+}
+$('scan').onclick=()=>{const free=CODES.find(c=>!qs.used.includes(c));if(!free){qStatus('Демо-коды закончились, нажми «Начать заново».','bad');return;}tryCode(free);};
+$('enter').onclick=()=>tryCode($('code').value);
+$('code').onkeydown=e=>{if(e.key==='Enter')tryCode(e.target.value);};
+$('codes').onclick=e=>{const b=e.target.closest('.code');if(b)$('code').value=b.dataset.c;};
+$('try-game').onclick=()=>{startGame();$('cv').scrollIntoView({block:'center',behavior:'smooth'});};
+$('reset').onclick=()=>{qs={hero:qs.hero,done:0,used:[],stickers:0};qSave();stopGame();renderQuest();};
+
+/* mini game */
+let raf=0,G=null;
+function stopGame(){cancelAnimationFrame(raf);G=null;}
+function startGame(){
+  const Q=QUESTS[qk];$('q-game').hidden=false;$('g-status').textContent='';$('try-game').hidden=true;
+  $('g-avoid').textContent=Q.villain?' и уворачивайся от снежинок':'';$('g-what').textContent=Q.item?'подарки':'конфеты';
+  const cv=$('cv'),x=cv.getContext('2d');const h=heroById(qs.hero);
+  const img=new Image();img.src=full(h);
+  const level=qs.done;
+  G={px:300,items:[],score:0,lives:3,t0:performance.now(),last:performance.now(),spawn:0,dur:15000,over:false};
+  const move=e=>{const r=cv.getBoundingClientRect();G&&(G.px=Math.max(40,Math.min(560,(e.clientX-r.left)/r.width*600)));};
+  cv.onpointermove=move;cv.onpointerdown=move;
+  function end(win){G.over=true;cancelAnimationFrame(raf);
+    if(win){setTimeout(()=>{$('q-game').hidden=true;$('try-game').hidden=false;const st=$('g-status');st.className='status ok';
+        st.textContent=Q.item?'Победа! В игре после этого подарок летит в мешок 🎁':'Победа! В игре после этого открывается точка.';},400);}
+    else{x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,0,600,380);x.fillStyle='#fff';x.font='800 26px Nunito,sans-serif';x.textAlign='center';
+      x.fillText('Почти! Попробуй ещё раз',300,180);x.font='600 17px Nunito,sans-serif';x.fillText('Нажми на поле',300,215);
+      cv.onpointerdown=()=>{cv.onpointerdown=null;startGame();};}}
+  function frame(now){if(!G||G.over)return;const dt=Math.min(40,now-G.last);G.last=now;const el=now-G.t0;
+    G.spawn-=dt;if(G.spawn<=0){G.spawn=520-level*40;const bad=Q.villain&&Math.random()<0.3+level*0.04;
+      G.items.push({x:30+Math.random()*540,y:-20,v:(.16+level*.025+Math.random()*.08),bad});}
+    x.clearRect(0,0,600,380);
+    for(let i=0;i<30;i++){x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc((i*131)%600,((i*71)+el*.03)%380,2,0,7);x.fill();}
+    x.font='30px serif';x.textAlign='center';x.textBaseline='middle';
+    for(const it of G.items){it.y+=it.v*dt;x.fillText(it.bad?'❄️':(Q.item||'🍬'),it.x,it.y);
+      if(!it.hit&&it.y>300&&it.y<350&&Math.abs(it.x-G.px)<46){it.hit=true;if(it.bad)G.lives--;else G.score++;}}
+    G.items=G.items.filter(it=>!it.hit&&it.y<400);
+    if(img.complete)x.drawImage(img,G.px-35,286,70,70*h.H/h.W);
+    $('g-score').textContent=`${Q.item||'🍬'} ${G.score} / 5`;$('g-lives').textContent=Q.villain?'❤️'.repeat(Math.max(0,G.lives)):'';
+    $('g-time').textContent='⏱ '+Math.max(0,Math.ceil((G.dur-el)/1000));
+    if(G.score>=5)return end(true);
+    if(G.lives<=0||el>=G.dur)return end(false);
+    raf=requestAnimationFrame(frame);}
+  raf=requestAnimationFrame(frame);
+}
+
+/* final + share card */
+function renderFinal(){
+  if(!qs.code){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<8;i++)r+=A[Math.floor(Math.random()*A.length)];qs.code='SL-'+r.slice(0,4)+'-'+r.slice(4);qSave();}
+  const Q=QUESTS[qk];const h=heroById(qs.hero);
+  const c=document.createElement('canvas');c.width=640;c.height=800;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,800);g.addColorStop(0,'#C8202A');g.addColorStop(1,'#7E1016');x.fillStyle=g;x.fillRect(0,0,640,800);
+  x.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<60;i++){x.beginPath();x.arc((i*137)%640,(i*89)%800,2.5,0,7);x.fill();}
+  const fin=$('q-final');
+  fin.innerHTML=`<h2>${Q.finalT}</h2><p>Приз твой! 🎉</p><div class="ucode"><small>Твой уникальный код</small><b>${qs.code}</b><small>Пример: такой код можно проверять на кассе</small></div>
+    <img id="card" alt="Картинка для сторис: ${Q.share}"><p style="font-size:13px;color:var(--muted)">Картинка для сторис</p>`;
+  const img=new Image();img.onload=()=>{x.drawImage(img,200,215,240,240*img.naturalHeight/img.naturalWidth);
+    x.fillStyle='#fff';x.textAlign='center';x.font='900 46px Rubik,sans-serif';x.fillText(Q.share,320,150,580);
+    x.font='54px serif';x.fillText(Q.goal+' 🎄 🍬',320,660);x.font='800 24px Nunito,sans-serif';x.fillStyle='#F0B84E';x.fillText('Saule · новогодняя игра',320,730);
+    $('card').src=c.toDataURL('image/png');};
+  img.src=qk==='ded'?'assets/santa_joy.webp':full(h);
+}
+
+/* routing */
+function route(){const t=(location.hash||'#drug').slice(1);const k=['drug','karta','ded'].includes(t)?t:'drug';
+  document.querySelectorAll('.tab').forEach(a=>a.setAttribute('aria-current',a.dataset.t===k));
+  stopGame();$('v-drug').hidden=k!=='drug';$('v-quest').hidden=k==='drug';
+  if(k!=='drug'){qk=k;qLoad();renderQuest();}}
+window.addEventListener('hashchange',route);route();
+function shareTxt(){const k=(location.hash||'#drug').slice(1);$('share-txt').textContent=k==='karta'||k==='ded'?'«Я спас Новый год!»':'«Мой новогодний друг Saule»';}
+window.addEventListener('hashchange',shareTxt);shareTxt();
+document.querySelectorAll('.ov').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>document.querySelector('.tabs').scrollIntoView({behavior:'smooth'}),50)));
+})();
+</script>

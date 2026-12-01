@@ -1,6 +1,6 @@
 """Build a branded New Year proposal page from shu-newyear/index.html.
 
-Usage: python3 tools/make_brand_kp.py <brand>   (zenchenko | kulikov | gasteria | mastercoffee)
+Usage: python3 tools/make_brand_kp.py <brand>   (zenchenko | kulikov | gasteria | mastercoffee | tbilisi)
 Writes <brand>/index.html and copies shared assets into <brand>/assets/.
 """
 import json, shutil, sys, pathlib
@@ -54,6 +54,13 @@ def games_js(games):
         out.append(f"{f},\"extras\":[{ex}],\"pk\":{pk}}}")
     return 'const GAMES=[\n ' + ',\n '.join(out) + '\n];\n\n'
 
+# ---------- shared for every КП ----------
+SERVER_OLD = 'Сервер и база уникальных кодов в цену не входят, считаем по тиражу и сроку акции.'
+SERVER_NEW = 'Для короткой акции (до 31 января 2027) сервер и база кодов входят в стоимость. Для более долгой акции цена сервера зависит от срока, то есть до какого числа работает игра, а цена QR-кодов зависит от их количества.'
+ALT_WAY = ('<div class="terms alt-way"><h4>Можно и по-другому</h4><p>Это готовые идеи под вас. Если у вас есть своя идея или хочется своего, '
+           'придумаем игру под вашу задачу, механику и призы: от 600 000 ₸. Можно совместить идеи из разных вариантов. Условия обсуждаем индивидуально.</p></div>')
+ALT_WAY_CSS = '.alt-way{background:var(--soft);border-style:dashed}\n.alt-way p{margin-top:6px;font-size:14px}\n'
+
 def build(cfg):
     s = BASE
     def rep(o, n, count=1):
@@ -67,7 +74,7 @@ def build(cfg):
     a = s.index(':root{\n  --bg:'); b = s.index('}', a) + 1
     s = s[:a] + ':root{\n' + cfg['vars'] + '\n}' + s[b:]
     i = s.index('</style>')
-    s = s[:i] + '/* ---------- brand overrides ---------- */\n' + cfg['css'] + BATTLE_CSS + brand_configs.MODULE_CSS + s[i:]
+    s = s[:i] + '/* ---------- brand overrides ---------- */\n' + cfg['css'] + BATTLE_CSS + brand_configs.MODULE_CSS + ALT_WAY_CSS + s[i:]
     # header
     a = s.index('  <header class="top">'); b = s.index('</header>', a) + len('</header>')
     hdr = cfg['header'].replace('    <h1>Новогодние игры</h1>', f'    <div class="kp-label">Коммерческое предложение для {cfg["kp_for"]}</div>\n    <h1>Новогодние игры</h1>')
@@ -101,9 +108,11 @@ def build(cfg):
         f"const t=(location.hash||'#{cfg['games'][0]['id']}').slice(1);const k=MOUNT[t]&&GAMES.some(g=>g.id===t)?t:'{cfg['games'][0]['id']}';")
     for o, n in cfg.get('texts', []):
         rep(o, n)
+    s = s.replace(SERVER_OLD, SERVER_NEW)  # unless a brand already set its own server line
     for o, e, n in cfg.get('sections', []):  # replace a whole block from marker o to the first e after it
         a = s.index(o); b = s.index(e, a) + len(e)
         s = s[:a] + n + s[b:]
+    rep('<div class="terms"><h4>Условия</h4>', ALT_WAY + '<div class="terms"><h4>Условия</h4>')
     rep('<footer>SHŪ Studio · Астана · 2026</footer>', f'<footer>SHŪ Studio для {cfg["name"]} · ноябрь 2026</footer>')
     a = s.index('https://wa.me/77066767162?text='); b = s.index('"', a)
     from urllib.parse import quote
@@ -292,6 +301,8 @@ import brand_configs
 brand_configs.update(CONFIGS)
 import mastercoffee_config
 mastercoffee_config.update(CONFIGS)
+import tbilisi_config
+tbilisi_config.update(CONFIGS)
 
 if __name__ == '__main__':
     brand = sys.argv[1]
