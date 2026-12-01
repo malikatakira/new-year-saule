@@ -57,7 +57,7 @@ input[type=text]{font:600 16px var(--body);padding:11px 12px;border-radius:12px;
 .map2{position:relative;width:100%;max-width:420px;margin:0 auto;border-radius:20px;overflow:hidden;aspect-ratio:572/1024}
 .map2 #map-img{width:100%;height:100%;display:block}
 #map-over{position:absolute;inset:0}
-.mp{position:absolute;width:15%;aspect-ratio:1.2;transform:translate(-50%,-50%);background:url(../assets/map_open.webp) no-repeat;border-radius:50%}
+.mp{position:absolute;width:15%;aspect-ratio:1.2;transform:translate(-50%,-50%);background:url(assets/map_open.webp) no-repeat;border-radius:50%}
 .mp.cur::after{content:"";position:absolute;inset:-12%;border-radius:50%;border:4px solid var(--gold);animation:ring 1.2s ease-out infinite}
 @keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
 .mhero{position:absolute;width:13%;transform:translate(-50%,-100%);transition:left .6s,top .6s;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
@@ -234,9 +234,9 @@ footer{margin-top:22px;font-size:12px;color:var(--muted)}
   </section>
 
   <div class="overview">
-    <a class="ov" href="#drug" data-go="drug"><img src="../assets/red_full.webp" alt=""><div><h3>Мой новогодний друг</h3><p>Герой из коробки ест, смеётся и повторяет голос</p><span>от 300 000 ₸ · 1 неделя</span></div></a>
-    <a class="ov" href="#karta" data-go="karta"><img class="ov-map" src="../assets/map_open.webp" alt=""><div><h3>Карта сокровищ</h3><p>5 QR из коробок ведут по карте к сундуку</p><span>от 350 000 ₸ · 1,5 недели</span></div></a>
-    <a class="ov" href="#ded" data-go="ded"><img src="../assets/santa_joy.webp" alt=""><div><h3>Спасите Деда Мороза</h3><p>5 QR из коробок собирают подарки в мешок</p><span>от 350 000 ₸ · 1,5 недели</span></div></a>
+    <a class="ov" href="#drug" data-go="drug"><img src="assets/red_full.webp" alt=""><div><h3>Мой новогодний друг</h3><p>Герой из коробки ест, смеётся и повторяет голос</p><span>от 300 000 ₸ · 1 неделя</span></div></a>
+    <a class="ov" href="#karta" data-go="karta"><img class="ov-map" src="assets/map_open.webp" alt=""><div><h3>Карта сокровищ</h3><p>5 QR из коробок ведут по карте к сундуку</p><span>от 350 000 ₸ · 1,5 недели</span></div></a>
+    <a class="ov" href="#ded" data-go="ded"><img src="assets/santa_joy.webp" alt=""><div><h3>Спасите Деда Мороза</h3><p>5 QR из коробок собирают подарки в мешок</p><span>от 350 000 ₸ · 1,5 недели</span></div></a>
   </div>
   <p class="ov-hint">Нажмите на игру, чтобы попробовать её и посмотреть пакеты.</p>
 
@@ -282,8 +282,8 @@ footer{margin-top:22px;font-size:12px;color:var(--muted)}
       <span class="tag">Дополнительная идея</span>
       <h3>Разные герои в разных коробках</h3>
       <div class="scheme">
-        <div class="sc-col"><div class="bx"><i class="qr"></i></div><span class="arr">↓</span><img src="../assets/red_full.webp" alt="Герой 1"><small>Герой 1</small></div>
-        <div class="sc-col"><div class="bx"><i class="qr"></i></div><span class="arr">↓</span><img src="../assets/green_full.webp" alt="Герой 2"><small>Герой 2</small></div>
+        <div class="sc-col"><div class="bx"><i class="qr"></i></div><span class="arr">↓</span><img src="assets/red_full.webp" alt="Герой 1"><small>Герой 1</small></div>
+        <div class="sc-col"><div class="bx"><i class="qr"></i></div><span class="arr">↓</span><img src="assets/green_full.webp" alt="Герой 2"><small>Герой 2</small></div>
         <div class="sc-col"><div class="bx"><i class="qr"></i></div><span class="arr">↓</span><div class="qm">?</div><small>Герой 3</small></div>
       </div>
       <div class="flow"><span>Купил коробку</span><b>→</b><span>Попался герой</span><b>→</b><span>Хочется остальных</span><b>→</b><span class="hot">Ещё коробка</span></div>
@@ -335,13 +335,13 @@ footer{margin-top:22px;font-size:12px;color:var(--muted)}
       <div class="heroes" id="pick-quest"></div>
     </div>
     <div class="map2" id="map2" role="img" aria-label="Карта с пятью точками">
-      <img id="map-img" src="../assets/map_locked.webp" alt="">
+      <img id="map-img" src="assets/map_locked.webp" alt="">
       <div id="map-over"></div>
     </div>
     <div class="santa" id="santa" hidden>
       <div class="santa-count" id="santa-count"></div>
-      <img class="santa-man" id="santa-man" src="../assets/santa_sad.webp" alt="Дед Мороз">
-      <div class="sack-wrap" id="sack-wrap"><img id="sack-img" src="../assets/sack0.webp" alt="Мешок Деда Мороза"></div>
+      <img class="santa-man" id="santa-man" src="assets/santa_sad.webp" alt="Дед Мороз">
+      <div class="sack-wrap" id="sack-wrap"><img id="sack-img" src="assets/sack0.webp" alt="Мешок Деда Мороза"></div>
     </div>
     <svg class="map" id="map" viewBox="0 0 600 300" role="img" aria-label="Карта с пятью точками" hidden></svg>
     <div id="q-scan">
