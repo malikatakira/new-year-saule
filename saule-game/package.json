@@ -7,8 +7,13 @@
     "start": "node server/server.js",
     "codes": "node tools/gen-codes.js",
     "backup": "node tools/backup.js",
-    "test": "node test/smoke.js"
+    "test": "node test/smoke.js",
+    "import": "node tools/import-codes.js"
   },
-  "engines": { "node": ">=22.5" },
-  "dependencies": { "qrcode": "1.5.4" }
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  }
 }
