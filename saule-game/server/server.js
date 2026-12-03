@@ -19,7 +19,9 @@ const now = () => new Date().toISOString();
 const json = (res, code, obj) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(obj)); };
 const ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 // Codes look like SL-XXXX-XXXX; accept any spacing or case when typed by hand
-const fixCode = c => { const s = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return s.length === 10 ? s.slice(0, 2) + '-' + s.slice(2, 6) + '-' + s.slice(6) : String(c || '').toUpperCase().trim(); };
+// Cyrillic letters that look like Latin ones (typed on a Russian keyboard) are turned into the Latin twin
+const LOOKALIKE = { 'А': 'A', 'В': 'B', 'С': 'C', 'Е': 'E', 'К': 'K', 'М': 'M', 'Н': 'H', 'Р': 'P', 'Т': 'T', 'Х': 'X' };
+const fixCode = c => { const s = String(c || '').toUpperCase().replace(/[АВСЕКМНРТХ]/g, ch => LOOKALIKE[ch]).replace(/[^A-Z0-9]/g, ''); return s.length === 10 ? s.slice(0, 2) + '-' + s.slice(2, 6) + '-' + s.slice(6) : String(c || '').toUpperCase().trim(); };
 const WORDS = ['ЁЛКА', 'СНЕГ', 'ЗВЕЗДА', 'ШАР', 'ИСКРА', 'КОНФЕТА', 'ПОДАРОК', 'САНИ'];
 const newPlayerCode = () => WORDS[crypto.randomInt(WORDS.length)] + '-' + crypto.randomInt(1000, 10000) + '-' + Array.from({ length: 3 }, () => ALPH[crypto.randomInt(ALPH.length)]).join('');
 
@@ -53,8 +55,8 @@ function progress(id) {
   return { points: Math.min(POINTS, owned.length + grants.length), total: POINTS, codes: owned.length, grants: grants.length };
 }
 async function body(req) {
-  let s = ''; for await (const c of req) { s += c; if (s.length > 1e4) throw new Error('too big'); }
-  try { return JSON.parse(s || '{}'); } catch { return {}; }
+  let s = ''; for await (const c of req) { s += c; if (s.length > 1e4) { const e = new Error('too big'); e.status = 413; throw e; } }
+  try { const j = JSON.parse(s || '{}'); return j && typeof j === 'object' && !Array.isArray(j) ? j : {}; } catch { return {}; }
 }
 // behind nginx the real address comes in X-Real-IP (set from $remote_addr); never trust a client-sent X-Forwarded-For
 const ip = req => (req.headers['x-real-ip'] || req.socket.remoteAddress || '').toString().split(',')[0].trim();
@@ -81,8 +83,8 @@ async function api(req, res, url) {
 
   if (p === '/api/restore' && req.method === 'POST') {
     const b = await body(req);
-    if (limited('restore:' + ip(req), 30, 3600e3)) return json(res, 429, { error: 'slow_down' });
-    const pl = q.playerByCode.get(String(b.pcode || '').toUpperCase().trim());
+    if (limited('restore:' + ip(req), 100, 3600e3)) return json(res, 429, { error: 'slow_down' });
+    const pl = q.playerByCode.get(String(b.pcode || '').toUpperCase().trim().replace(/[\s_.\u2010-\u2015]+/g, '-'));
     const r = pl && resolve(pl.id);
     if (!r) return json(res, 404, { error: 'not_found' });
     return json(res, 200, { key: r.id, pcode: r.pcode, ...progress(r.id) });
@@ -117,7 +119,9 @@ async function api(req, res, url) {
 // ---------- admin API ----------
 function isAdmin(req) {
   if (!ADMIN_TOKEN) return false;
-  const h = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+  const raw = String(req.headers.authorization || '');
+  if (!/^Bearer\s+/i.test(raw)) return false;
+  const h = raw.replace(/^Bearer\s+/i, '');
   const a = Buffer.from(h), b = Buffer.from(ADMIN_TOKEN);
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
@@ -150,7 +154,7 @@ async function admin(req, res, url) {
     if (!String(b.note || '').trim()) return json(res, 400, { error: 'note_required' });
     if (progress(pl.id).points >= POINTS) return json(res, 400, { error: 'already_full' });
     q.addGrant.run(pl.id, now(), String(b.note).slice(0, 300), String(b.by || 'admin').slice(0, 60));
-    q.log.run(now(), 'grant', JSON.stringify({ player: pl.id, note: b.note, by: b.by }));
+    q.log.run(now(), 'grant', JSON.stringify({ player: pl.id, note: String(b.note || '').slice(0, 300), by: String(b.by || '').slice(0, 60) }));
     return json(res, 200, { ok: true, ...progress(pl.id) });
   }
   if (p === '/api/admin/merge' && req.method === 'POST') {
@@ -161,7 +165,7 @@ async function admin(req, res, url) {
       db.prepare('UPDATE codes SET player_id = ? WHERE player_id = ?').run(to.id, from.id);
       db.prepare('UPDATE grants SET player_id = ? WHERE player_id = ?').run(to.id, from.id);
       db.prepare('UPDATE players SET merged_into = ? WHERE id = ?').run(to.id, from.id);
-      q.log.run(now(), 'merge', JSON.stringify({ from: from.id, to: to.id, by: b.by }));
+      q.log.run(now(), 'merge', JSON.stringify({ from: from.id, to: to.id, by: String(b.by || '').slice(0, 60) }));
       db.exec('COMMIT');
     } catch (e) { db.exec('ROLLBACK'); throw e; }
     return json(res, 200, { ok: true, ...progress(to.id) });
@@ -179,7 +183,7 @@ function serveStatic(req, res, url) {
   if (!fs.existsSync(f)) { res.writeHead(404); return res.end('not found'); }
   const ext = path.extname(f), heavy = ['.webp', '.png', '.svg', '.ico'].includes(ext);
   res.writeHead(200, { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': heavy ? 'public, max-age=86400' : 'no-cache',
-    'x-content-type-options': 'nosniff', 'referrer-policy': 'same-origin' });
+    'x-content-type-options': 'nosniff', 'referrer-policy': 'same-origin', 'x-frame-options': 'DENY', 'content-security-policy': "frame-ancestors 'none'" });
   fs.createReadStream(f).pipe(res);
 }
 
@@ -188,8 +192,14 @@ const server = http.createServer(async (req, res) => {
   try {
     if (url.pathname.startsWith('/api/admin/')) return await admin(req, res, url);
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
+    if (url.pathname === '/favicon.ico') { res.writeHead(204); return res.end(); }
+    if (url.pathname === '/robots.txt') { res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' }); return res.end('User-agent: *\nDisallow: /\n'); }
     return serveStatic(req, res, url);
-  } catch (e) { console.error(now(), e); json(res, 500, { error: 'server_error' }); }
+  } catch (e) {
+    if (e && e.status === 413) { json(res, 413, { error: 'too_big' }); req.destroy(); return; }
+    if (e instanceof URIError) return json(res, 400, { error: 'bad_request' });
+    console.error(now(), e); json(res, 500, { error: 'server_error' });
+  }
 });
 // listen on localhost only: nginx is the single way in (set HOST=0.0.0.0 only for a container)
 if (require.main === module) server.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`Saule game on :${PORT}${ADMIN_TOKEN ? '' : ' (admin disabled: set ADMIN_TOKEN)'}`));
