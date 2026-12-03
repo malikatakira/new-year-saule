@@ -461,7 +461,7 @@ const GAMES={
         if(it.bad){if(flake.complete&&flake.naturalWidth)x.drawImage(flake,-21,-24,42,48);}
         else{const im=imgs[it.k];if(im.complete&&im.naturalWidth){const h=78,w=h*im.naturalWidth/im.naturalHeight;x.drawImage(im,-w/2,-h/2,w,h);}}
         x.restore();
-        if(!it.hit&&it.y>BY-30&&it.y<BY+20&&Math.abs(it.x-px)<62){it.hit=true;pops.push({x:it.x,y:BY-30,t:0,bad:it.bad});it.bad?lives--:score++;hud();}}
+        if(!it.hit&&it.y>BY-30&&it.y<BY+20&&Math.abs(it.x-px)<55){it.hit=true;pops.push({x:it.x,y:BY-30,t:0,bad:it.bad});it.bad?lives--:score++;hud();}}
       items=items.filter(i=>!i.hit&&i.y<H+40);box();
       x.textAlign='center';x.font='900 22px Rubik,sans-serif';
       for(const p of pops){p.t+=dt;x.globalAlpha=Math.max(0,1-p.t/600);x.fillStyle=p.bad?'#ff6b6b':'#FFC93C';x.fillText(p.bad?'−❤️':'+1',p.x,p.y-p.t/12);x.globalAlpha=1;}
