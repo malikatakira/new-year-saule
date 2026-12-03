@@ -12,7 +12,7 @@ async function startServer(nCodes = 60, env = {}) {
   const DB = path.join(tmp, 't.db'), port = 21000 + Math.floor(Math.random() * 20000), token = 'br-token';
   const db = openDb(DB), t = new Date().toISOString();
   const L = 'ABCDEFGHJKMNPQRSTUVWXYZ';
-  const codes = Array.from({ length: nCodes }, (_, i) => 'SL-' + L[i % 23] + L[(i * 7 + 3) % 23] + 'QQ' + '-' + L[(i * 5 + 1) % 23] + String(1000 + i));
+  const codes = Array.from({ length: nCodes }, (_, i) => 'SL-' + L[i % 23] + L[(i * 7 + 3) % 23] + 'QQ' + '-' + L[(i * 5 + 1) % 23] + String(100 + i));
   codes.forEach(c => db.prepare('INSERT INTO codes (code,batch,created_at) VALUES (?,?,?)').run(c, 'br', t)); db.close();
   const mk = () => spawn(process.execPath, [path.join(__dirname, '..', 'server', 'server.js')], { env: { ...process.env, PORT: String(port), DB_PATH: DB, ADMIN_TOKEN: token, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
   let child = mk();
