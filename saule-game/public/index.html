@@ -335,6 +335,7 @@ async function ensurePlayer(){
     if(r.key)me=r;else if(r.error!=='no_player')throw new Error('net');}
   if(!me){const r=await call('/api/player',{});store.set('key',r.key);me=r;}
 }
+const ICON={tree:'assets/t_tree.webp',star:'assets/t_star.webp',gift:'assets/t_gift.webp',candy:'assets/t_candy.webp',bell:'assets/t_bell.webp',snow:'assets/t_snow.webp'};
 const MSG={invalid:['Такого кода нет. Проверьте буквы и цифры.','bad'],taken:['Этот код уже использован другим игроком.','bad'],mine:['Этот код вы уже активировали.',''],full:['Карта уже пройдена! 🎉','ok']};
 let scanBusy=false;
 async function scan(code,msgEl){if(scanBusy)return false;scanBusy=true;try{return await scanInner(code,msgEl);}finally{scanBusy=false;}}
@@ -505,7 +506,7 @@ const GAMES={
     area.innerHTML='<div class="m3-wrap"><div class="m3-bar" id="m3bar"><i id="m3b"></i></div><div class="m3" id="m3"></div></div>';
     const el=$('m3'),rnd=()=>Math.floor(Math.random()*E.length);
     for(let i=0;i<N*N;i++){let v;do{v=rnd();}while((i%N>=2&&g[i-1]===v&&g[i-2]===v)||(i>=2*N&&g[i-N]===v&&g[i-2*N]===v));g.push(v);}
-    const draw=(cls={})=>{el.innerHTML=g.map((v,i)=>`<button type="button" data-i="${i}" class="${i===sel?'sel':''} ${cls[i]||''}">${v<0?'':`<span class="k">${E[v]}</span><img src="assets/t_${E[v]}.webp" alt="">`}</button>`).join('');};
+    const draw=(cls={})=>{el.innerHTML=g.map((v,i)=>`<button type="button" data-i="${i}" class="${i===sel?'sel':''} ${cls[i]||''}">${v<0?'':`<span class="k">${E[v]}</span><img src="${ICON[E[v]]}" alt="">`}</button>`).join('');};
     const matches=()=>{const m=new Set();for(let r=0;r<N;r++)for(let c0=0;c0<N;c0++){const i=r*N+c0,v=g[i];if(v<0)continue;
         if(c0<=N-3&&g[i+1]===v&&g[i+2]===v){let k=c0;while(k<N&&g[r*N+k]===v){m.add(r*N+k);k++;}}
         if(r<=N-3&&g[i+N]===v&&g[i+2*N]===v){let k=r;while(k<N&&g[k*N+c0]===v){m.add(k*N+c0);k++;}}}return m;};
@@ -533,7 +534,7 @@ const GAMES={
 
   /* 2. memory pairs */
   memory(area,done){const E=['tree','snow','gift','star','candy','bell'];const deck=[...E,...E].sort(()=>Math.random()-.5);let open=[],found=0,moves=0,lock=false,over=false;const LIM=16;
-    area.innerHTML=`<div class="mem">${deck.map((e,i)=>`<button class="card" type="button" data-i="${i}" aria-label="Карточка"><div class="in"><div class="f"></div><div class="b"><span class="k">${e}</span><img src="assets/t_${e}.webp" alt=""></div></div></button>`).join('')}</div>`;
+    area.innerHTML=`<div class="mem">${deck.map((e,i)=>`<button class="card" type="button" data-i="${i}" aria-label="Карточка"><div class="in"><div class="f"></div><div class="b"><span class="k">${e}</span><img src="${ICON[e]}" alt=""></div></div></button>`).join('')}</div>`;
     const hud=()=>{$('g-score').textContent=`Пары: ${found}/${E.length}`;$('g-extra').textContent=`Ходы: ${moves}/${LIM}`;};hud();
     const stopT=timer(60,()=>{if(!over){over=true;done(false);}});
     area.querySelector('.mem').onclick=async e=>{const b=e.target.closest('.card');if(!b||lock||over||b.classList.contains('up')||b.classList.contains('done'))return;b.classList.add('up');open.push(b);
