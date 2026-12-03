@@ -1,0 +1,117 @@
+# Чёрный список подстрок для кодов SL-XXXX-XXXX.
+# Проверяются 8 случайных символов подряд (без "SL-" и без дефиса, то есть склейка 4+4 тоже).
+# Одно слово на строку, регистр не важен. Всё после # это комментарий.
+# Алфавит кодов: ABCDEFGHJKMNPQRSTUVWXYZ23456789 (нет I, L, O, 0, 1).
+# Слова с I, L, O в коде не появятся никогда, но оставлены на всякий случай,
+# если алфавит поменяют. Команда `node tools/gen-codes.js --list-blocklist`
+# показывает, какие слова реально возможны.
+# Русский и казахский мат нужно проверить глазами носителя перед печатью, это базовый список.
+
+# --- английская брань ---
+FUCK
+FUK
+FCK
+SHIT
+CUNT
+DICK
+COCK
+PUSSY
+TITS
+ASS
+ARSE
+BITCH
+WHORE
+SLUT
+SEX
+SEXY
+PORN
+RAPE
+ANAL
+ANUS
+SPERM
+PISS
+DAMN
+CRAP
+WTF
+STFU
+SUCK
+SUCKS
+# --- оскорбления ---
+NIGGER
+NIGGA
+NEGRO
+FAG
+FAGS
+FAGGOT
+CHINK
+KIKE
+SPIC
+COON
+PAKI
+RETARD
+SPAZ
+HOMO
+TRANNY
+# --- неприятные и неловкие слова ---
+DEAD
+DEATH
+DIE
+KILL
+MURDER
+SUICIDE
+NAZI
+HITLER
+ISIS
+HATE
+SATAN
+DEVIL
+DEMON
+SCAM
+FRAUD
+FAKE
+SPAM
+TRASH
+JUNK
+666
+# --- русский мат латиницей ---
+HUY
+HUI
+XUY
+XUI
+EBAT
+EBAN
+EBAL
+EBUT
+ZAEBAL
+BLYA
+BLYAT
+BLYAD
+PIZD
+PIZDA
+PEZDA
+SUKA
+SUKI
+SUCHKA
+MUDAK
+MUDA
+PIDOR
+PIDAR
+GOVNO
+GANDON
+DEBIL
+DURAK
+DURA
+KURVA
+SRAKA
+SRAT
+SSAT
+ZALUPA
+HREN
+TVAR
+MRAZ
+SHLYUHA
+SHLUHA
+DRISHCH
+OHUEL
+NAHUY
+NAHER
