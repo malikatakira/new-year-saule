@@ -17,13 +17,15 @@ const INSTRUMENT = () => {
   const P = CanvasRenderingContext2D.prototype, inGame = c => c.parentElement && c.parentElement.id === 'g-area';
   window.__rec = { items: [], obs: [], t: 0, frames: 0 };
   const cr = P.clearRect; P.clearRect = function (...a) { if (inGame(this.canvas)) { window.__rec.items = []; window.__rec.obs = []; window.__rec.t = performance.now(); window.__rec.frames++; } return cr.apply(this, a); };
-  const di = P.drawImage; P.drawImage = function (im, ...a) { if (inGame(this.canvas) && im && /hero_/.test(im.src || '')) { const m = this.getTransform(), d = devicePixelRatio; window.__rec.items.push({ k: 'hero', x: m.e / d, y: m.f / d }); } return di.call(this, im, ...a); };
+  const di = P.drawImage; P.drawImage = function (im, ...a) { if (inGame(this.canvas) && im && /hero_/.test(im.src || '')) { const m = this.getTransform(), d = devicePixelRatio; window.__rec.items.push({ k: 'hero', x: m.e / d, y: m.f / d }); }
+    // the bad item is the snowflake picture (it used to be a circle drawn with arc)
+    if (inGame(this.canvas) && im && /t_snow/.test(im.src || '') && this.getTransform().d !== 0 && a.length >= 4 && a[2] < 60) { const m = this.getTransform(), d = devicePixelRatio; window.__rec.items.push({ k: 'ball', x: m.e / d, y: m.f / d }); } return di.call(this, im, ...a); };
   const ar = P.arc; P.arc = function (x, y, r, ...a) { if (inGame(this.canvas) && r === 17) { const m = this.getTransform(), d = devicePixelRatio; window.__rec.items.push({ k: 'ball', x: m.e / d, y: m.f / d }); } return ar.call(this, x, y, r, ...a); };
   const ft = P.fillText; P.fillText = function (t, x, y, ...a) { if (inGame(this.canvas) && '⛄🎄🎁'.includes(t) && t.length) window.__rec.obs.push({ x, y }); return ft.call(this, t, x, y, ...a); };
 };
 // bots that run inside the page (timing matters: they poll every 10-25 ms)
 const CATCH_BOT = () => {
-  const c = document.querySelector('#g-area canvas'); if (!c) return; const r = c.getBoundingClientRect(), H = r.height, BY = H - 70;
+  const c = document.querySelector('#g-area canvas'); if (!c) return; const r = c.getBoundingClientRect(), H = r.height, BY = H - 82;
   window.__bot = setInterval(() => {
     const it = window.__rec.items, goods = it.filter(i => i.k === 'hero' && i.y < BY + 15), bads = it.filter(i => i.k === 'ball');
     goods.sort((a, b) => b.y - a.y); let tx = null;
