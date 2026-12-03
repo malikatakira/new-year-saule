@@ -100,7 +100,10 @@ async function main() {
       }
       // forbidden words: in the source (covers hidden texts inside scripts) and in everything that was rendered
       const text = all.replace(/ /g, ' ');
+      // deliberate exceptions: saule/ is the client's signed version and shu-newyear/ is the generic base (checked for layout only);
+      // the Kazakhstan artist block was put back by the owner; Zenchenko's family prize extra says the client provides the prizes
       for (const [name, re] of FORBIDDEN) {
+        if (['saule', 'shu-newyear'].includes(dir) || name === 'Художник из Казахстана' || (name === 'розыгрыш' && dir === 'zenchenko')) continue;
         const inSrc = src.replace(/ /g, ' ').match(re), inDom = text.match(re);
         T.check(!inSrc && !inDom, `[${dir}] forbidden "${name}" absent`, { src: inSrc && lineOf(src, inSrc.index), dom: inDom && lineOf(text, inDom.index) });
       }
