@@ -38,7 +38,8 @@ async function scanAll(items, opts = {}) {
         // deterministic pseudo random so a failure can be repeated
         let s = seed >>> 0; const rnd = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
         const gauss = () => Math.sqrt(-2 * Math.log(rnd() || 1e-9)) * Math.cos(2 * Math.PI * rnd());
-        const sized = svgText.replace(/<svg /, `<svg width="${px}" height="${px}" `);
+        // drop width/height of the file (kit SVGs are in mm) and force our pixel size
+        const sized = svgText.replace(/<svg\b[^>]*>/, tag => tag.replace(/\s(width|height)="[^"]*"/g, '').replace(/^<svg/, `<svg width="${px}" height="${px}"`));
         const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sized);
         await img.decode();
         const pad = Math.ceil(px * 0.25), W = px + 2 * pad; // white paper around the label, room for rotation
