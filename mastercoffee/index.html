@@ -562,7 +562,7 @@ function mountFriend(root){
     if(!reduced)move.animate([{transform:'translateY(0)'},{transform:'translateY(4px) scale(1.06,.92)',offset:.2},{transform:'translateY(-30px) scale(.96,1.05)',offset:.55},{transform:'translateY(0)'}],{duration:620,easing:'ease-out'});
     burst(['💜','✨','💜'],3);if(msg)say(msg,'ok');await sleep(900);setEyes('normal');idle();}
   async function no(msg){setMouth('closed');if(!reduced)move.animate([0,-9,9,-7,7,0].map(d=>({transform:`rotate(${d}deg)`})),{duration:600});blip(300,200,.18);say(msg,'bad');await sleep(650);idle();}
-  const FOODS=[{"e": "☕", "n": "кофе", "v": 20}, {"e": "🥐", "n": "круассан", "v": 20}, {"e": "🍪", "n": "печенье", "v": 20}, {"e": "🧁", "n": "капкейк", "v": 15}];
+  const FOODS=[{"e": "☕", "n": "кофе", "v": 20}, {"e": "🍩", "n": "пончик", "v": 20}, {"e": "🍪", "n": "печенье", "v": 20}, {"e": "🧁", "n": "капкейк", "v": 15}];
   $('tray').innerHTML=FOODS.map((f,i)=>`<button type="button" class="food" data-i="${i}" aria-label="Угостить: ${f.n}">${f.e}</button>`).join('');
   const mc=()=>{const m=mouthEl.getBoundingClientRect();return[m.left+m.width/2,m.top+m.height/2];};
   async function eat(f,clone){busy=true;lean=0;apply();
@@ -698,7 +698,7 @@ function mountCatch(root){
     if(G.spawn<=0){G.spawn=520;G.items.push({x:30+Math.random()*540,y:-20,v:.17+Math.random()*.08,bad:Math.random()<.3});}
     x.clearRect(0,0,600,380);for(let i=0;i<30;i++){x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc((i*131)%600,((i*71)+el*.03)%380,2,0,7);x.fill();}
     x.font='30px serif';x.textAlign='center';x.textBaseline='middle';
-    for(const it of G.items){it.y+=it.v*dt;x.fillText(it.bad?'❄️':(["\u2615", "\ud83e\udd50", "\ud83c\udf6a", "\ud83c\udf81"][Math.floor(it.x)%4]),it.x,it.y);if(!it.hit&&it.y>300&&it.y<350&&Math.abs(it.x-G.px)<46){it.hit=true;if(it.bad)G.lives--;else G.score++;}}
+    for(const it of G.items){it.y+=it.v*dt;x.fillText(it.bad?'❄️':(["\u2615", "\ud83c\udf69", "\ud83c\udf6a", "\ud83c\udf81"][Math.floor(it.x)%4]),it.x,it.y);if(!it.hit&&it.y>300&&it.y<350&&Math.abs(it.x-G.px)<46){it.hit=true;if(it.bad)G.lives--;else G.score++;}}
     G.items=G.items.filter(it=>!it.hit&&it.y<400);if(BRAND.catcher){x.font='58px serif';x.fillText(BRAND.catcher,G.px,330);}else if(img.complete)x.drawImage(img,G.px-38,280,76,76*img.naturalHeight/img.naturalWidth);
     $('g-score').textContent=`🎁 ${G.score} / 5`;$('g-lives').textContent='❤️'.repeat(Math.max(0,G.lives));$('g-time').textContent='⏱ '+Math.max(0,Math.ceil((15000-el)/1000));
     if(G.score>=5)return end(true);if(G.lives<=0||el>=15000)return end(false);raf=requestAnimationFrame(fr);}

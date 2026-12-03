@@ -39,7 +39,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 /* ---------- start ---------- */
 #start{overflow-y:auto}
 #start .app{justify-content:space-between;text-align:center;height:auto;min-height:100%;gap:10px}
-#start .heroes{min-height:200px}
+#start .heroes{min-height:110px}
+@media (max-height:720px){#start .title{font-size:clamp(32px,10vw,46px)}#start .sub{font-size:15px;margin-top:2px}#start .story{font-size:14px;padding:9px 12px;margin:8px 0}#start .btn.big{padding:14px}.chip{width:52px;height:52px}.hero-name{margin:2px 0 6px;font-size:18px}}
 .brand{display:inline-flex;align-items:center;gap:8px;margin:6px auto 0;background:#fff;color:var(--red);font:900 15px var(--font-head);padding:6px 14px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .title{font:400 clamp(40px,12vw,60px)/.95 var(--font-title);color:#fff;text-shadow:0 4px 0 var(--red2),0 8px 0 rgba(0,0,0,.12);margin:12px 0 0;-webkit-text-stroke:2px var(--red)}
 .sub{font:800 18px var(--font-head);color:var(--red2);margin-top:6px}
@@ -51,7 +52,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 @keyframes bounce{50%{translate:0 -14px}}
 .story{background:rgba(255,255,255,.92);border-radius:24px;padding:12px 14px;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(31,80,120,.18);margin:12px 0}
 .story b{color:var(--red)}
-.heroes .hero-big{width:auto;max-width:86%;height:100%;max-height:420px;object-fit:contain;animation:bounce 2.4s ease-in-out infinite}
+.heroes .hero-big{width:auto;max-width:86%;height:100%;max-height:min(420px,34vh);object-fit:contain;animation:bounce 2.4s ease-in-out infinite}
 .hero-name{margin:4px 0 8px;font:900 22px var(--font-head);color:var(--red2)}
 .chips{display:flex;justify-content:center;gap:10px}
 .chip{width:62px;height:62px;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.1);overflow:hidden;padding:4px;transition:transform .15s}
@@ -79,6 +80,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .walker{position:absolute;width:15%;transform:translate(-50%,-96%);transition:left 1.1s cubic-bezier(.5,0,.3,1),top 1.1s cubic-bezier(.5,0,.3,1);filter:drop-shadow(0 6px 4px rgba(0,0,0,.35));z-index:3}
 .walker img{width:100%;display:block;animation:waddle .5s ease-in-out infinite alternate}
 @keyframes waddle{from{rotate:-4deg}to{rotate:4deg}}
+.chest.open{cursor:pointer;animation:float 1s ease-in-out infinite}
 .chest{position:absolute;font-size:clamp(30px,9vw,44px);transform:translate(-50%,-50%);animation:float 2s ease-in-out infinite;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3));z-index:2}
 @keyframes float{50%{translate:0 -6px}}
 .bubble{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#fff;border-radius:18px;padding:8px 14px;font:800 14px var(--font-head);box-shadow:0 6px 18px rgba(0,0,0,.18);white-space:nowrap;z-index:5;max-width:92%;overflow:hidden;text-overflow:ellipsis}
@@ -303,12 +305,13 @@ function drawMap(anim){
   let o='';MP.forEach(([x,y],i)=>{const w=MW*.155,h=w/1.2;
     if(i<n)o+=`<div class="pin ${anim&&i===n-1?'done':''}" style="left:${x/MW*100}%;top:${y/MH*100}%;background-size:${MW/w*100}% auto;background-position:${(x-w/2)/(MW-w)*100}% ${(y-h/2)/(MH-h)*100}%"></div>`;
     else if(i===n)o+=`<button class="pin next" type="button" aria-label="Следующая точка" style="left:${x/MW*100}%;top:${y/MH*100}%"></button>`;});
-  const g=MP[4];o+=`<span class="chest" style="left:${(g[0]+92)/MW*100}%;top:${(g[1]-8)/MH*100}%">${n>=CFG.points?'🎉':'🎁'}</span>`;
+  const g=MP[4];o+=`<span class="chest ${n>=CFG.points?'open':''}" style="left:${(g[0]+92)/MW*100}%;top:${(g[1]-8)/MH*100}%">${n>=CFG.points?'🎉':'🎁'}</span>`;
   $('layer').innerHTML=o+`<div class="walker" id="walker"><img src="${heroImg()}" alt=""></div>`;
   const from=MP[Math.max(0,Math.min(anim?n-1:n,4))],to=MP[Math.min(n,4)],wk=$('walker');
   const place=p=>{wk.style.left=(p[0]+70)/MW*100+'%';wk.style.top=(p[1]+16)/MH*100+'%';};
   place(from);if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>place(to)));
   const nx=$('layer').querySelector('.pin.next');if(nx)nx.onclick=openCode;
+  const ch=$('layer').querySelector('.chest.open');if(ch){ch.setAttribute('role','button');ch.setAttribute('aria-label','Открыть приз');ch.onclick=()=>showFinal(false);}
 }
 
 /* ================= api ================= */
@@ -321,11 +324,14 @@ async function call(path,body,hdr){if(DEMO)return demoApi(path.split('?')[0]);co
 async function ensurePlayer(){
   const qs=new URLSearchParams(location.search);
   if(qs.get('p')){try{const r=await call('/api/restore',{pcode:qs.get('p')});if(r.key){store.set('key',r.key);me=r;}}catch(e){}}
-  if(!me&&store.get('key')){try{const r=await call('/api/me',null,{'x-player-key':store.get('key')});if(r.key)me=r;}catch(e){}}
+  if(!me&&store.get('key')){const r=await call('/api/me',null,{'x-player-key':store.get('key')}); // a network or server failure must not create a new player and wipe progress
+    if(r.key)me=r;else if(r.error!=='no_player')throw new Error('net');}
   if(!me){const r=await call('/api/player',{});store.set('key',r.key);me=r;}
 }
 const MSG={invalid:['Такого кода нет. Проверьте буквы и цифры.','bad'],taken:['Этот код уже использован другим игроком.','bad'],mine:['Этот код вы уже активировали.',''],full:['Карта уже пройдена! 🎉','ok']};
-async function scan(code,msgEl){
+let scanBusy=false;
+async function scan(code,msgEl){if(scanBusy)return false;scanBusy=true;try{return await scanInner(code,msgEl);}finally{scanBusy=false;}}
+async function scanInner(code,msgEl){
   code=String(code||'').trim();if(!code){msgEl&&(msgEl.textContent='Введите код из коробки',msgEl.className='msg bad');return false;}
   let r;try{r=await call('/api/scan',{key:me.key,code});}catch(e){const t=e.message==='slow'?'Слишком много попыток. Попробуйте позже.':'Нет связи. Проверьте интернет.';msgEl?(msgEl.textContent=t,msgEl.className='msg bad'):bubble(t,'bad');return false;}
   me={...me,...r};
@@ -588,11 +594,11 @@ pickerHtml();
 $('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;heroIdx=+b.dataset.i;store.set('hero',heroIdx);pickerHtml();};
 $('go').onclick=()=>{store.set('started','1');show('map');drawMap(false);if(!me.points)setTimeout(openCode,400);};
 (async()=>{
-  try{await ensurePlayer();}catch(e){show('start');$('go').disabled=true;$('go').textContent='Нет связи с игрой';return;}
+  try{await ensurePlayer();}catch(e){show('start');$('go').textContent='Нет связи. Нажмите, чтобы повторить';$('go').onclick=()=>location.reload();return;}
   const qs=new URLSearchParams(location.search),c=qs.get('c');
   if(c||qs.get('p'))history.replaceState(null,'',location.pathname+(DEMO?'?demo':''));
   if(c){show('map');drawMap(false);await scan(c,null);return;}
-  if(store.get('started')||me.points){show('map');drawMap(false);if(me.points>=CFG.points)bubble('Карта пройдена! 🎉','ok');else if(DEMO)bubble('Демо: подойдёт любой код','ok');}else show('start');
+  if(store.get('started')||me.points){show('map');drawMap(false);if(me.points>=CFG.points)bubble('Карта пройдена! Нажмите на сундук: там приз 🎉','ok');else if(DEMO)bubble('Демо: подойдёт любой код','ok');}else show('start');
 })();
 })();
 </script>

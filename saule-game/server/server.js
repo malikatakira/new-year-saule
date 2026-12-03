@@ -181,7 +181,7 @@ function serveStatic(req, res, url) {
   if (f !== PUBLIC && !f.startsWith(PUBLIC + path.sep)) { res.writeHead(403); return res.end(); }
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
   if (!fs.existsSync(f)) { res.writeHead(404); return res.end('not found'); }
-  const ext = path.extname(f), heavy = ['.webp', '.png', '.svg', '.ico'].includes(ext);
+  const ext = path.extname(f), heavy = ['.webp', '.png', '.svg', '.ico'].includes(ext) || f.includes(path.sep + 'vendor' + path.sep);
   res.writeHead(200, { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': heavy ? 'public, max-age=86400' : 'no-cache',
     'x-content-type-options': 'nosniff', 'referrer-policy': 'same-origin', 'x-frame-options': 'DENY', 'content-security-policy': "frame-ancestors 'none'" });
   fs.createReadStream(f).pipe(res);

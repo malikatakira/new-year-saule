@@ -12,7 +12,8 @@
     "bot": "node bot/bot.js",
     "bot:test": "node --test bot/test/bot.test.js",
     "bot:setup": "node bot/setup-profile.js",
-    "bot:demo": "node bot/demo-dialog.js"
+    "bot:demo": "node bot/demo-dialog.js",
+    "test:ui": "node test/ui-regress.js"
   },
   "engines": {
     "node": ">=22.5"
