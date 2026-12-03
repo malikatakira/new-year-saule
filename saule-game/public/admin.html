@@ -59,6 +59,8 @@ pre{white-space:pre-wrap;word-break:break-word;background:#f7f2ea;border-radius:
 (function(){
 const $=id=>document.getElementById(id);
 let tok='';try{tok=sessionStorage.getItem('saule_admin')||'';}catch(e){}
+// ссылка для быстрого входа: /admin.html#k=КЛЮЧ (часть после # на сервер не уходит, из адресной строки сразу убирается)
+try{const k=new URLSearchParams(location.hash.slice(1)).get('k');if(k){tok=k.trim();history.replaceState(null,'',location.pathname);}}catch(e){}
 let cur=null;
 async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{authorization:'Bearer '+tok,'content-type':'application/json'},body:body?JSON.stringify(body):undefined});
   const j=await r.json().catch(()=>({}));if(r.status===401)throw new Error('auth');return j;}
