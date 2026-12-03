@@ -8,7 +8,11 @@
     "codes": "node tools/gen-codes.js",
     "backup": "node tools/backup.js",
     "test": "node test/smoke.js",
-    "import": "node tools/import-codes.js"
+    "import": "node tools/import-codes.js",
+    "bot": "node bot/bot.js",
+    "bot:test": "node --test bot/test/bot.test.js",
+    "bot:setup": "node bot/setup-profile.js",
+    "bot:demo": "node bot/demo-dialog.js"
   },
   "engines": {
     "node": ">=22.5"
