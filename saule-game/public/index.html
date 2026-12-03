@@ -314,11 +314,11 @@ let demoP=+(store.get('demo_p')||0);
 function demoApi(path){const me0=()=>({key:'demo',pcode:'ДЕМО-0000-SHU',points:demoP,total:CFG.points});
   if(path==='/api/scan'){if(demoP>=CFG.points)return{status:'full',...me0()};demoP++;store.set('demo_p',demoP);return{status:'new',point:demoP,...me0()};}
   return me0();}
-async function call(path,body){if(DEMO)return demoApi(path.split('?')[0]);const r=await fetch(path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{});if(r.status===429)throw new Error('slow');return r.json();}
+async function call(path,body,hdr){if(DEMO)return demoApi(path.split('?')[0]);const r=await fetch(path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{headers:hdr||{}});if(r.status===429)throw new Error('slow');return r.json();}
 async function ensurePlayer(){
   const qs=new URLSearchParams(location.search);
   if(qs.get('p')){try{const r=await call('/api/restore',{pcode:qs.get('p')});if(r.key){store.set('key',r.key);me=r;}}catch(e){}}
-  if(!me&&store.get('key')){try{const r=await call('/api/me?key='+encodeURIComponent(store.get('key')));if(r.key)me=r;}catch(e){}}
+  if(!me&&store.get('key')){try{const r=await call('/api/me',null,{'x-player-key':store.get('key')});if(r.key)me=r;}catch(e){}}
   if(!me){const r=await call('/api/player',{});store.set('key',r.key);me=r;}
 }
 const MSG={invalid:['Такого кода нет. Проверьте буквы и цифры.','bad'],taken:['Этот код уже использован другим игроком.','bad'],mine:['Этот код вы уже активировали.',''],full:['Карта уже пройдена! 🎉','ok']};

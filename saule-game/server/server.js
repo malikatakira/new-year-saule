@@ -56,7 +56,8 @@ async function body(req) {
   let s = ''; for await (const c of req) { s += c; if (s.length > 1e4) throw new Error('too big'); }
   try { return JSON.parse(s || '{}'); } catch { return {}; }
 }
-const ip = req => (req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').toString().split(',')[0].trim();
+// behind nginx the real address comes in X-Real-IP (set from $remote_addr); never trust a client-sent X-Forwarded-For
+const ip = req => (req.headers['x-real-ip'] || req.socket.remoteAddress || '').toString().split(',')[0].trim();
 
 // ---------- player API ----------
 async function api(req, res, url) {
@@ -72,7 +73,8 @@ async function api(req, res, url) {
   }
 
   if (p === '/api/me' && req.method === 'GET') {
-    const pl = resolve(url.searchParams.get('key') || '');
+    // the secret key travels in a header so it does not end up in access logs; ?key= is kept for old clients
+    const pl = resolve(String(req.headers['x-player-key'] || url.searchParams.get('key') || ''));
     if (!pl) return json(res, 404, { error: 'no_player' });
     return json(res, 200, { key: pl.id, pcode: pl.pcode, ...progress(pl.id) });
   }
@@ -94,7 +96,11 @@ async function api(req, res, url) {
     if (limited('scan:' + pl.id, 40, 3600e3) || limited('scanip:' + ip(req), 600, 3600e3)) return json(res, 429, { error: 'slow_down' });
     const code = fixCode(b.code);
     const row = q.code.get(code);
-    if (!row) return json(res, 200, { status: 'invalid', code, ...progress(pl.id) });
+    if (!row) {
+      // wrong guesses get their own, tighter limit (valid scans are not counted)
+      if (limited('inv:' + pl.id, 10, 3600e3) || limited('invip:' + ip(req), 60, 3600e3)) return json(res, 429, { error: 'slow_down' });
+      return json(res, 200, { status: 'invalid', code, ...progress(pl.id) });
+    }
     if (row.player_id === null) {
       const before = progress(pl.id).points;
       if (before >= POINTS) return json(res, 200, { status: 'full', code, ...progress(pl.id) });
@@ -168,10 +174,12 @@ async function admin(req, res, url) {
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon' };
 function serveStatic(req, res, url) {
   let f = path.normalize(path.join(PUBLIC, decodeURIComponent(url.pathname)));
-  if (!f.startsWith(PUBLIC)) { res.writeHead(403); return res.end(); }
+  if (f !== PUBLIC && !f.startsWith(PUBLIC + path.sep)) { res.writeHead(403); return res.end(); }
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
   if (!fs.existsSync(f)) { res.writeHead(404); return res.end('not found'); }
-  res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': f.endsWith('.html') ? 'no-cache' : 'public, max-age=86400' });
+  const ext = path.extname(f), heavy = ['.webp', '.png', '.svg', '.ico'].includes(ext);
+  res.writeHead(200, { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': heavy ? 'public, max-age=86400' : 'no-cache',
+    'x-content-type-options': 'nosniff', 'referrer-policy': 'same-origin' });
   fs.createReadStream(f).pipe(res);
 }
 
@@ -183,5 +191,6 @@ const server = http.createServer(async (req, res) => {
     return serveStatic(req, res, url);
   } catch (e) { console.error(now(), e); json(res, 500, { error: 'server_error' }); }
 });
-if (require.main === module) server.listen(PORT, () => console.log(`Saule game on :${PORT}${ADMIN_TOKEN ? '' : ' (admin disabled: set ADMIN_TOKEN)'}`));
+// listen on localhost only: nginx is the single way in (set HOST=0.0.0.0 only for a container)
+if (require.main === module) server.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`Saule game on :${PORT}${ADMIN_TOKEN ? '' : ' (admin disabled: set ADMIN_TOKEN)'}`));
 module.exports = { server, db };
