@@ -29,7 +29,13 @@ const CATCH_BOT = () => {
   window.__bot = setInterval(() => {
     const it = window.__rec.items, goods = it.filter(i => i.k === 'hero' && i.y < BY + 15), bads = it.filter(i => i.k === 'ball');
     goods.sort((a, b) => b.y - a.y); let tx = null;
-    if (goods.length) tx = goods[0].x; else { const near = bads.filter(b => b.y > BY - 160).sort((a, b) => b.y - a.y)[0]; if (near) tx = near.x < r.width / 2 ? near.x + 120 : near.x - 120; }
+    // a careful player: only go under a hero if no snowflake is about to land in the same spot (the catch zone is +-55 px)
+    const danger = x => bads.some(b => Math.abs(b.x - x) < 70 && b.y > BY - 190 && b.y < BY + 30);
+    const safe = goods.find(g => !danger(g.x));
+    if (safe) tx = safe.x;
+    else { // nothing safe to catch: stand in the emptiest place
+      let best = null, bd = -1; for (let x = 60; x <= r.width - 60; x += 20) { const d = Math.min(...bads.filter(b => b.y > BY - 190).map(b => Math.abs(b.x - x)), 999); if (d > bd) { bd = d; best = x; } }
+      if (best !== null) tx = best; }
     if (tx !== null) c.dispatchEvent(new PointerEvent('pointermove', { clientX: r.left + Math.max(10, Math.min(r.width - 10, tx)), clientY: r.top + BY, bubbles: true }));
   }, 20);
 };
