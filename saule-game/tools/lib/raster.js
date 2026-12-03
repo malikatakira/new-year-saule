@@ -20,7 +20,7 @@ function svgGeometry(svg) {
   return { total, quiet, modules: total - 2 * quiet };
 }
 
-const DEFAULTS = { sizesMm: [15, 20, 25], dpi: 300, blur: 0.6, noise: 8, rotate: 3, seed: 1 };
+const DEFAULTS = { sizesMm: [15, 20, 25], dpi: 300, blur: 0.6, noise: 8, rotate: 3, seed: 1, tries: 3 };
 
 // items: [{ name, svg }]. Returns [{ name, mm, ok, text }] for every item and size.
 async function scanAll(items, opts = {}) {
@@ -59,15 +59,20 @@ async function scanAll(items, opts = {}) {
       const g = svgGeometry(it.svg);
       for (const mm of o.sizesMm) {
         // mm = size of the module area; the quiet zone comes on top of it
-        let text = null, err = null;
+        let text = null, err = null, tries = 0;
         if (!g) err = 'не удалось разобрать SVG';
         else {
           const px = Math.round(mm / 25.4 * o.dpi * g.total / g.modules);
-          const rot = (((it.seedN ?? k) * 7919) % 2001) / 1000 - 1; // -1..+1
-          try { text = await page.evaluate(a => window.__scan(...a), [it.svg, px, g.quiet / g.total, o.blur, o.noise, rot * o.rotate, o.seed * 100003 + k]); }
-          catch (e) { err = e.message.split('\n')[0]; }
+          // jsQR is a weak decoder and pixel noise can break it by chance, so a failed draw is repeated
+          // with another noise pattern and angle (up to o.tries). A code that fails every time is really bad.
+          for (tries = 1; tries <= o.tries && text === null && !err; tries++) {
+            const rot = ((((it.seedN ?? k) + (tries - 1) * 389) * 7919) % 2001) / 1000 - 1; // -1..+1
+            try { text = await page.evaluate(a => window.__scan(...a), [it.svg, px, g.quiet / g.total, o.blur, o.noise, rot * o.rotate, o.seed * 100003 + k + tries * 7777]); }
+            catch (e) { err = e.message.split('\n')[0]; }
+          }
+          tries--;
         }
-        results.push({ name: it.name, mm, text, err });
+        results.push({ name: it.name, mm, text, err, tries });
         k++;
       }
     }

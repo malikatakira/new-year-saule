@@ -34,6 +34,7 @@ npm test                             # проверка API
 node tools/gen-codes.js --count 1000 --reserve 50 --base https://saule.shustudio.kz --batch print-1
 ```
 Результат в `out/print-1/`: `codes.csv` (для типографии, печать переменных данных), `qr/*.svg` (векторные QR), `sheet.html` (лист для пробной печати).
+Дальше: `node tools/verify-batch.js out/print-1 --db data/saule.db` (проверка партии), `node tools/make-print-kit.js out/print-1` (CSV для типографии, SVG, пробный PDF, zip), `node tools/delete-batch.js test-katya --db data/saule.db [--yes]` (удалить неиспользованную партию). Чёрный список слов: `tools/code-blocklist.txt`. Пошагово для владельца: `deploy/RUNBOOK-codes.md`.
 Генерировать **один раз на боевом сервере** (коды должны попасть в боевую базу). Домен в QR после печати менять нельзя.
 
 ## Установка на сервер (Ubuntu, как у catalog.shustudio.kz)

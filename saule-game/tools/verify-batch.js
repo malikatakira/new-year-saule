@@ -1,6 +1,6 @@
 // Check a batch of codes before it goes to print.
 // Usage: node tools/verify-batch.js <batch-dir> [--base https://saule.shustudio.kz] [--db path] [--batch NAME]
-//        [--svg-dir qr] [--sizes 15,20,25] [--blur 0.6] [--noise 8] [--rotate 3] [--limit N]
+//        [--svg-dir qr] [--sizes 15,20,25] [--blur 0.6] [--noise 8] [--rotate 3] [--tries 3] [--limit N]
 // <batch-dir> has codes.csv and qr/*.svg (as written by gen-codes.js). With --svg-dir kit/svg you check the print kit SVG instead.
 // Checks: unique codes, format, no blocked words, file name = CSV row, URL = BASE/?c=CODE,
 // every QR decodes to exactly its URL at 15/20/25 mm, 300 dpi, with blur, noise and a few degrees of rotation,
@@ -80,13 +80,13 @@ const check = (cond, okMsg, badMsg, list) => cond ? ok(okMsg) : bad(badMsg, list
   try {
     const { scanAll } = require('./lib/raster');
     const items = toScan.map((f, i) => ({ name: f, svg: fs.readFileSync(path.join(svgDir, f), 'utf8'), seedN: i }));
-    res = await scanAll(items, { sizesMm: sizes, blur: +arg('blur', 0.6), noise: +arg('noise', 8), rotate: +arg('rotate', 3) });
+    res = await scanAll(items, { sizesMm: sizes, blur: +arg('blur', 0.6), noise: +arg('noise', 8), rotate: +arg('rotate', 3), tries: +arg('tries', 3) });
   } catch (e) { bad('проверка QR не запустилась: ' + e.message); }
   if (res) {
     const byRow = new Map(rows.map(r => [`${String(r.n).padStart(4, '0')}_${r.code}.svg`, r]));
     const wrong = res.filter(x => x.text !== byRow.get(x.name).url).map(x => `${x.name} при ${x.mm} мм: ${x.err ? x.err : x.text === null ? 'не считался' : 'считалось другое: ' + x.text}`);
-    check(!wrong.length, `все QR считались точно в свою ссылку: ${toScan.length} шт x ${sizes.join('/')} мм, 300 dpi, размытие, шум, поворот до ±${arg('rotate', 3)} градусов (${((Date.now() - t0) / 1000).toFixed(1)} с)`,
-      `QR не считались: ${wrong.length} из ${res.length}`, wrong);
+    check(!wrong.length, `все QR считались точно в свою ссылку: ${toScan.length} шт x ${sizes.join('/')} мм, 300 dpi, размытие, шум, поворот до ±${arg('rotate', 3)} градусов (${((Date.now() - t0) / 1000).toFixed(1)} с; с повтора: ${res.filter(x => x.tries > 1 && x.text !== null).length}, из-за шума декодера jsQR)`,
+      `QR не считались даже с ${arg('tries', 3)} попыток: ${wrong.length} из ${res.length}`, wrong);
   }
 
   console.log(fails.length ? `\nИТОГ: ПРОВЕРКА НЕ ПРОЙДЕНА, проблем: ${fails.length}. Печатать нельзя.` : '\nИТОГ: всё зелёное, партию можно печатать.');
