@@ -22,7 +22,7 @@ function normPlayerCode(text) {
 function createBot(cfg) {
   const faq = cfg.faq || JSON.parse(fs.readFileSync(cfg.faqPath || path.join(__dirname, 'faq.json'), 'utf8'));
   const tg = makeTelegram(cfg.token, cfg.tgBase);
-  const api = (cfg.apiBase || 'http://127.0.0.1:8787').replace(/\/$/, '');
+  const api = (cfg.apiBase || 'http://127.0.0.1:' + (process.env.PORT || 8787)).replace(/\/$/, '');
   const supportChat = cfg.supportChatId ? String(cfg.supportChatId) : '';
   const log = cfg.log || (m => console.log(new Date().toISOString(), m));
   const perUserMax = cfg.perUserMax || 10, globalMax = cfg.globalMax || 300;
@@ -226,7 +226,7 @@ function main() {
   if (!env.SUPPORT_CHAT_ID) console.error('Внимание: не задан SUPPORT_CHAT_ID, кнопка «Позвать человека» не будет работать. Узнать id: команда /chatid в группе.');
   const bot = createBot({
     token: env.BOT_TOKEN, supportChatId: env.SUPPORT_CHAT_ID, adminToken: env.ADMIN_TOKEN,
-    apiBase: env.API_BASE || 'http://127.0.0.1:8787',
+    apiBase: env.API_BASE || 'http://127.0.0.1:' + (env.PORT || 8787),
     tgBase: env.TELEGRAM_API_BASE || undefined, // only for tests
     stateFile: env.BOT_STATE_FILE || path.join(__dirname, '..', 'data', 'bot-state.json'),
   });
