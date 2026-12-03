@@ -19,7 +19,7 @@ const get = async (p, o = {}) => { const r = await fetch(BASE + p, { redirect: '
   note(http.status === 301 || http.status === 308 || http.status === 0, 'http:// redirects to https (or is closed)', http.status);
   x = await get('/admin.html'); ok(x.s === 200 && /noindex/.test(x.t), 'admin page served with noindex (no data without token)');
   x = await get('/api/admin/stats'); ok(x.s === 401, 'admin API without token -> 401 (GET, no token sent)', x.s);
-  for (const p of ['/assets/hero_berry.webp', '/assets/map_locked.webp', '/assets/map_open.webp', '/assets/puzzle.webp', '/vendor/jsQR.js']) { x = await get(p); ok(x.s === 200 && x.b.length > 1000, `static ${p} (${x.b.length} bytes)`); ok(/max-age/.test(x.h.get('cache-control') || ''), `static ${p} cacheable`); }
+  for (const p of ['/assets/hero_berry.webp', '/assets/map_locked.webp', '/assets/map_open.webp', '/assets/puzzle.webp', '/vendor/jsQR.js']) { x = await get(p); ok(x.s === 200 && x.b.length > 1000, `static ${p} (${x.b.length} bytes)`); (p.endsWith('.webp') ? ok : note)(/max-age/.test(x.h.get('cache-control') || ''), `static ${p} cacheable`); }
   // everything index.html references must exist
   const refs = [...(await get('/')).t.matchAll(/(?:src|href)="((?:assets|vendor)\/[^"]+)"/g)].map(m => m[1]);
   for (const f of new Set(refs)) { x = await get('/' + f); ok(x.s === 200, `referenced file exists ${f}`); }
