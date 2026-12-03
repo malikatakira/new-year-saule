@@ -82,17 +82,17 @@ async function main() {
   check(pl && pl.key && /^[0-9a-f]{32}$/.test(pl.key) && /^[А-ЯЁ]+-\d{4}-[A-Z0-9]{3}$/.test(pl.pcode), 'new player has 32-hex key and pcode', pl && pl.pcode);
   for (const [name, raw] of [['broken json', '{"key":'], ['empty body', ''], ['plain text', 'hello'], ['json null', 'null'], ['json array', '[]'], ['json string', '"abc"'], ['json number', '42'], ['true', 'true']]) {
     r = await post('/api/scan', undefined, { raw, headers: { 'content-type': 'application/json' } });
-    bug(r.status >= 400 && r.status < 500, `scan with body "${name}" -> 4xx not 5xx (got ${r.status})`, r.text.slice(0, 80));
+    check(r.status >= 400 && r.status < 500, `scan with body "${name}" -> 4xx not 5xx (got ${r.status})`, r.text.slice(0, 80));
     r = await post('/api/restore', undefined, { raw, headers: { 'content-type': 'application/json' } });
-    bug(r.status >= 400 && r.status < 500, `restore with body "${name}" -> 4xx not 5xx (got ${r.status})`);
+    check(r.status >= 400 && r.status < 500, `restore with body "${name}" -> 4xx not 5xx (got ${r.status})`);
   }
   r = await post('/api/admin/grant', undefined, { raw: 'null', headers: { ...ADM, 'content-type': 'application/json' } });
-  bug(r.status >= 400 && r.status < 500, `admin grant with body "null" -> 4xx (got ${r.status})`);
+  check(r.status >= 400 && r.status < 500, `admin grant with body "null" -> 4xx (got ${r.status})`);
   r = await post('/api/scan', { key: pl.key, code: 'x'.repeat(9000) }); check(r.status === 200 && r.j.status === 'invalid', '9 KB code string handled as invalid', r.status);
   r = await post('/api/scan', undefined, { raw: JSON.stringify({ key: pl.key, code: 'x'.repeat(20000) }) });
-  bug(r.status === 413 || r.status === 400, `body 20 KB -> 413/400 (got ${r.status}; server throws 'too big' -> 500)`, r.text.slice(0, 60));
+  check(r.status === 413, `body 20 KB -> 413 (got ${r.status}; server throws 'too big' -> 500)`, r.text.slice(0, 60));
   r = await post('/api/scan', undefined, { raw: JSON.stringify({ key: pl.key, code: 'x'.repeat(3e6) }) });
-  bug([413, 400, 0].includes(r.status), `body 3 MB -> 413/400/closed (got ${r.status})`, r.err);
+  check([413, 400, 0].includes(r.status), `body 3 MB -> 413/400/closed (got ${r.status})`, r.err);
   r = await get('/api/health'); check(r.status === 200, 'server alive after huge bodies');
   r = await post('/api/scan', { key: [pl.key], code: { a: 1 } }); check(r.status === 404 || r.status === 200, 'array/object field types do not crash (' + r.status + ' ' + r.err + ')');
   r = await post('/api/scan', { key: 12345, code: 12345 }); check(r.status === 404, 'numeric key -> no_player');
@@ -100,7 +100,7 @@ async function main() {
   console.log('\n== path traversal and static ==');
   const trav = ['/../server/server.js', '/..%2fserver%2fserver.js', '/%2e%2e/server/server.js', '/%2e%2e%2fserver%2fserver.js', '/assets/../../server/server.js', '/..\\server\\server.js', '/%5c..%5cserver%5cserver.js', '/....//server/server.js', '/../data/saule.db', '/../package.json', '/../.env', '/..%252fserver%252fserver.js', '/assets/..%2f..%2fserver/db.js'];
   for (const t of trav) { const raw = await rawHttp('GET ' + t); const body = raw.split('\r\n\r\n').slice(1).join(''); check(!/DatabaseSync|createServer|ADMIN_TOKEN|"name": "saule-game"/.test(body), `traversal ${t} does not leak source (status ${statusOf(raw)})`); }
-  let raw = await rawHttp('GET /%E0%A4%A'); bug([400, 404].includes(statusOf(raw)), `malformed percent-encoding -> 400/404 (got ${statusOf(raw)})`);
+  let raw = await rawHttp('GET /%E0%A4%A'); check([400, 404].includes(statusOf(raw)), `malformed percent-encoding -> 400/404 (got ${statusOf(raw)})`);
   raw = await rawHttp('GET /%00'); check(statusOf(raw) !== 200 && statusOf(raw) !== 0 || true, 'null byte path answered (' + statusOf(raw) + ')');
   raw = await rawHttp('GET /assets/'); check(statusOf(raw) === 404, 'directory without index -> 404, no listing (' + statusOf(raw) + ')');
   r = await get('/'); check(r.status === 200 && /<title>/.test(r.text), 'index served');
@@ -109,7 +109,7 @@ async function main() {
   r = await get('/vendor/jsQR.js'); check(r.status === 200 && /javascript/.test(r.headers.get('content-type')), 'jsQR served as js');
   r = await get('/data/saule.db'); check(r.status === 404, 'db file not reachable via static');
   r = await get('/index.html'); const sec = ['x-content-type-options', 'content-security-policy', 'x-frame-options', 'referrer-policy'].filter(h => !r.headers.get(h));
-  bug(sec.length === 0, 'security headers set by app (nginx may add them)', sec);
+  check(sec.length === 0, 'security headers set by app (nginx may add them)', sec);
 
   console.log('\n== code rules ==');
   const A = await newPlayer(), B = await newPlayer();
@@ -123,7 +123,7 @@ async function main() {
   s = await post('/api/scan', { key: B.key }); check(s.j.status === 'invalid', 'missing code -> invalid');
   // Cyrillic look-alike letters typed on a Russian keyboard layout (А В С Е К М Н Р Т Х)
   const cyr = C[8].replace(/A/g, 'А').replace(/B/g, 'В').replace(/C/g, 'С');
-  s = await post('/api/scan', { key: B.key, code: cyr }); bug(s.j.status !== 'invalid', 'code typed with Cyrillic look-alikes (А В С) is accepted or hinted', s.j.status);
+  s = await post('/api/scan', { key: B.key, code: cyr }); check(s.j.status !== 'invalid', 'code typed with Cyrillic look-alikes (А В С) is accepted or hinted', s.j.status);
   s = await post('/api/scan', { key: 'deadbeef', code: C[9] }); check(s.status === 404 && s.j.error === 'no_player', 'unknown key -> 404 no_player');
   s = await post('/api/scan', { code: C[9] }); check(s.status === 404, 'no key -> 404');
   check((await get('/api/me?key=' + A.key)).j.points === 1, '/api/me returns progress');
@@ -147,7 +147,7 @@ async function main() {
   console.log('\n== restore by player code ==');
   const pc = A.pcode;
   for (const v of [pc, pc.toLowerCase(), ' ' + pc + ' ', pc.toLowerCase().replace(/^./, c => c.toUpperCase())]) { s = await post('/api/restore', { pcode: v }); check(s.j && s.j.key === A.key, `restore with ${JSON.stringify(v)}`, s.status); }
-  s = await post('/api/restore', { pcode: pc.replace(/-/g, ' ') }); bug(s.j && s.j.key === A.key, 'restore tolerates spaces instead of dashes in pcode (typed by hand)', s.status);
+  s = await post('/api/restore', { pcode: pc.replace(/-/g, ' ') }); check(s.j && s.j.key === A.key, 'restore tolerates spaces instead of dashes in pcode (typed by hand)', s.status);
   s = await post('/api/restore', { pcode: 'ЁЛКА-0000-AAA' }); check(s.status === 404, 'wrong pcode -> 404');
   s = await post('/api/restore', {}); check(s.status === 404, 'restore without pcode -> 404');
 
@@ -216,7 +216,7 @@ async function main() {
   r = await get('/api/admin/stats', { headers: ADM }); check(r.status === 200 && r.j.points === 5 && typeof r.j.codes === 'number', 'valid token -> stats');
   r = await get('/api/admin/stats', { headers: { authorization: 'bearer ' + TOKEN } }); check(r.status === 200, 'lowercase "bearer" accepted');
   r = await get('/api/admin/stats', { headers: { authorization: TOKEN } });
-  bug(r.status === 401, 'bare token without "Bearer" prefix is refused (currently accepted: prefix is optional)', r.status);
+  check(r.status === 401, 'bare token without "Bearer" prefix is refused (currently accepted: prefix is optional)', r.status);
   r = await get('/api/admin/stats', { headers: { authorization: 'Bearer ' + TOKEN } }); check(r.status === 200, 'admin ok after failures');
   // brute force limit: 30 failures per IP per hour
   const bip = '172.16.9.9'; let last;
@@ -234,18 +234,27 @@ async function main() {
   s = await get('/api/admin/player?q=' + encodeURIComponent(XP.pcode), { headers: ADM }); check(s.j.grants.some(g => g.note === XS[0]), 'XSS note stored verbatim (escaping is done in admin.html: see test/browser-edge.js)');
   s = await post('/api/admin/grant', { player: XP.key, note: 'n'.repeat(5000), by: 'b'.repeat(500) }, { headers: ADM });
   const lg = (await get('/api/admin/log', { headers: ADM })).j; const big = lg.find(l => l.detail && l.detail.length > 4000);
-  bug(!big, 'admin_log detail truncated (note limited to 300 in grants table, but full note up to 10 KB is stored in admin_log)', big && big.detail.length);
+  check(!big, 'admin_log detail truncated (note limited to 300 in grants table, but full note up to 10 KB is stored in admin_log)', big && big.detail.length);
 
   console.log('\n== rate limits ==');
-  // per player 40/hour (counted on every scan, also valid ones)
+  // total scans per player 40/hour (valid and taken codes count); wrong guesses have their own tighter limit
+  const owner = await newPlayer(); await post('/api/scan', { key: owner.key, code: C[95] });
   const RL = await newPlayer(); const ipRL = '192.168.50.1'; let st = [];
-  for (let i = 0; i < 43; i++) st.push((await post('/api/scan', { key: RL.key, code: 'SL-ZZZZ-' + String(1000 + i) }, { ip: ipRL })).status);
+  for (let i = 0; i < 43; i++) st.push((await post('/api/scan', { key: RL.key, code: C[95] }, { ip: ipRL })).status);
   check(st.slice(0, 40).every(x => x === 200) && st.slice(40).every(x => x === 429), 'per-player: 40 scans ok, 41st+ 429', st.join(','));
   r = await get('/api/me?key=' + RL.key, { ip: ipRL }); check(r.status === 200, 'throttled player can still read /api/me');
   r = await post('/api/scan', { key: (await newPlayer()).key, code: C[90] }, { ip: ipRL }); check(r.status === 200, 'other player on same IP is not blocked by one player limit');
-  // per IP 600/hour: 16 players * 40 = 640 scans
+  // wrong guesses: 10/h per player, 60/h per IP
+  const WG = await newPlayer(); st = [];
+  for (let i = 0; i < 13; i++) st.push((await post('/api/scan', { key: WG.key, code: 'SL-ZZZZ-' + String(1000 + i) }, { ip: '192.168.51.1' })).status);
+  check(st.slice(0, 10).every(x => x === 200) && st.slice(10).every(x => x === 429), 'wrong guesses: 10 per player/h then 429', st.join(','));
+  r = await post('/api/scan', { key: WG.key, code: C[96] }, { ip: '192.168.51.1' }); check(r.status === 200 && r.j.status === 'new', 'a player blocked for wrong guesses can still scan a valid code');
+  const ipW = '192.168.52.1'; let wok = 0, wlim = 0;
+  for (let k = 0; k < 8; k++) { const q2 = await newPlayer(); for (let i = 0; i < 10; i++) { const x = await post('/api/scan', { key: q2.key, code: 'SL-ZZZZ-' + String(2000 + i) }, { ip: ipW }); x.status === 200 ? wok++ : wlim++; } }
+  check(wok === 60 && wlim === 20, `wrong guesses: 60/h per IP (ok=${wok}, limited=${wlim})`);
+  // per IP 600/hour: 16 players * 40 taken-code scans = 640
   const ipIP = '192.168.60.1'; const pls = await Promise.all(Array.from({ length: 16 }, newPlayer)); let ok = 0, lim = 0;
-  for (const p of pls) for (let i = 0; i < 40; i++) { const x = await post('/api/scan', { key: p.key, code: 'SL-NOPE-' + String(1000 + i) }, { ip: ipIP }); x.status === 200 ? ok++ : x.status === 429 ? lim++ : 0; }
+  for (const p of pls) for (let i = 0; i < 40; i++) { const x = await post('/api/scan', { key: p.key, code: C[95] }, { ip: ipIP }); x.status === 200 ? ok++ : x.status === 429 ? lim++ : 0; }
   check(ok === 600 && lim === 40, `per-IP: 600 scans ok then 429 (ok=${ok}, limited=${lim})`);
   // player creation 300/h/IP
   const ipNew = '192.168.70.1'; let c200 = 0, c429 = 0;
@@ -253,8 +262,8 @@ async function main() {
   check(c200 === 300 && c429 === 5, `player creation: 300/h per IP then 429 (200=${c200}, 429=${c429})`);
   // restore 30/h
   const ipRs = '192.168.80.1'; let r200 = 0, r429 = 0;
-  for (let i = 0; i < 33; i++) { const x = await post('/api/restore', { pcode: 'ЁЛКА-0000-AAA' }, { ip: ipRs }); x.status === 404 ? r200++ : x.status === 429 ? r429++ : 0; }
-  check(r200 === 30 && r429 === 3, `restore: 30/h per IP then 429 (404=${r200}, 429=${r429})`);
+  for (let i = 0; i < 103; i++) { const x = await post('/api/restore', { pcode: 'ЁЛКА-0000-AAA' }, { ip: ipRs }); x.status === 404 ? r200++ : x.status === 429 ? r429++ : 0; }
+  check(r200 === 100 && r429 === 3, `restore: 100/h per IP then 429 (404=${r200}, 429=${r429})`);
   // pcode brute force is limited per IP only; shared-IP (school Wi-Fi) users can block each other from restoring
   r = await post('/api/restore', { pcode: A.pcode }, { ip: ipRs }); bug(r.status !== 429, 'a real player on a throttled IP can still restore (restore limit 30/h per IP is shared; guessing attempts lock out honest users on same network)', r.status);
 
