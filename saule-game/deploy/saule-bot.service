@@ -1,0 +1,17 @@
+# systemd unit: /etc/systemd/system/saule-bot.service
+[Unit]
+Description=Saule Telegram help bot
+After=network.target saule-game.service
+
+[Service]
+WorkingDirectory=/opt/saule-game
+EnvironmentFile=/opt/saule-game/.env
+ExecStart=/usr/bin/node bot/bot.js
+Restart=always
+RestartSec=5
+User=www-data
+# the bot remembers its position in Telegram in /opt/saule-game/data/bot-state.json
+ReadWritePaths=/opt/saule-game/data
+
+[Install]
+WantedBy=multi-user.target
