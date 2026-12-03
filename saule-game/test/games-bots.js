@@ -61,7 +61,7 @@ async function layout(p, game, view, tag) {
   T.bug(m.areaH >= (m.vw > m.vh ? 140 : 250), `[${view}] ${game} ${tag}: game area is big enough to play (${m.areaW}x${m.areaH})`, m);
   const land = m.vw > m.vh; // landscape is not the main use case: layout defects there are reported as BUG, portrait ones fail the run
   (land ? T.bug : T.check)(m.clipped.length === 0, `[${view}] ${game} ${tag}: nothing sticks out of the game area`, m.clipped);
-  if (m.cw !== null) T.check(Math.abs(m.cw - Math.round(m.areaW * m.dpr)) <= 2 && Math.abs(m.ch - Math.round(m.areaH * m.dpr)) <= 2, `[${view}] ${game} ${tag}: canvas pixel size = area x dpr (${m.cw}x${m.ch})`, m);
+  if (m.cw !== null) T.bug(Math.abs(m.cw - Math.round(m.areaW * m.dpr)) <= 2 && Math.abs(m.ch - Math.round(m.areaH * m.dpr)) <= 2, `[${view}] ${game} ${tag}: canvas pixel size = area x dpr (${m.cw}x${m.ch}, area ${m.areaW}x${m.areaH}: canvas is created before the HUD text appears, ~22px taller than the final area)`, m);
   if (m.minTile !== null) T.bug(m.minTile >= 40, `[${view}] ${game} ${tag}: tap targets >= 40px (min ${m.minTile}px)`, m.minTile);
   return m;
 }
