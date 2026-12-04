@@ -188,6 +188,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #fin-heroes{flex:none!important;min-height:0!important;height:clamp(110px,20vh,170px)}
 #fin-heroes img{height:100%;width:auto;max-width:24%;object-fit:contain}
 .prize{background:#fff;border-radius:26px;padding:18px;box-shadow:0 10px 30px rgba(31,80,120,.2);font:800 17px var(--font-head)}
+.prize p{margin:0 0 10px}.prize .small2{font:700 14px var(--font-head);opacity:.8;margin:8px 0 0}
+.claim{display:grid;gap:8px;text-align:left}.claim .field{font:800 17px var(--font-head);letter-spacing:0;text-transform:none;text-align:left;padding:12px 14px}.claim .btn{width:100%}.claim .err{color:var(--red);font:800 14px var(--font-head);min-height:1.2em}
+.prize a{color:var(--red)}
 .story-img{height:clamp(140px,26vh,260px);width:auto;border-radius:20px;box-shadow:0 10px 24px rgba(0,0,0,.2);margin:0 auto}
 @media (max-height:420px){.pz-hint{display:none}.pz{width:min(100cqw,420px,100cqh)}.m3{width:min(100cqw,420px,calc(100cqh - 24px))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -252,7 +255,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 const CFG={
   points:5,
   support:'https://t.me/NY_GAME_SAULE_support_bot',                                   // Telegram support bot
-  prize:'Покажите этот экран на кассе: подарок от Saule ждёт вас! 🎁',
+  prize:'🎁 Подарок от Saule ваш!',
+  claimHint:'Оставьте Instagram или телефон: Saule напишет вам и договорится о доставке подарочного бокса.',
+  claimUntil:'Акция с 15 декабря по 15 января. Подарок можно получить до 31 января.',
+  insta:'saule_konditerskaya_fabrika', site:'https://saulecompany.com',
   heroes:[ // Saule originals, names to be added when Saule sends them
     {img:'assets/hero_berry.webp'},{img:'assets/hero_cactus.webp'},{img:'assets/hero_rasp.webp'},{img:'assets/hero_wink.webp'}],
   joinAt:[1,2,3],  // after these points the other heroes join the team and become colored
@@ -323,8 +329,9 @@ function drawMap(anim){
 
 /* ================= api ================= */
 const DEMO=new URLSearchParams(location.search).has('demo');
-let demoP=+(store.get('demo_p')||0);
+let demoP=+(store.get('demo_p')||0),demoClaim='';
 function demoApi(path){const me0=()=>({key:'demo',pcode:'ДЕМО-0000-SHU',points:demoP,total:CFG.points});
+  if(path==='/api/claim')return{ok:true,claim:{contact:demoClaim,status:'new'}};
   if(path==='/api/scan'){if(demoP>=CFG.points)return{status:'full',...me0()};demoP++;store.set('demo_p',demoP);return{status:'new',point:demoP,...me0()};}
   return me0();}
 async function call(path,body,hdr){if(DEMO)return demoApi(path.split('?')[0]);const r=await fetch(path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{headers:hdr||{}});if(r.status===429)throw new Error('slow');return r.json();}
@@ -591,7 +598,25 @@ function storyCard(){const c=document.createElement('canvas');c.width=720;c.heig
   x.textAlign='center';x.fillStyle='#E0262F';x.font='400 92px "Rubik Bubbles", Rubik, sans-serif';x.fillText('Я прошёл',360,200);x.fillText('карту!',360,300);
   const img=new Image();return new Promise(res=>{img.onload=()=>{const w=420,h=w*img.naturalHeight/img.naturalWidth;x.drawImage(img,150,380,w,h);
     x.fillStyle='#3A1A16';x.font='900 46px Rubik, sans-serif';x.fillText('Funky Pop · Saule',360,1140);x.font='700 34px Nunito, sans-serif';x.fillText('Новогодняя карта',360,1200);res(c);};img.src=heroImg();});}
-async function showFinal(fresh){show('final');heroesHtml($('fin-heroes'));$('prize').textContent=CFG.prize;if(fresh)confetti(200);
+const escH=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const instaA=`<a href="https://instagram.com/${CFG.insta}" target="_blank" rel="noopener">@${CFG.insta}</a>`;
+// prize card: a form for the contact, then "we got it"
+function prizeHtml(edit){const c=me&&me.claim,el=$('prize');
+  if(c&&c.status==='sent'){el.innerHTML=`<p>🎁 Подарок отправлен!</p><p class="small2">Вопросы по доставке: ${instaA}</p>`;return;}
+  if(c&&!edit){el.innerHTML=`<p>✅ Заявка на подарок принята!</p><p class="small2">Ваш контакт: <b>${escH(c.contact)}</b><br>Saule напишет вам и договорится о доставке. Подарок можно получить до 31 января. Если долго нет ответа, напишите в Instagram ${instaA}.</p>
+    <button class="btn ghost" id="cl-edit" type="button" style="margin-top:10px;width:100%">Изменить контакт</button>`;$('cl-edit').onclick=()=>prizeHtml(true);return;}
+  el.innerHTML=`<p>${CFG.prize}</p><div class="claim"><span class="small2" style="margin:0 0 4px">${CFG.claimHint}</span>
+    <input class="field" id="cl-contact" placeholder="@instagram или телефон" maxlength="80" autocomplete="tel" value="${escH(c?c.contact:'')}">
+    <input class="field" id="cl-name" placeholder="Ваше имя (по желанию)" maxlength="60" autocomplete="given-name" value="${escH(c?c.name||'':'')}">
+    <div class="err" id="cl-err"></div><button class="btn green" id="cl-go" type="button">🎁 Получить подарок</button></div>
+    <p class="small2">${CFG.claimUntil}</p>`;
+  $('cl-go').onclick=async()=>{const contact=$('cl-contact').value.trim(),name=$('cl-name').value.trim();
+    if(contact.replace(/[^\p{L}\p{N}]/gu,'').length<3){$('cl-err').textContent='Напишите Instagram или номер телефона';return;}
+    $('cl-go').disabled=true;demoClaim=contact;
+    try{const r=await call('/api/claim',{key:store.get('key'),contact,name});
+      if(r.ok){me.claim=r.claim;prizeHtml(false);confetti(60);}else{$('cl-err').textContent=r.error==='bad_contact'?'Проверьте контакт':r.error==='already_sent'?'Подарок уже отправлен':'Не получилось, попробуйте ещё раз';$('cl-go').disabled=false;}}
+    catch(e){$('cl-err').textContent='Нет связи, попробуйте ещё раз';$('cl-go').disabled=false;}};}
+async function showFinal(fresh){show('final');heroesHtml($('fin-heroes'));prizeHtml(false);if(fresh)confetti(200);
   const c=await storyCard();$('story').src=c.toDataURL('image/png');
   $('share').onclick=async()=>{try{const blob=await new Promise(r=>c.toBlob(r,'image/png'));const f=new File([blob],'funky-pop.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Новогодняя карта Saule'});else{const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='funky-pop.png';a.click();}}catch(e){}};}

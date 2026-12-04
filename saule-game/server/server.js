@@ -43,6 +43,8 @@ const q = {
   owned: db.prepare('SELECT code, used_at FROM codes WHERE player_id = ? ORDER BY used_at'),
   grants: db.prepare('SELECT at, note FROM grants WHERE player_id = ? ORDER BY at'),
   addGrant: db.prepare('INSERT INTO grants (player_id, at, note, by) VALUES (?, ?, ?, ?)'),
+  getClaim: db.prepare('SELECT name, contact, at, status FROM claims WHERE player_id = ?'),
+  setClaim: db.prepare('INSERT INTO claims (player_id, name, contact, at) VALUES (?, ?, ?, ?) ON CONFLICT(player_id) DO UPDATE SET name = excluded.name, contact = excluded.contact, at = excluded.at'),
   log: db.prepare('INSERT INTO admin_log (at, action, detail) VALUES (?, ?, ?)'),
 };
 function resolve(id) { // follow merges
@@ -78,7 +80,23 @@ async function api(req, res, url) {
     // the secret key travels in a header so it does not end up in access logs; ?key= is kept for old clients
     const pl = resolve(String(req.headers['x-player-key'] || url.searchParams.get('key') || ''));
     if (!pl) return json(res, 404, { error: 'no_player' });
-    return json(res, 200, { key: pl.id, pcode: pl.pcode, ...progress(pl.id) });
+    return json(res, 200, { key: pl.id, pcode: pl.pcode, ...progress(pl.id), claim: q.getClaim.get(pl.id) || null });
+  }
+
+  if (p === '/api/claim' && req.method === 'POST') {
+    // contact for the gift: only for players who opened all points
+    const b = await body(req);
+    const pl = resolve(String(b.key || ''));
+    if (!pl) return json(res, 404, { error: 'no_player' });
+    if (limited('claim:' + pl.id, 10, 3600e3) || limited('claimip:' + ip(req), 100, 3600e3)) return json(res, 429, { error: 'slow_down' });
+    if (progress(pl.id).points < POINTS) return json(res, 400, { error: 'not_finished' });
+    const clean = (v, n) => String(v || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+    const contact = clean(b.contact, 80), name = clean(b.name, 60);
+    if (contact.replace(/[^\p{L}\p{N}]/gu, '').length < 3) return json(res, 400, { error: 'bad_contact' });
+    const old = q.getClaim.get(pl.id);
+    if (old && old.status === 'sent') return json(res, 400, { error: 'already_sent', claim: old });
+    q.setClaim.run(pl.id, name, contact, now());
+    return json(res, 200, { ok: true, claim: q.getClaim.get(pl.id) });
   }
 
   if (p === '/api/restore' && req.method === 'POST') {
@@ -87,7 +105,7 @@ async function api(req, res, url) {
     const pl = q.playerByCode.get(String(b.pcode || '').toUpperCase().trim().replace(/[\s_.\u2010-\u2015]+/g, '-'));
     const r = pl && resolve(pl.id);
     if (!r) return json(res, 404, { error: 'not_found' });
-    return json(res, 200, { key: r.id, pcode: r.pcode, ...progress(r.id) });
+    return json(res, 200, { key: r.id, pcode: r.pcode, ...progress(r.id), claim: q.getClaim.get(r.id) || null });
   }
 
   if (p === '/api/scan' && req.method === 'POST') {
@@ -134,7 +152,25 @@ async function admin(req, res, url) {
     const byDay = db.prepare("SELECT substr(used_at,1,10) day, COUNT(*) n FROM codes WHERE used_at IS NOT NULL GROUP BY day ORDER BY day").all();
     return json(res, 200, { codes: one('SELECT COUNT(*) n FROM codes').n, used: one('SELECT COUNT(*) n FROM codes WHERE player_id IS NOT NULL').n,
       players: one("SELECT COUNT(*) n FROM players WHERE merged_into IS NULL AND id IN (SELECT player_id FROM codes WHERE player_id IS NOT NULL)").n,
-      finished, byDay, points: POINTS });
+      finished, byDay, points: POINTS,
+      claims: one('SELECT COUNT(*) n FROM claims').n, claimsSent: one("SELECT COUNT(*) n FROM claims WHERE status = 'sent'").n });
+  }
+  if (p === '/api/admin/claims') {
+    const rows = db.prepare('SELECT c.player_id, p.pcode, c.name, c.contact, c.at, c.status, c.status_at FROM claims c LEFT JOIN players p ON p.id = c.player_id ORDER BY c.at DESC').all();
+    if (url.searchParams.get('format') === 'csv') {
+      const cell = v => { let t = String(v ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+      const csv = '\ufeff' + ['Код игрока;Имя;Контакт;Когда оставил;Статус;Когда отправлен', ...rows.map(r => [r.pcode, r.name, r.contact, r.at, r.status === 'sent' ? 'отправлен' : 'новый', r.status_at].map(cell).join(';'))].join('\r\n');
+      res.writeHead(200, { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="saule-podarki.csv"', 'cache-control': 'no-store' });
+      return res.end(csv);
+    }
+    return json(res, 200, rows);
+  }
+  if (p === '/api/admin/claim-status' && req.method === 'POST') {
+    const b = await body(req); const st = b.status === 'sent' ? 'sent' : 'new';
+    const r = db.prepare('UPDATE claims SET status = ?, status_at = ? WHERE player_id = ?').run(st, st === 'sent' ? now() : null, String(b.player || ''));
+    if (!r.changes) return json(res, 404, { error: 'no_claim' });
+    q.log.run(now(), 'claim_' + st, JSON.stringify({ player: String(b.player || ''), by: String(b.by || '').slice(0, 60) }));
+    return json(res, 200, { ok: true });
   }
   if (p === '/api/admin/code') {
     const row = q.code.get(fixCode(url.searchParams.get('c')));
@@ -146,7 +182,7 @@ async function admin(req, res, url) {
     const s = String(url.searchParams.get('q') || '').toUpperCase().trim();
     const pl = resolve(s.toLowerCase()) || (q.playerByCode.get(s) && resolve(q.playerByCode.get(s).id));
     if (!pl) return json(res, 404, { error: 'no_player' });
-    return json(res, 200, { id: pl.id, pcode: pl.pcode, ...progress(pl.id), owned: q.owned.all(pl.id), grants: q.grants.all(pl.id) });
+    return json(res, 200, { id: pl.id, pcode: pl.pcode, ...progress(pl.id), claim: q.getClaim.get(pl.id) || null, owned: q.owned.all(pl.id), grants: q.grants.all(pl.id) });
   }
   if (p === '/api/admin/grant' && req.method === 'POST') {
     const b = await body(req); const pl = resolve(String(b.player || ''));
@@ -164,6 +200,7 @@ async function admin(req, res, url) {
     try {
       db.prepare('UPDATE codes SET player_id = ? WHERE player_id = ?').run(to.id, from.id);
       db.prepare('UPDATE grants SET player_id = ? WHERE player_id = ?').run(to.id, from.id);
+      db.prepare('UPDATE OR IGNORE claims SET player_id = ? WHERE player_id = ?').run(to.id, from.id);
       db.prepare('UPDATE players SET merged_into = ? WHERE id = ?').run(to.id, from.id);
       q.log.run(now(), 'merge', JSON.stringify({ from: from.id, to: to.id, by: String(b.by || '').slice(0, 60) }));
       db.exec('COMMIT');

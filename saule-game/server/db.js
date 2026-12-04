@@ -29,6 +29,10 @@ function openDb(file) {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       player_id TEXT NOT NULL, at TEXT NOT NULL, note TEXT NOT NULL, by TEXT
     );
+    CREATE TABLE IF NOT EXISTS claims (  -- contact left on the final screen to get the gift
+      player_id TEXT PRIMARY KEY, name TEXT, contact TEXT NOT NULL, at TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'new', status_at TEXT  -- new | sent
+    );
     CREATE TABLE IF NOT EXISTS admin_log (
       id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, action TEXT NOT NULL, detail TEXT
     );

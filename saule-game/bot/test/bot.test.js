@@ -48,10 +48,11 @@ test('every menu button answers', async () => {
   assert.ok(tg.calls.some(c => c.method === 'answerCallbackQuery'), 'callbacks are acknowledged');
 });
 
-test('draft answers show the neutral text, not the placeholder', async () => {
+test('prize answer: real conditions (dates, gift deadline, Instagram)', async () => {
   const m = mark(); tg.press(anna, 'faq:prize'); await tg.idle();
-  assert.equal(tg.sent[m].text, faq.draft_text);
-  assert.match(tg.sent[m].text, /Условия уточняются/);
+  assert.match(tg.sent[m].text, /15 декабря по 15 января/);
+  assert.match(tg.sent[m].text, /до 31 января/);
+  assert.match(tg.sent[m].text, /saule_konditerskaya_fabrika/);
   assert.doesNotMatch(tg.sent[m].text, /Впишите/);
 });
 
