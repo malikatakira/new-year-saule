@@ -337,7 +337,7 @@ const KK={
 '🎁 Получить подарок':'🎁 Сыйлықты алу','Напишите Instagram или номер телефона':'Instagram немесе телефон нөмірін жазыңыз','Проверьте контакт':'Байланысты тексеріңіз',
 'Подарок уже отправлен':'Сыйлық жіберіліп қойған','Не получилось, попробуйте ещё раз':'Болмады, қайта көріңіз','Нет связи, попробуйте ещё раз':'Байланыс жоқ, қайта көріңіз',
 'Нет связи. Нажмите, чтобы повторить':'Байланыс жоқ. Қайталау үшін басыңыз','Карта пройдена! Откройте сундук 🎉':'Карта өтілді! Сандықты ашыңыз 🎉',
-'Демо: подойдёт любой код':'Демо: кез келген код жарайды','Сайт':'Сайт'
+'Демо: подойдёт любой код':'Демо: кез келген код жарайды','Контакт нужен только для связи по подарку.':'Байланыс тек сыйлық бойынша хабарласу үшін керек.','Правила игры':'Ойын ережелері','📜 Правила игры':'📜 Ойын ережелері','Сайт':'Сайт'
 };
 const KKRE=[[/^Герой (\d+)$/,'Кейіпкер $1'],[/^Он присоединился к вашей команде\. Точка (\d+) пройдена ⭐$/,'Ол командаңызға қосылды. $1-нүкте өтілді ⭐'],
   [/^Точка (\d+)!$/,'$1-нүкте!'],[/^Точка (\d+) из (\d+)$/,'$1-нүкте, барлығы $2'],[/^Точка (\d+) открыта! ⭐$/,'$1-нүкте ашылды! ⭐'],
@@ -496,6 +496,7 @@ function openHelp(){openSheet(`<h2>Помощь</h2>
   <p>👤 Играете на другом телефоне? Откройте «Мой код» и отправьте ссылку себе.</p>
   <a class="btn big" href="${CFG.support}" target="_blank" rel="noopener">💬 Написать в поддержку</a>
   <p class="small" style="margin:8px 0 0">Saule:</p>${socialsHtml()}
+  <a class="btn ghost" href="pravila.html" style="width:100%;margin-top:8px">📜 Правила игры</a>
   <div class="langs"><button type="button" data-lang="ru">РУС</button><button type="button" data-lang="kk">ҚАЗ</button></div>`+(DEMO?`
   <p class="small" style="margin-top:6px">Демо: сыграть в любую игру</p>
   <div class="demo-g">${CFG.games.map((g,i)=>`<button class="btn ghost" type="button" data-g="${i+1}">${i+1}. ${g.em}</button>`).join('')}</div>
@@ -700,7 +701,7 @@ function prizeHtml(edit){const c=me&&me.claim,el=$('prize');
     <input class="field" id="cl-contact" placeholder="@instagram или телефон" maxlength="80" autocomplete="tel" value="${escH(c?c.contact:'')}">
     <input class="field" id="cl-name" placeholder="Ваше имя (по желанию)" maxlength="60" autocomplete="given-name" value="${escH(c?c.name||'':'')}">
     <div class="err" id="cl-err"></div><button class="btn green" id="cl-go" type="button">🎁 Получить подарок</button></div>
-    <p class="small2">${CFG.claimUntil}</p>`;
+    <p class="small2">${CFG.claimUntil}</p><p class="small2">Контакт нужен только для связи по подарку. <a href="pravila.html" target="_blank">Правила игры</a></p>`;
   $('cl-go').onclick=async()=>{const contact=$('cl-contact').value.trim(),name=$('cl-name').value.trim();
     if(contact.replace(/[^\p{L}\p{N}]/gu,'').length<3){$('cl-err').textContent='Напишите Instagram или номер телефона';return;}
     $('cl-go').disabled=true;demoClaim=contact;
