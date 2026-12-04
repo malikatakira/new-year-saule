@@ -52,7 +52,7 @@ class MockTelegram {
   say(user, text, extra = {}) {
     const chat = extra.chat || { id: user.id, type: 'private' };
     const message_id = this.nextMsg++;
-    const msg = { message_id, from: { id: user.id, first_name: user.name, username: user.username, is_bot: false }, chat, date: 0, ...(text != null ? { text } : {}), ...extra.fields };
+    const msg = { message_id, from: { id: user.id, first_name: user.name, username: user.username, ...(user.lang ? { language_code: user.lang } : {}), is_bot: false }, chat, date: 0, ...(text != null ? { text } : {}), ...extra.fields };
     this.msgs.set(message_id, { message_id, chat, text, photo: extra.fields && extra.fields.photo });
     return this.push({ message: msg });
   }

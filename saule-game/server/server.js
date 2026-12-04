@@ -153,6 +153,7 @@ async function admin(req, res, url) {
     return json(res, 200, { codes: one('SELECT COUNT(*) n FROM codes').n, used: one('SELECT COUNT(*) n FROM codes WHERE player_id IS NOT NULL').n,
       players: one("SELECT COUNT(*) n FROM players WHERE merged_into IS NULL AND id IN (SELECT player_id FROM codes WHERE player_id IS NOT NULL)").n,
       finished, byDay, points: POINTS,
+      batches: db.prepare("SELECT COALESCE(batch, '') batch, COUNT(*) n, COUNT(player_id) used FROM codes GROUP BY batch ORDER BY batch").all(),
       claims: one('SELECT COUNT(*) n FROM claims').n, claimsSent: one("SELECT COUNT(*) n FROM claims WHERE status = 'sent'").n });
   }
   if (p === '/api/admin/claims') {

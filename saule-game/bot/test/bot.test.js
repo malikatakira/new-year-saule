@@ -33,7 +33,33 @@ test('/start shows welcome and the five menu buttons', async () => {
   const m = mark(); tg.say(anna, '/start'); await tg.idle();
   const r = tg.sent[m];
   assert.equal(r.text, faq.welcome);
-  assert.deepEqual(btns(r), ['Как играть', 'Код не принимается', 'Потерял прогресс', 'Что я получу в конце', 'Позвать человека']);
+  assert.deepEqual(btns(r), ['Как играть', 'Код не принимается', 'Потерял прогресс', 'Что я получу в конце', 'Позвать человека', '🇰🇿 Қазақша']);
+});
+
+test('Kazakh: button switches language, answers and checks come in Kazakh, /ru switches back', async () => {
+  const dana = U(21, 'Дана');
+  let m = mark(); tg.press(dana, 'lang:kk'); await tg.idle();
+  assert.match(tg.sent[m].text, /Тіл: қазақша/);
+  assert.deepEqual(btns(tg.sent[m]).slice(0, 2), ['Қалай ойнау керек', 'Код қабылданбайды']);
+  assert.equal(btns(tg.sent[m]).at(-1), '🇷🇺 Русский');
+  m = mark(); tg.press(dana, 'faq:prize'); await tg.idle();
+  assert.match(tg.sent[m].text, /31 қаңтарға дейін/); assert.deepEqual(btns(tg.sent[m]), ['« Мәзірге']);
+  m = mark(); tg.say(dana, 'SL-ZZZZ-ZZZZ'); await tg.idle();
+  assert.match(tg.sent[m].text, /Мұндай код жоқ/);
+  m = mark(); tg.say(dana, 'сәлем'); await tg.idle(); assert.match(tg.sent[m].text, /Түсінбедім/);
+  m = mark(); tg.say(dana, '/ru'); await tg.idle(); assert.match(tg.sent[m].text, /Язык: русский/);
+  m = mark(); tg.say(dana, '/start'); await tg.idle(); assert.equal(tg.sent[m].text, faq.welcome);
+  // Telegram set to Kazakh: Kazakh from the first message
+  const erlan = { ...U(22, 'Ерлан'), lang: 'kk' };
+  m = mark(); tg.say(erlan, '/start'); await tg.idle();
+  assert.match(tg.sent[m].text, /Сәлем/);
+});
+
+test('Kazakh file has every key and item of the Russian one', () => {
+  const kk = require('../faq_kk.json');
+  for (const k of Object.keys(faq)) assert.ok(k in kk, 'missing ' + k);
+  for (const k of Object.keys(faq.ui)) assert.ok(k in kk.ui, 'missing ui.' + k);
+  assert.deepEqual(kk.items.map(i => i.id), faq.items.map(i => i.id));
 });
 
 test('every menu button answers', async () => {
@@ -81,7 +107,7 @@ test('player code report: points of 5, restore steps, secret key never shown', a
 
 test('unknown text gets the menu', async () => {
   const m = mark(); tg.say(vera, 'что-то непонятное'); await tg.idle();
-  assert.equal(tg.sent[m].text, faq.fallback); assert.equal(btns(tg.sent[m]).length, 5);
+  assert.equal(tg.sent[m].text, faq.fallback); assert.equal(btns(tg.sent[m]).length, 6);
 });
 
 test('rate limit: 10 checks per hour per user, others unaffected', async () => {

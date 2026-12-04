@@ -38,6 +38,8 @@ td button{padding:6px 10px;font-size:13px}.tw{overflow-x:auto}
 
   <div id="app" hidden>
     <div class="kpis" id="kpis"></div>
+    <section class="card"><h2>Партии кодов</h2><div class="tw"><table><thead><tr><th>Партия</th><th>Кодов</th><th>Активировано</th></tr></thead><tbody id="batches"></tbody></table></div>
+      <p class="small">«Тест» — 10 тестовых кодов для проверки, это не коробки.</p></section>
     <section class="card"><h2>Подарки: кто прошёл карту и оставил контакт</h2>
       <p class="small">Свяжитесь с покупателем, договоритесь о доставке и отметьте «Отправлен». Подарок можно получить до 31 января.</p>
       <div class="row" style="margin-bottom:6px"><input id="cfilter" placeholder="Поиск по контакту или коду игрока"><button id="csv" class="alt" type="button">Скачать таблицу</button></div>
@@ -85,6 +87,7 @@ async function load(){
   $('kpis').innerHTML=[[s.codes,'кодов в базе'],[s.used,'кодов активировано'],[s.players,'игроков'],[s.finished,'прошли всю карту'],[s.claims,'оставили контакт'],[s.claimsSent,'подарков отправлено']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
   const max=Math.max(1,...s.byDay.map(d=>d.n));
   $('bars').innerHTML=s.byDay.slice(-31).map(d=>`<i style="height:${d.n/max*100}%" title="${d.day}: ${d.n}"><span>${d.day.slice(8)}.${d.day.slice(5,7)}</span></i>`).join('')||'<span class="small">Пока нет активаций</span>';
+  $('batches').innerHTML=(s.batches||[]).map(b=>`<tr><td>${b.batch==='test'?'<b>Тест</b>':esc(b.batch)}</td><td>${b.n}</td><td>${b.used}</td></tr>`).join('');
   claims=await api('/api/admin/claims');drawClaims();
   const log=await api('/api/admin/log');$('log').textContent=log.map(l=>`${l.at.slice(0,16).replace('T',' ')}  ${l.action}  ${l.detail}`).join('\n')||'Пусто';
 }

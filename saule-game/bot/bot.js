@@ -19,19 +19,31 @@ function normPlayerCode(text) {
   return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
 }
 
+const UI_RU = { back: '« В меню', stop: '« Закончить и в меню', check_btn: 'Проверить код', player_btn: 'Проверить код игрока', code_head: 'Код', player_head: 'Код игрока',
+  points: 'У этого игрока засчитано точек: {n} из {total}.', full: ' Карта пройдена целиком.', not_box: 'Это не похоже на код из коробки. ', not_player: 'Это не похоже на код игрока. ',
+  lang_btn: '🇰🇿 Қазақша', lang_set: 'Язык: русский.' };
+
 function createBot(cfg) {
-  const faq = cfg.faq || JSON.parse(fs.readFileSync(cfg.faqPath || path.join(__dirname, 'faq.json'), 'utf8'));
+  // two languages: faq.json (RU) and faq_kk.json (KK). The language is chosen per user; updates are handled one by one,
+  // so `faq` and `items` are switched at the start of each update.
+  const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+  const FAQ = { ru: cfg.faq || read(cfg.faqPath || path.join(__dirname, 'faq.json')) };
+  try { FAQ.kk = cfg.faqKk || read(path.join(__dirname, 'faq_kk.json')); } catch { FAQ.kk = null; }
+  const ITEMS = Object.fromEntries(Object.entries(FAQ).filter(([, f]) => f).map(([l, f]) => [l, Object.fromEntries(f.items.map(i => [i.id, i]))]));
+  let faq = FAQ.ru, items = ITEMS.ru, ui = { ...UI_RU, ...(faq.ui || {}) };
+  const langOf = (uid, from) => { const l = state.lang[uid] || (from && /^kk/i.test(from.language_code || '') ? 'kk' : 'ru'); return FAQ[l] ? l : 'ru'; };
+  const useLang = l => { faq = FAQ[l] || FAQ.ru; items = ITEMS[l] || ITEMS.ru; ui = { ...UI_RU, ...(faq.ui || {}) }; };
   const tg = makeTelegram(cfg.token, cfg.tgBase);
   const api = (cfg.apiBase || 'http://127.0.0.1:' + (process.env.PORT || 8787)).replace(/\/$/, '');
   const supportChat = cfg.supportChatId ? String(cfg.supportChatId) : '';
   const log = cfg.log || (m => console.log(new Date().toISOString(), m));
   const perUserMax = cfg.perUserMax || 10, globalMax = cfg.globalMax || 300;
-  const items = Object.fromEntries(faq.items.map(i => [i.id, i]));
 
   // ---------- persisted state ----------
-  let state = { offset: 0, routes: {}, human: {} };
+  let state = { offset: 0, routes: {}, human: {}, lang: {} };
   if (cfg.stateFile) {
     try { state = { ...state, ...JSON.parse(fs.readFileSync(cfg.stateFile, 'utf8')) }; } catch { /* first run */ }
+    state.lang = state.lang || {};
   }
   function save() {
     if (!cfg.stateFile) return;
@@ -68,9 +80,10 @@ function createBot(cfg) {
 
   // ---------- sending ----------
   const send = (chat, text, kb) => tg.call('sendMessage', { chat_id: chat, text, ...(kb ? { reply_markup: { inline_keyboard: kb } } : {}) });
-  const menuKb = () => faq.items.map(i => [{ text: i.button, callback_data: 'faq:' + i.id }]);
-  const backKb = () => [[{ text: '« В меню', callback_data: 'menu' }]];
-  const stopKb = () => [[{ text: '« Закончить и в меню', callback_data: 'stop' }]];
+  const menuKb = () => [...faq.items.map(i => [{ text: i.button, callback_data: 'faq:' + i.id }]),
+    ...(FAQ.kk ? [[{ text: ui.lang_btn, callback_data: faq === FAQ.kk ? 'lang:ru' : 'lang:kk' }]] : [])];
+  const backKb = () => [[{ text: ui.back, callback_data: 'menu' }]];
+  const stopKb = () => [[{ text: ui.stop, callback_data: 'stop' }]];
   const sendMenu = (chat, title) => send(chat, title || faq.menu_title, menuKb());
   const safeText = it => (it.draft ? faq.draft_text : it.text);
 
@@ -83,11 +96,11 @@ function createBot(cfg) {
     leaveHuman(uid); modes.delete(uid);
     if (id === 'code' && !it.draft) {
       modes.set(uid, 'code');
-      return send(chat, it.text, [[{ text: 'Проверить код', callback_data: 'check' }], ...backKb()]);
+      return send(chat, it.text, [[{ text: ui.check_btn, callback_data: 'check' }], ...backKb()]);
     }
     if (id === 'lost' && !it.draft) {
       modes.set(uid, 'player');
-      return send(chat, it.text, [[{ text: 'Проверить код игрока', callback_data: 'player' }], ...backKb()]);
+      return send(chat, it.text, [[{ text: ui.player_btn, callback_data: 'player' }], ...backKb()]);
     }
     return send(chat, safeText(it), backKb());
   }
@@ -108,7 +121,7 @@ function createBot(cfg) {
     if (r.status === 404) text = faq.code_none;
     else if (r.status === 200 && r.json) text = r.json.player_id ? faq.code_used : faq.code_free; // never reveal who used it
     else text = faq.api_down;
-    return send(chat, `Код ${code}\n${text}`, backKb());
+    return send(chat, `${ui.code_head} ${code}\n${text}`, backKb());
   }
   async function checkPlayer(chat, uid, pcode) {
     const lim = overLimit(uid);
@@ -118,9 +131,9 @@ function createBot(cfg) {
     if (r.status === 404) text = faq.player_none;
     else if (r.status === 200 && r.json) { // only the number of points is used; the secret key in the reply is never shown
       const n = r.json.points, total = r.json.total;
-      text = `У этого игрока засчитано точек: ${n} из ${total}.` + (n >= total ? ' Карта пройдена целиком.' : '') + '\n\n' + faq.player_restore;
+      text = ui.points.replace('{n}', n).replace('{total}', total) + (n >= total ? ui.full : '') + '\n\n' + faq.player_restore;
     } else text = faq.api_down;
-    return send(chat, `Код игрока ${pcode}\n${text}`, backKb());
+    return send(chat, `${ui.player_head} ${pcode}\n${text}`, backKb());
   }
 
   // ---------- human handoff ----------
@@ -147,6 +160,7 @@ function createBot(cfg) {
     if (cmd === '/chatid') return send(chat, `Идентификатор этого чата: ${chat}`);
     if (supportChat && String(chat) === supportChat) return fromSupport(m);
     if (m.chat.type !== 'private') return; // the bot talks only in private chats and the support chat
+    if ((cmd === '/kz' || cmd === '/kk' || cmd === '/ru') && FAQ.kk) { state.lang[uid] = cmd === '/ru' ? 'ru' : 'kk'; save(); useLang(state.lang[uid]); return sendMenu(chat, ui.lang_set + '\n\n' + faq.menu_title); }
 
     if (cmd === '/start' || cmd === '/menu' || cmd === '/help') {
       leaveHuman(uid); modes.delete(uid);
@@ -164,8 +178,8 @@ function createBot(cfg) {
     if (box && mode !== 'player') return checkBox(chat, uid, box);
     if (pl) return checkPlayer(chat, uid, pl);
     if (box) return checkBox(chat, uid, box);
-    if (mode === 'code') return send(chat, 'Это не похоже на код из коробки. ' + faq.check_prompt, backKb());
-    if (mode === 'player') return send(chat, 'Это не похоже на код игрока. ' + faq.player_prompt, backKb());
+    if (mode === 'code') return send(chat, ui.not_box + faq.check_prompt, backKb());
+    if (mode === 'player') return send(chat, ui.not_player + faq.player_prompt, backKb());
     return send(chat, faq.fallback, menuKb());
   }
 
@@ -173,6 +187,7 @@ function createBot(cfg) {
     const chat = cq.message && cq.message.chat.id, uid = String(cq.from.id), d = cq.data || '';
     await tg.call('answerCallbackQuery', { callback_query_id: cq.id }).catch(() => {});
     if (!chat) return;
+    if (d.startsWith('lang:') && FAQ[d.slice(5)]) { state.lang[uid] = d.slice(5); save(); useLang(d.slice(5)); return sendMenu(chat, ui.lang_set + '\n\n' + faq.menu_title); }
     if (d === 'menu') { leaveHuman(uid); modes.delete(uid); return sendMenu(chat); }
     if (d === 'stop') { leaveHuman(uid); await send(chat, faq.human_done); return sendMenu(chat); }
     if (d === 'check') { modes.set(uid, 'code'); return send(chat, faq.check_prompt, backKb()); }
@@ -182,6 +197,8 @@ function createBot(cfg) {
 
   async function handleUpdate(u) {
     try {
+      const from = (u.callback_query || u.message || {}).from;
+      useLang(from ? langOf(String(from.id), from) : 'ru');
       if (u.callback_query) await onCallback(u.callback_query);
       else if (u.message) await onMessage(u.message);
     } catch (e) { log(`ошибка обработки обновления ${u.update_id}: ${e.message}`); }
