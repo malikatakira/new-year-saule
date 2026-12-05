@@ -32,12 +32,23 @@ server.listen(0, async () => {
     st = await get('/api/admin/stats', H); assert.equal(st.claimsSent, 1);
     assert.equal((await post('/api/claim', { key: a.key, contact: '@other' })).error, 'already_sent', 'no change after sending');
     const csv = await fetch(base + '/api/admin/claims?format=csv', { headers: H }).then(r => r.text());
-    assert.ok(csv.includes('+7 701 111 22 33') && csv.includes('отправлен'));
+    assert.ok(csv.includes('+7 701 111 22 33') && csv.includes('выдан'));
     // formula injection is neutralised in CSV
     const b = await post('/api/player', {});
     db.prepare("INSERT INTO claims (player_id, name, contact, at) VALUES (?, ?, ?, ?)").run(b.key, '', '=HYPERLINK(1)', t);
     assert.ok((await fetch(base + '/api/admin/claims?format=csv', { headers: H }).then(r => r.text())).includes(`"'=HYPERLINK(1)"`));
     assert.equal((await post('/api/admin/claim-status', { player: 'nope', status: 'sent' }, H)).error, 'no_claim');
+    // after the deadline: closed (separate server instance with a past deadline)
+    const { execFileSync } = require('node:child_process');
+    const out = execFileSync(process.execPath, ['-e', `
+      process.env.DB_PATH=${JSON.stringify(path.join(tmp, 'c.db'))};process.env.PORT='0';process.env.CLAIM_UNTIL='2000-01-01T00:00:00Z';
+      const {server,db}=require(${JSON.stringify(path.join(__dirname, '../server/server'))});const t=new Date().toISOString();
+      for(const c of ${JSON.stringify(codes)})db.prepare('INSERT INTO codes (code,batch,created_at) VALUES (?,?,?)').run(c,'t',t);
+      server.listen(0,async()=>{const B='http://127.0.0.1:'+server.address().port;const P=(p,b)=>fetch(B+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+        const a=await P('/api/player',{});for(const c of ${JSON.stringify(codes)})await P('/api/scan',{key:a.key,code:c});
+        const me=await fetch(B+'/api/me',{headers:{'x-player-key':a.key}}).then(r=>r.json());
+        console.log(JSON.stringify([(await P('/api/claim',{key:a.key,contact:'@late_one'})).error, me.claimsOpen]));server.close();});`]).toString().trim();
+    assert.deepEqual(JSON.parse(out), ['closed', false], 'claims close after the deadline');
     console.log('claims OK');
   } catch (e) { console.error(e); process.exitCode = 1; } finally { server.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
 });

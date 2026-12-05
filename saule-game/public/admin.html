@@ -41,7 +41,7 @@ td button{padding:6px 10px;font-size:13px}.tw{overflow-x:auto}
     <section class="card"><h2>Партии кодов</h2><div class="tw"><table><thead><tr><th>Партия</th><th>Кодов</th><th>Активировано</th></tr></thead><tbody id="batches"></tbody></table></div>
       <p class="small">«Тест» — 10 тестовых кодов для проверки, это не коробки.</p></section>
     <section class="card"><h2>Подарки: кто прошёл карту и оставил контакт</h2>
-      <p class="small">Свяжитесь с покупателем, договоритесь о доставке и отметьте «Отправлен». Подарок можно получить до 31 января.</p>
+      <p class="small">Свяжитесь с покупателем, напишите, где и когда забрать подарок, и после выдачи отметьте «Выдан». Подарок можно получить до 31 января.</p>
       <div class="row" style="margin-bottom:6px"><input id="cfilter" placeholder="Поиск по контакту или коду игрока"><button id="csv" class="alt" type="button">Скачать таблицу</button></div>
       <div class="tw"><table><thead><tr><th>Контакт</th><th>Имя</th><th>Код игрока</th><th>Когда</th><th>Статус</th></tr></thead><tbody id="claims"></tbody></table></div>
       <p class="small" id="cnone" hidden>Пока никто не оставил контакт.</p></section>
@@ -79,12 +79,12 @@ const dt=t=>t?t.slice(0,16).replace('T',' '):'';
 function igLink(c){const m=String(c).match(/(?:instagram\.com\/|^@)([A-Za-z0-9._]{2,30})/i);return m?`<a href="https://instagram.com/${esc(m[1])}" target="_blank" rel="noopener">${esc(c)}</a>`:esc(c);}
 function drawClaims(){const f=($('cfilter').value||'').toLowerCase();const rows=claims.filter(r=>!f||(r.contact+' '+r.name+' '+r.pcode).toLowerCase().includes(f));
   $('cnone').hidden=claims.length>0;
-  $('claims').innerHTML=rows.map(r=>`<tr class="${r.status==='sent'?'sent':''}"><td class="c">${igLink(r.contact)}</td><td>${esc(r.name)}</td><td>${esc(r.pcode)}</td><td>${dt(r.at)}</td><td>${r.status==='sent'?`<span class="tag s">Отправлен ${dt(r.status_at).slice(0,10)}</span> <button class="alt" data-p="${esc(r.player_id)}" data-s="new" type="button">Вернуть</button>`:`<span class="tag">Новый</span> <button data-p="${esc(r.player_id)}" data-s="sent" type="button">Отправлен</button>`}</td></tr>`).join('');}
+  $('claims').innerHTML=rows.map(r=>`<tr class="${r.status==='sent'?'sent':''}"><td class="c">${igLink(r.contact)}</td><td>${esc(r.name)}</td><td>${esc(r.pcode)}</td><td>${dt(r.at)}</td><td>${r.status==='sent'?`<span class="tag s">Выдан ${dt(r.status_at).slice(0,10)}</span> <button class="alt" data-p="${esc(r.player_id)}" data-s="new" type="button">Вернуть</button>`:`<span class="tag">Новый</span> <button data-p="${esc(r.player_id)}" data-s="sent" type="button">Выдан</button>`}</td></tr>`).join('');}
 async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{authorization:'Bearer '+tok,'content-type':'application/json'},body:body?JSON.stringify(body):undefined});
   const j=await r.json().catch(()=>({}));if(r.status===401)throw new Error('auth');return j;}
 async function load(){
   const s=await api('/api/admin/stats');
-  $('kpis').innerHTML=[[s.codes,'кодов в базе'],[s.used,'кодов активировано'],[s.players,'игроков'],[s.finished,'прошли всю карту'],[s.claims,'оставили контакт'],[s.claimsSent,'подарков отправлено']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('kpis').innerHTML=[[s.codes,'кодов в базе'],[s.used,'кодов активировано'],[s.players,'игроков'],[s.finished,'прошли всю карту'],[s.claims,'оставили контакт'],[s.claimsSent,'подарков выдано']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
   const max=Math.max(1,...s.byDay.map(d=>d.n));
   $('bars').innerHTML=s.byDay.slice(-31).map(d=>`<i style="height:${d.n/max*100}%" title="${d.day}: ${d.n}"><span>${d.day.slice(8)}.${d.day.slice(5,7)}</span></i>`).join('')||'<span class="small">Пока нет активаций</span>';
   $('batches').innerHTML=(s.batches||[]).map(b=>`<tr><td>${b.batch==='test'?'<b>Тест</b>':esc(b.batch)}</td><td>${b.n}</td><td>${b.used}</td></tr>`).join('');
@@ -96,7 +96,7 @@ $('go').onclick=()=>{tok=$('tok').value.trim();enter();};
 $('cfind').onclick=async()=>{const r=await api('/api/admin/code?c='+encodeURIComponent($('c').value));const o=$('cout');o.hidden=false;
   o.textContent=r.error?'Код не найден':`Код: ${r.code}\n${r.used_at?`Активирован: ${r.used_at.slice(0,16).replace('T',' ')}\nИгрок: ${r.owner.pcode} (точек: ${r.owner.points})`:'Ещё не активирован'}`;};
 function showPlayer(r){const o=$('pout');o.hidden=false;if(r.error){o.textContent='Игрок не найден';$('pact').hidden=true;cur=null;return;}cur=r;$('pact').hidden=false;
-  o.textContent=`Игрок: ${r.pcode}\nТочек: ${r.points} из ${r.total}\nКоды: ${r.owned.map(c=>c.code+' ('+c.used_at.slice(0,16).replace('T',' ')+')').join(', ')||'нет'}\nОткрыто вручную: ${r.grants.map(g=>g.note).join('; ')||'нет'}\nКонтакт для подарка: ${r.claim?r.claim.contact+(r.claim.name?' ('+r.claim.name+')':'')+(r.claim.status==='sent'?', отправлен':''):'нет'}`;}
+  o.textContent=`Игрок: ${r.pcode}\nТочек: ${r.points} из ${r.total}\nКоды: ${r.owned.map(c=>c.code+' ('+c.used_at.slice(0,16).replace('T',' ')+')').join(', ')||'нет'}\nОткрыто вручную: ${r.grants.map(g=>g.note).join('; ')||'нет'}\nКонтакт для подарка: ${r.claim?r.claim.contact+(r.claim.name?' ('+r.claim.name+')':'')+(r.claim.status==='sent'?', выдан':''):'нет'}`;}
 $('pfind').onclick=async()=>showPlayer(await api('/api/admin/player?q='+encodeURIComponent($('p').value)));
 const msg=(t,c)=>{$('pmsg').textContent=t;$('pmsg').className='msg '+c;};
 $('grant').onclick=async()=>{if(!cur)return;const r=await api('/api/admin/grant',{player:cur.id,note:$('note').value,by:$('by').value});

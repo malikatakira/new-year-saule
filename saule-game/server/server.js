@@ -12,6 +12,8 @@ const { openDb } = require('./db');
 const PORT = +process.env.PORT || 8787;
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
 const POINTS = +process.env.POINTS || 5;
+// gift requests close automatically: the gift can be received until 31 January 2027 (Kazakhstan time)
+const CLAIM_UNTIL = Date.parse(process.env.CLAIM_UNTIL || '2027-02-01T00:00:00+05:00');
 const PUBLIC = path.join(__dirname, '..', 'public');
 const db = openDb(process.env.DB_PATH || path.join(__dirname, '..', 'data', 'saule.db'));
 
@@ -80,7 +82,7 @@ async function api(req, res, url) {
     // the secret key travels in a header so it does not end up in access logs; ?key= is kept for old clients
     const pl = resolve(String(req.headers['x-player-key'] || url.searchParams.get('key') || ''));
     if (!pl) return json(res, 404, { error: 'no_player' });
-    return json(res, 200, { key: pl.id, pcode: pl.pcode, ...progress(pl.id), claim: q.getClaim.get(pl.id) || null });
+    return json(res, 200, { key: pl.id, pcode: pl.pcode, ...progress(pl.id), claim: q.getClaim.get(pl.id) || null, claimsOpen: Date.now() < CLAIM_UNTIL });
   }
 
   if (p === '/api/claim' && req.method === 'POST') {
@@ -90,6 +92,7 @@ async function api(req, res, url) {
     if (!pl) return json(res, 404, { error: 'no_player' });
     if (limited('claim:' + pl.id, 10, 3600e3) || limited('claimip:' + ip(req), 100, 3600e3)) return json(res, 429, { error: 'slow_down' });
     if (progress(pl.id).points < POINTS) return json(res, 400, { error: 'not_finished' });
+    if (Date.now() >= CLAIM_UNTIL) return json(res, 400, { error: 'closed' });
     const clean = (v, n) => String(v || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
     const contact = clean(b.contact, 80), name = clean(b.name, 60);
     if (contact.replace(/[^\p{L}\p{N}]/gu, '').length < 3) return json(res, 400, { error: 'bad_contact' });
@@ -160,7 +163,7 @@ async function admin(req, res, url) {
     const rows = db.prepare('SELECT c.player_id, p.pcode, c.name, c.contact, c.at, c.status, c.status_at FROM claims c LEFT JOIN players p ON p.id = c.player_id ORDER BY c.at DESC').all();
     if (url.searchParams.get('format') === 'csv') {
       const cell = v => { let t = String(v ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
-      const csv = '\ufeff' + ['Код игрока;Имя;Контакт;Когда оставил;Статус;Когда отправлен', ...rows.map(r => [r.pcode, r.name, r.contact, r.at, r.status === 'sent' ? 'отправлен' : 'новый', r.status_at].map(cell).join(';'))].join('\r\n');
+      const csv = '\ufeff' + ['Код игрока;Имя;Контакт;Когда оставил;Статус;Когда выдан', ...rows.map(r => [r.pcode, r.name, r.contact, r.at, r.status === 'sent' ? 'выдан' : 'новый', r.status_at].map(cell).join(';'))].join('\r\n');
       res.writeHead(200, { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="saule-podarki.csv"', 'cache-control': 'no-store' });
       return res.end(csv);
     }
